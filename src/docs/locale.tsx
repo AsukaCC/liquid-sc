@@ -52,7 +52,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       setLocale,
       t: (text: string) => translate(locale, text),
     }),
-    [locale],
+    [locale]
   )
 
   return (

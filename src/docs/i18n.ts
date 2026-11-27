@@ -1,8 +1,16 @@
+import { pageTranslations } from "./translations/index.ts"
+
 export type Locale = "zh" | "ja" | "en"
 
 const zh: Record<string, string> = {
   "Get Started": "开始使用",
   Introduction: "介绍",
+  Theming: "主题",
+  "Import the component from its own entry point:": "从组件的独立入口导入：",
+  "First time here? Follow the [installation guide](/docs/installation) to import the styles and set up Tailwind CSS.":
+    "第一次使用？按照[安装指南](/docs/installation)引入样式并配置 Tailwind CSS。",
+  "View component source": "查看组件源码",
+  "This example could not be rendered.": "这个示例无法渲染。",
   Installation: "安装",
   CLI: "命令行",
   "Manual installation": "手动安装",
@@ -60,8 +68,10 @@ const zh: Record<string, string> = {
     "显示代码、终端输出和差异，可选页眉、行号和复制按钮。",
   "An interactive component which expands/collapses a panel.":
     "可以展开或折叠一块面板的交互组件。",
-  "Autocomplete input with a list of suggestions.": "带建议列表的自动完成输入框。",
-  "Command menu for search and quick actions.": "用于搜索和快捷操作的命令菜单。",
+  "Autocomplete input with a list of suggestions.":
+    "带建议列表的自动完成输入框。",
+  "Command menu for search and quick actions.":
+    "用于搜索和快捷操作的命令菜单。",
   "Displays a menu of actions triggered by a right click.":
     "右键触发的操作菜单。",
   "Adding dark mode to your Vite app.": "为 Vite 应用添加深色模式。",
@@ -95,7 +105,8 @@ const zh: Record<string, string> = {
     "shadcn/ui 是一套设计精良、可访问的组件，也是一个代码分发平台。能配合你常用的框架和 AI 模型。开源，源码开放。",
   "A versatile component for displaying content with media, title, description, and actions.":
     "用来展示媒体、标题、描述和操作的通用组件。",
-  "Used to display textual user input from keyboard.": "用来显示键盘输入的文本。",
+  "Used to display textual user input from keyboard.":
+    "用来显示键盘输入的文本。",
   "Renders an accessible label associated with controls.":
     "渲染与控件关联的无障碍标签。",
   "Displays an inline status, system note, bordered row, or labeled separator in a conversation.":
@@ -305,7 +316,8 @@ const zh: Record<string, string> = {
     "_模型可以学会这些组件如何工作，提出改进，或做出能放进现有设计的新组件。_",
   "**Recommended for new projects:** Use [shadcn/create](/create) to build your preset visually and generate the right setup command for your framework.":
     "**新项目建议：** 用 [shadcn/create](/create) 可视化配置预设，并生成适合你的框架的安装命令。",
-  "Choose the setup that matches your starting point.": "按你的起点选择一种安装方式。",
+  "Choose the setup that matches your starting point.":
+    "按你的起点选择一种安装方式。",
   "Use shadcn/create": "使用 shadcn/create",
   "Use the CLI": "使用 CLI",
   "Existing Project": "已有项目",
@@ -322,7 +334,8 @@ const zh: Record<string, string> = {
     "Laravel 请先用 `laravel new` 创建应用，再运行 `npx shadcn@latest init`。",
   "Each framework guide includes an `Existing Project` section with the manual setup steps for that framework.":
     "每个框架指南都有「已有项目」一节，写着该框架的手动配置步骤。",
-  "Pick your framework below and follow that path.": "在下面选择框架，然后按对应步骤做。",
+  "Pick your framework below and follow that path.":
+    "在下面选择框架，然后按对应步骤做。",
   "Choose Your Framework": "选择框架",
   "For Laravel, start with `laravel new` before using `shadcn/create` or `shadcn init`.":
     "Laravel 在使用 `shadcn/create` 或 `shadcn init` 之前，先运行 `laravel new`。",
@@ -390,7 +403,8 @@ const zh: Record<string, string> = {
   "Table of Contents": "目录",
   "This guide will show you how to use [TanStack Table](https://tanstack.com/table) and the `<Table />` component to build your own custom data table. We'll cover the following topics:":
     "这篇指南说明如何用 [TanStack Table](https://tanstack.com/table) 和 `<Table />` 搭建自己的数据表格。会讲到这些内容：",
-  "[Set up Table Features](#set-up-table-features)": "[配置表格功能](#set-up-table-features)",
+  "[Set up Table Features](#set-up-table-features)":
+    "[配置表格功能](#set-up-table-features)",
   "[Basic Table](#basic-table)": "[基础表格](#basic-table)",
   "[Row Actions](#row-actions)": "[行操作](#row-actions)",
   "[Pagination](#pagination)": "[分页](#pagination)",
@@ -398,8 +412,10 @@ const zh: Record<string, string> = {
   "[Filtering](#filtering)": "[筛选](#filtering)",
   "[Visibility](#visibility)": "[列显示](#visibility)",
   "[Row Selection](#row-selection)": "[行选择](#row-selection)",
-  "[Reusable Components](#reusable-components)": "[可复用组件](#reusable-components)",
-  "Add the `<Table />` component to your project:": "把 `<Table />` 组件加到项目里：",
+  "[Reusable Components](#reusable-components)":
+    "[可复用组件](#reusable-components)",
+  "Add the `<Table />` component to your project:":
+    "把 `<Table />` 组件加到项目里：",
   "Add the `@tanstack/react-table` dependency. This guide uses **TanStack Table v9**:":
     "添加 `@tanstack/react-table` 依赖。本指南使用 **TanStack Table v9**：",
   Prerequisites: "准备",
@@ -486,7 +502,8 @@ const zh: Record<string, string> = {
   "This adds a dropdown menu that you can use to toggle column visibility.":
     "这样会增加一个下拉菜单，用来切换每一列是否显示。",
   "Row Selection": "行选择",
-  "Next, we're going to add row selection to our table.": "接下来给表格加上行选择。",
+  "Next, we're going to add row selection to our table.":
+    "接下来给表格加上行选择。",
   "Update column definitions": "更新列定义",
   "This adds a checkbox to each row and a checkbox in the header to select all rows.":
     "这样每一行都有复选框，表头还有一个用来全选的复选框。",
@@ -497,19 +514,23 @@ const zh: Record<string, string> = {
   "Here are some components you can use to build your data tables. This is from the [Tasks](/examples/tasks) demo, which shares its features object (and the matching `TasksTableFeatures` type) across every component via a `data-table-features.ts` module — the same pattern we set up in [Set up Table Features](#set-up-table-features).":
     "下面这些组件可以用来搭建数据表格。它们来自 [Tasks](/examples/tasks) 示例。该示例用 `data-table-features.ts` 把 features 对象和对应的 `TasksTableFeatures` 类型共享给每个组件。这和[配置表格功能](#set-up-table-features)里用的是同一种写法。",
   "Column header": "列表头",
-  "Make any column header sortable and hideable.": "让任意列表头可以排序，也可以隐藏。",
+  "Make any column header sortable and hideable.":
+    "让任意列表头可以排序，也可以隐藏。",
   "Add pagination controls to your table including page size and selection count.":
     "给表格加上分页控件，包括每页条数和已选数量。",
   "Column toggle": "列开关",
   "A component to toggle column visibility.": "用来切换列是否显示的组件。",
-  "Use the following composition to build a `Dialog`:": "用下面这些部分组成一个 `Dialog`：",
+  "Use the following composition to build a `Dialog`:":
+    "用下面这些部分组成一个 `Dialog`：",
   "Custom Close Button": "自定义关闭按钮",
-  "Replace the default close control with your own button.": "用自己的按钮替换默认的关闭按钮。",
+  "Replace the default close control with your own button.":
+    "用自己的按钮替换默认的关闭按钮。",
   "No Close Button": "无关闭按钮",
   "Use `showCloseButton={false}` to hide the close button.":
     "设置 `showCloseButton={false}` 可以隐藏关闭按钮。",
   "Sticky Footer": "固定页脚",
-  "Keep actions visible while the content scrolls.": "内容滚动时，操作按钮保持可见。",
+  "Keep actions visible while the content scrolls.":
+    "内容滚动时，操作按钮保持可见。",
   "Scrollable Content": "可滚动内容",
   "Long content can scroll while the header stays in view.":
     "内容很长时可以滚动，标题保持在视野里。",
@@ -536,7 +557,7 @@ const zh: Record<string, string> = {
     "把 `type` 设为 `file`，做成文件选择框。",
   Inline: "行内",
   'Use `Field` with `orientation="horizontal"` to create an inline input. Pair with `Button` to create a search input with a button.':
-    "给 `Field` 设置 `orientation=\"horizontal\"`，做成行内输入框。配上 `Button` 就是带按钮的搜索框。",
+    '给 `Field` 设置 `orientation="horizontal"`，做成行内输入框。配上 `Button` 就是带按钮的搜索框。',
   Grid: "网格",
   "Use a grid layout to place multiple inputs side by side.":
     "用网格把多个输入框并排放。",
@@ -559,7 +580,8 @@ const zh: Record<string, string> = {
   "[Existing Project — Add shadcn/ui to an app you already created.](#existing-project)":
     "[已有项目 — 把 shadcn/ui 加到已经创建的应用里。](#existing-project)",
   "[Open shadcn/create](/create)": "[打开 shadcn/create](/create)",
-  "[Manual](/docs/installation/manual)": "[手动安装](/docs/installation/manual)",
+  "[Manual](/docs/installation/manual)":
+    "[手动安装](/docs/installation/manual)",
   "[Use shadcn/create — Build your preset and generate a Vite project command.](#scaffold-with-create)":
     "[使用 shadcn/create — 配置预设，并生成 Vite 项目命令。](#scaffold-with-create)",
   "[Use the CLI — Scaffold a new Vite project directly from the terminal.](#scaffold-with-cli)":
@@ -569,7 +591,8 @@ const zh: Record<string, string> = {
   "[Open shadcn/create](/create?template=vite)":
     "[打开 shadcn/create](/create?template=vite)",
   "Wrap your root layout": "包住根布局",
-  "Add the `ThemeProvider` to your root layout.": "把 `ThemeProvider` 加到根布局。",
+  "Add the `ThemeProvider` to your root layout.":
+    "把 `ThemeProvider` 加到根布局。",
   "Add a mode toggle": "添加主题开关",
   "Place a mode toggle on your site to toggle between light and dark mode.":
     "在页面上放一个开关，用来切换浅色和深色。",
@@ -589,7 +612,8 @@ const zh: Record<string, string> = {
     "用 `render` 接上自定义链接，例如 Next.js 的 `Link`。",
   "See the [Base UI Navigation Menu](https://base-ui.com/react/components/navigation-menu#api-reference) documentation for more information.":
     "更多说明见 [Base UI Navigation Menu](https://base-ui.com/react/components/navigation-menu#api-reference) 文档。",
-  "Use the following composition to build a `Popover`:": "用下面这些部分组成一个 `Popover`：",
+  "Use the following composition to build a `Popover`:":
+    "用下面这些部分组成一个 `Popover`：",
   "A simple popover with a header, title, and description.":
     "一个带标题栏、标题和说明的简单弹出层。",
   Align: "对齐",
@@ -602,16 +626,18 @@ const zh: Record<string, string> = {
   "Use `ProgressLabel` and `ProgressValue` to add a label and value display.":
     "用 `ProgressLabel` 和 `ProgressValue` 显示标签和数值。",
   Label: "标签",
-  "A progress bar that can be controlled by a slider.": "可以用滑块控制的进度条。",
+  "A progress bar that can be controlled by a slider.":
+    "可以用滑块控制的进度条。",
   "See the [Base UI Progress](https://base-ui.com/react/components/progress#api-reference) documentation.":
     "见 [Base UI Progress](https://base-ui.com/react/components/progress#api-reference) 文档。",
   "Use the following composition to build a `ScrollArea`:":
     "用下面这些部分组成一个 `ScrollArea`：",
   'Use `ScrollBar` with `orientation="horizontal"` for horizontal scrolling.':
-    "给 `ScrollBar` 设置 `orientation=\"horizontal\"`，做成横向滚动。",
+    '给 `ScrollBar` 设置 `orientation="horizontal"`，做成横向滚动。',
   "See the [Base UI Scroll Area](https://base-ui.com/react/components/scroll-area#api-reference) documentation.":
     "见 [Base UI Scroll Area](https://base-ui.com/react/components/scroll-area#api-reference) 文档。",
-  "Use the following composition to build a `Select`:": "用下面这些部分组成一个 `Select`：",
+  "Use the following composition to build a `Select`:":
+    "用下面这些部分组成一个 `Select`：",
   "Align Item With Trigger": "与触发器对齐",
   "Use `alignItemWithTrigger` on `SelectContent` to control whether the selected item aligns with the trigger. When `true` (default), the popup positions so the selected item appears over the trigger. When `false`, the popup aligns to the trigger edge.":
     "用 `SelectContent` 的 `alignItemWithTrigger` 控制选中项是否和触发器对齐。设为 `true`（默认）时，弹出层会让选中项盖在触发器上。设为 `false` 时，弹出层对齐触发器边缘。",
@@ -624,7 +650,7 @@ const zh: Record<string, string> = {
   "See the [Base UI Select](https://base-ui.com/react/components/select#api-reference) documentation.":
     "见 [Base UI Select](https://base-ui.com/react/components/select#api-reference) 文档。",
   'Use `orientation="vertical"` for a vertical separator.':
-    "设置 `orientation=\"vertical\"`，做成垂直分隔线。",
+    '设置 `orientation="vertical"`，做成垂直分隔线。',
   Menu: "菜单",
   "Vertical separators between menu items with descriptions.":
     "带说明的菜单项之间使用垂直分隔线。",
@@ -632,7 +658,8 @@ const zh: Record<string, string> = {
   "Horizontal separators between list items.": "列表项之间使用水平分隔线。",
   "See the [Base UI Separator](https://base-ui.com/react/components/separator#api-reference) documentation.":
     "见 [Base UI Separator](https://base-ui.com/react/components/separator#api-reference) 文档。",
-  "Use the following composition to build a `Sheet`:": "用下面这些部分组成一个 `Sheet`：",
+  "Use the following composition to build a `Sheet`:":
+    "用下面这些部分组成一个 `Sheet`：",
   Side: "位置",
   "Use the `side` prop on `SheetContent` to set the edge of the screen where the sheet appears. Values are `top`, `right`, `bottom`, or `left`.":
     "用 `SheetContent` 的 `side` 决定抽屉从哪一边出现。可选 `top`、`right`、`bottom`、`left`。",
@@ -644,7 +671,8 @@ const zh: Record<string, string> = {
   Card: "卡片",
   Text: "文本",
   Table: "表格",
-  "Use the following composition to build a `Table`:": "用下面这些部分组成一个 `Table`：",
+  "Use the following composition to build a `Table`:":
+    "用下面这些部分组成一个 `Table`：",
   Footer: "表尾",
   "Use the `<TableFooter />` component to add a footer to the table.":
     "用 `<TableFooter />` 给表格加上表尾。",
@@ -657,12 +685,13 @@ const zh: Record<string, string> = {
     "更多说明见[数据表格](/docs/components/data-table)。",
   "You can also see an example of a data table in the [Tasks](/examples/tasks) demo.":
     "也可以在 [Tasks](/examples/tasks) 示例里看一张数据表格。",
-  "Use the following composition to build `Tabs`:": "用下面这些部分组成 `Tabs`：",
+  "Use the following composition to build `Tabs`:":
+    "用下面这些部分组成 `Tabs`：",
   Line: "线条",
   'Use the `variant="line"` prop on `TabsList` for a line style.':
-    "给 `TabsList` 设置 `variant=\"line\"`，使用线条样式。",
+    '给 `TabsList` 设置 `variant="line"`，使用线条样式。',
   'Use `orientation="vertical"` for vertical tabs.':
-    "设置 `orientation=\"vertical\"`，做成垂直标签页。",
+    '设置 `orientation="vertical"`，做成垂直标签页。',
   "See the [Base UI Tabs](https://base-ui.com/react/components/tabs#api-reference) documentation.":
     "见 [Base UI Tabs](https://base-ui.com/react/components/tabs#api-reference) 文档。",
   "Use `Field`, `FieldLabel`, and `FieldDescription` to create a textarea with a label and description.":
@@ -675,13 +704,16 @@ const zh: Record<string, string> = {
   "Pair with `Button` to create a textarea with a submit button.":
     "配上 `Button`，做成带提交按钮的多行输入。",
   'Use `variant="outline"` for an outline style.':
-    "设置 `variant=\"outline\"`，使用描边样式。",
+    '设置 `variant="outline"`，使用描边样式。',
   "With Text": "带文字",
-  "Use the `size` prop to change the size of the toggle.": "用 `size` 改变开关的尺寸。",
+  "Use the `size` prop to change the size of the toggle.":
+    "用 `size` 改变开关的尺寸。",
   "See the [Base UI Toggle](https://base-ui.com/react/components/toggle#api-reference) documentation.":
     "见 [Base UI Toggle](https://base-ui.com/react/components/toggle#api-reference) 文档。",
-  "Use the following composition to build a `Tooltip`:": "用下面这些部分组成一个 `Tooltip`：",
-  "Use the `side` prop to change the position of the tooltip.": "用 `side` 改变提示出现的位置。",
+  "Use the following composition to build a `Tooltip`:":
+    "用下面这些部分组成一个 `Tooltip`：",
+  "Use the `side` prop to change the position of the tooltip.":
+    "用 `side` 改变提示出现的位置。",
   "With Keyboard Shortcut": "带键盘快捷键",
   "Disabled Button": "禁用的按钮",
   "Show a tooltip on a disabled button by wrapping it with a span.":
@@ -700,14 +732,18 @@ const zh: Record<string, string> = {
     "更多说明见 [Base UI 文档](https://base-ui.com/react/components/aspect-ratio#api-reference)。",
   "The `<Command />` component uses the [`cmdk`](https://github.com/dip/cmdk) component by [Dip](https://www.dip.org/).":
     "`<Command />` 使用 [Dip](https://www.dip.org/) 的 [`cmdk`](https://github.com/dip/cmdk)。",
-  "Use the following composition to build a `Command`:": "用下面这些部分组成一个 `Command`：",
+  "Use the following composition to build a `Command`:":
+    "用下面这些部分组成一个 `Command`：",
   "A simple command menu in a dialog.": "对话框里的简单命令菜单。",
   Shortcuts: "快捷键",
-  "A command menu with groups, icons and separators.": "带分组、图标和分隔线的命令菜单。",
-  "Scrollable command menu with multiple items.": "条目很多、可以滚动的命令菜单。",
+  "A command menu with groups, icons and separators.":
+    "带分组、图标和分隔线的命令菜单。",
+  "Scrollable command menu with multiple items.":
+    "条目很多、可以滚动的命令菜单。",
   "See the [cmdk](https://github.com/dip/cmdk) documentation for more information.":
     "更多说明见 [cmdk](https://github.com/dip/cmdk) 文档。",
-  "Use the following composition to build a `HoverCard`:": "用下面这些部分组成一个 `HoverCard`：",
+  "Use the following composition to build a `HoverCard`:":
+    "用下面这些部分组成一个 `HoverCard`：",
   "Trigger Delays": "触发延迟",
   "Use `delay` and `closeDelay` on the trigger to control when the card opens and closes.":
     "在触发器上用 `delay` 和 `closeDelay` 控制卡片何时打开和关闭。",
@@ -718,11 +754,13 @@ const zh: Record<string, string> = {
   "See the [Base UI](https://base-ui.com/react/components/hover-card#api-reference) documentation for more information.":
     "更多说明见 [Base UI](https://base-ui.com/react/components/hover-card#api-reference) 文档。",
   Range: "范围",
-  "Use an array with two values for a range slider.": "传入两个数值，做成范围滑块。",
+  "Use an array with two values for a range slider.":
+    "传入两个数值，做成范围滑块。",
   "Multiple Thumbs": "多个滑块",
-  "Use an array with multiple values for multiple thumbs.": "传入多个数值，做成多个滑块。",
+  "Use an array with multiple values for multiple thumbs.":
+    "传入多个数值，做成多个滑块。",
   'Use `orientation="vertical"` for a vertical slider.':
-    "设置 `orientation=\"vertical\"`，做成垂直滑块。",
+    '设置 `orientation="vertical"`，做成垂直滑块。',
   "Use the `disabled` prop to disable the slider.": "用 `disabled` 禁用滑块。",
   "See the [Base UI Slider](https://base-ui.com/react/components/slider#api-reference) documentation.":
     "见 [Base UI Slider](https://base-ui.com/react/components/slider#api-reference) 文档。",
@@ -732,9 +770,9 @@ const zh: Record<string, string> = {
   "Use the `size-*` utility class to change the size of the spinner.":
     "用 `size-*` 工具类改变加载图标的大小。",
   'Add a spinner to a button to indicate a loading state. Place the `<Spinner />` before the label with `data-icon="inline-start"` for a start position, or after the label with `data-icon="inline-end"` for an end position.':
-    "在按钮里放加载图标表示正在加载。放在文字前面时加上 `data-icon=\"inline-start\"`，放在后面时加上 `data-icon=\"inline-end\"`。",
+    '在按钮里放加载图标表示正在加载。放在文字前面时加上 `data-icon="inline-start"`，放在后面时加上 `data-icon="inline-end"`。',
   'Add a spinner to a badge to indicate a loading state. Place the `<Spinner />` before the label with `data-icon="inline-start"` for a start position, or after the label with `data-icon="inline-end"` for an end position.':
-    "在徽章里放加载图标表示正在加载。放在文字前面时加上 `data-icon=\"inline-start\"`，放在后面时加上 `data-icon=\"inline-end\"`。",
+    '在徽章里放加载图标表示正在加载。放在文字前面时加上 `data-icon="inline-start"`，放在后面时加上 `data-icon="inline-end"`。',
   Empty: "空状态",
   "Choice Card": "选择卡片",
   "Card-style selection where `FieldLabel` wraps the entire `Field` for a clickable card pattern.":
@@ -743,23 +781,28 @@ const zh: Record<string, string> = {
     "给 `Switch` 加上 `disabled` 来禁用。要调整禁用样式，给 `Field` 加上 `data-disabled`。",
   "Add the `aria-invalid` prop to the `Switch` component to indicate an invalid state. Add the `data-invalid` prop to the `Field` component for styling.":
     "给 `Switch` 加上 `aria-invalid` 表示无效。要调整无效样式，给 `Field` 加上 `data-invalid`。",
-  "Use the `size` prop to change the size of the switch.": "用 `size` 改变开关的尺寸。",
+  "Use the `size` prop to change the size of the switch.":
+    "用 `size` 改变开关的尺寸。",
   "See the [Base UI Switch](https://base-ui.com/react/components/switch#api-reference) documentation.":
     "见 [Base UI Switch](https://base-ui.com/react/components/switch#api-reference) 文档。",
-  "Use the following composition to build a `Collapsible`:": "用下面这些部分组成一个 `Collapsible`：",
+  "Use the following composition to build a `Collapsible`:":
+    "用下面这些部分组成一个 `Collapsible`：",
   "Controlled State": "受控状态",
   "Use the `open` and `onOpenChange` props to control the state.":
     "用 `open` 和 `onOpenChange` 控制展开状态。",
   "Settings Panel": "设置面板",
-  "Use a trigger button to reveal additional settings.": "用触发按钮展开更多设置。",
+  "Use a trigger button to reveal additional settings.":
+    "用触发按钮展开更多设置。",
   "File Tree": "文件树",
   "Use nested collapsibles to build a file tree. In a conversation, this is the [File Tree](/docs/ai-elements/base/file-tree) pattern.":
     "用嵌套的折叠面板做文件树。在对话界面里，这就是 [File Tree](/docs/ai-elements/base/file-tree) 的写法。",
   "See the [Base UI](https://base-ui.com/react/components/collapsible#api-reference) documentation for more information.":
     "更多说明见 [Base UI](https://base-ui.com/react/components/collapsible#api-reference) 文档。",
-  "Use the following composition to build a `Menubar`:": "用下面这些部分组成一个 `Menubar`：",
+  "Use the following composition to build a `Menubar`:":
+    "用下面这些部分组成一个 `Menubar`：",
   Checkbox: "复选框",
-  "Use `MenubarCheckboxItem` for toggleable options.": "用 `MenubarCheckboxItem` 做可切换的选项。",
+  "Use `MenubarCheckboxItem` for toggleable options.":
+    "用 `MenubarCheckboxItem` 做可切换的选项。",
   Radio: "单选",
   "Use `MenubarRadioGroup` and `MenubarRadioItem` for single-select options.":
     "用 `MenubarRadioGroup` 和 `MenubarRadioItem` 做单选。",
@@ -768,7 +811,8 @@ const zh: Record<string, string> = {
     "用 `MenubarSub`、`MenubarSubTrigger` 和 `MenubarSubContent` 做嵌套菜单。",
   "See the [Base UI Menubar](https://base-ui.com/react/components/menubar#api-reference) documentation.":
     "见 [Base UI Menubar](https://base-ui.com/react/components/menubar#api-reference) 文档。",
-  "Use the following composition to build an `Accordion`:": "用下面这些部分组成一个 `Accordion`：",
+  "Use the following composition to build an `Accordion`:":
+    "用下面这些部分组成一个 `Accordion`：",
   "A basic accordion that shows one item at a time. The first item is open by default.":
     "基础手风琴一次只展开一项。默认展开第一项。",
   Multiple: "多项",
@@ -779,16 +823,19 @@ const zh: Record<string, string> = {
   Borders: "边框",
   "Add `border` to the `Accordion` and `border-b last:border-b-0` to the `AccordionItem` to add borders to the items.":
     "给 `Accordion` 加上 `border`，给 `AccordionItem` 加上 `border-b last:border-b-0`，为每一项加上边框。",
-  "Wrap the `Accordion` in a `Card` component.": "把 `Accordion` 放进 `Card` 里。",
+  "Wrap the `Accordion` in a `Card` component.":
+    "把 `Accordion` 放进 `Card` 里。",
   "See the [Base UI](https://base-ui.com/react/components/accordion#api-reference) documentation for more information.":
     "更多说明见 [Base UI](https://base-ui.com/react/components/accordion#api-reference) 文档。",
-  "Use the `variant` prop to change the variant of the badge.": "用 `variant` 改变徽章样式。",
+  "Use the `variant` prop to change the variant of the badge.":
+    "用 `variant` 改变徽章样式。",
   'You can render an icon inside the badge. Use `data-icon="inline-start"` to render the icon on the left and `data-icon="inline-end"` to render the icon on the right.':
-    "可以在徽章里放图标。`data-icon=\"inline-start\"` 放在左边，`data-icon=\"inline-end\"` 放在右边。",
+    '可以在徽章里放图标。`data-icon="inline-start"` 放在左边，`data-icon="inline-end"` 放在右边。',
   "With Spinner": "带加载图标",
   'You can render a spinner inside the badge. Remember to add the `data-icon="inline-start"` or `data-icon="inline-end"` prop to the spinner.':
-    "可以在徽章里放加载图标。记得给它加上 `data-icon=\"inline-start\"` 或 `data-icon=\"inline-end\"`。",
-  "Use the `render` prop to render a link as a badge.": "用 `render` 把链接渲染成徽章。",
+    '可以在徽章里放加载图标。记得给它加上 `data-icon="inline-start"` 或 `data-icon="inline-end"`。',
+  "Use the `render` prop to render a link as a badge.":
+    "用 `render` 把链接渲染成徽章。",
   "Custom Colors": "自定义颜色",
   "You can customize the colors of a badge by adding custom classes such as `bg-green-50 dark:bg-green-800` to the `Badge` component.":
     "给 `Badge` 加上自定义类名来改颜色，例如 `bg-green-50 dark:bg-green-800`。",
@@ -806,7 +853,8 @@ const zh: Record<string, string> = {
     "用 `FieldContent` 和 `FieldDescription` 放辅助说明。",
   "Use the `disabled` prop to prevent interaction and add the `data-disabled` attribute to the `<Field>` component for disabled styles.":
     "用 `disabled` 禁止操作，并给 `<Field>` 加上 `data-disabled` 来显示禁用样式。",
-  "Use multiple fields to create a checkbox list.": "用多个字段做成复选框列表。",
+  "Use multiple fields to create a checkbox list.":
+    "用多个字段做成复选框列表。",
   "See the [Base UI](https://base-ui.com/react/components/checkbox#api-reference) documentation for more information.":
     "更多说明见 [Base UI](https://base-ui.com/react/components/checkbox#api-reference) 文档。",
   "Use the following composition to build `Kbd` and `KbdGroup`:":
@@ -820,10 +868,12 @@ const zh: Record<string, string> = {
     "把 `Kbd` 放进 `Tooltip`，在提示里显示按键。",
   "You can use the `Kbd` component inside a `InputGroupAddon` component to display a keyboard key inside an input group.":
     "把 `Kbd` 放进 `InputGroupAddon`，在输入组里显示按键。",
-  "Use the `Kbd` component to display a keyboard key.": "用 `Kbd` 显示一个键盘按键。",
+  "Use the `Kbd` component to display a keyboard key.":
+    "用 `Kbd` 显示一个键盘按键。",
   "Use the `KbdGroup` component to group `Kbd` components together.":
     "用 `KbdGroup` 把多个 `Kbd` 组合在一起。",
-  "Use the following composition to build a `RadioGroup`:": "用下面这些部分组成一个 `RadioGroup`：",
+  "Use the following composition to build a `RadioGroup`:":
+    "用下面这些部分组成一个 `RadioGroup`：",
   "Radio group items with a description using the `Field` component.":
     "用 `Field` 给单选项加上说明。",
   "Use `FieldLabel` to wrap the entire `Field` for a clickable card-style selection.":
@@ -864,32 +914,37 @@ const zh: Record<string, string> = {
   "Use the following composition to build a `ResizablePanelGroup`:":
     "用下面这些部分组成一个 `ResizablePanelGroup`：",
   'Use `orientation="vertical"` for vertical resizing.':
-    "设置 `orientation=\"vertical\"`，改成垂直调整大小。",
+    '设置 `orientation="vertical"`，改成垂直调整大小。',
   Handle: "拖动手柄",
   "Use the `withHandle` prop on `ResizableHandle` to show a visible handle.":
     "给 `ResizableHandle` 加上 `withHandle`，显示可见的拖动手柄。",
   "See the [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels/tree/main/packages/react-resizable-panels) documentation.":
     "见 [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels/tree/main/packages/react-resizable-panels) 文档。",
-  "2025-02-02 `react-resizable-panels` v4": "2025-02-02 `react-resizable-panels` v4",
+  "2025-02-02 `react-resizable-panels` v4":
+    "2025-02-02 `react-resizable-panels` v4",
   "Updated to `react-resizable-panels` v4. See the [v4.0.0 release notes](https://github.com/bvaughn/react-resizable-panels/releases/tag/4.0.0) for full details.":
     "已更新到 `react-resizable-panels` v4。完整变化见 [v4.0.0 发布说明](https://github.com/bvaughn/react-resizable-panels/releases/tag/4.0.0)。",
   "If you're using `react-resizable-panels` primitives directly, note the following changes:":
     "如果直接使用 `react-resizable-panels` 的底层组件，请注意这些变化：",
   "The shadcn/ui wrapper components (`ResizablePanelGroup`, `ResizablePanel`, `ResizableHandle`) remain unchanged.":
     "shadcn/ui 的封装组件（`ResizablePanelGroup`、`ResizablePanel`、`ResizableHandle`）没有变化。",
-  "Use the following composition to build a `ToggleGroup`:": "用下面这些部分组成一个 `ToggleGroup`：",
-  "Use the `size` prop to change the size of the toggle group.": "用 `size` 改变切换组的尺寸。",
+  "Use the following composition to build a `ToggleGroup`:":
+    "用下面这些部分组成一个 `ToggleGroup`：",
+  "Use the `size` prop to change the size of the toggle group.":
+    "用 `size` 改变切换组的尺寸。",
   Spacing: "间距",
-  "Use `spacing` to add spacing between toggle group items.": "用 `spacing` 给切换组的各项加上间距。",
+  "Use `spacing` to add spacing between toggle group items.":
+    "用 `spacing` 给切换组的各项加上间距。",
   'Use `orientation="vertical"` for vertical toggle groups.':
-    "设置 `orientation=\"vertical\"`，做成垂直切换组。",
+    '设置 `orientation="vertical"`，做成垂直切换组。',
   "A custom toggle group example.": "一个自定义切换组示例。",
   "See the [Base UI Toggle Group](https://base-ui.com/react/components/toggle-group#api-reference) documentation.":
     "见 [Base UI Toggle Group](https://base-ui.com/react/components/toggle-group#api-reference) 文档。",
   "2026-05-17 Default Spacing": "2026-05-17 默认间距",
   "Changed the default `spacing` from `0` to `2` so toggle groups render with space between items by default. Use `spacing={0}` for connected items.":
     "默认 `spacing` 从 `0` 改成 `2`，切换组各项之间默认留出空隙。连在一起的项使用 `spacing={0}`。",
-  "Use the following composition to build a `Pagination`:": "用下面这些部分组成一个 `Pagination`：",
+  "Use the following composition to build a `Pagination`:":
+    "用下面这些部分组成一个 `Pagination`：",
   Simple: "简单",
   "A simple pagination with only page numbers.": "只有页码的简单分页。",
   "Icons Only": "仅图标",
@@ -905,17 +960,18 @@ const zh: Record<string, string> = {
     "如果是从旧版 `Pagination` 升级，需要按下面补上 `text` 属性：",
   "Update `PaginationPrevious`.": "更新 `PaginationPrevious`。",
   "Update `PaginationNext`.": "更新 `PaginationNext`。",
-  "Use the following composition to build an `AlertDialog`:": "用下面这些部分组成一个 `AlertDialog`：",
+  "Use the following composition to build an `AlertDialog`:":
+    "用下面这些部分组成一个 `AlertDialog`：",
   "A basic alert dialog with a title, description, and cancel and continue buttons.":
     "带标题、说明、取消和继续按钮的基础警告框。",
   Media: "媒体",
-  "Use the `size=\"sm\"` prop to make the alert dialog smaller.":
-    "设置 `size=\"sm\"`，让警告框变小。",
+  'Use the `size="sm"` prop to make the alert dialog smaller.':
+    '设置 `size="sm"`，让警告框变小。',
   "Use the `AlertDialogMedia` component to add a media element such as an icon or image to the alert dialog.":
     "用 `AlertDialogMedia` 在警告框里放图标或图片。",
   "Small with Media": "小号并带媒体",
-  "Use the `size=\"sm\"` prop to make the alert dialog smaller and the `AlertDialogMedia` component to add a media element such as an icon or image to the alert dialog.":
-    "设置 `size=\"sm\"` 让警告框变小，并用 `AlertDialogMedia` 放图标或图片。",
+  'Use the `size="sm"` prop to make the alert dialog smaller and the `AlertDialogMedia` component to add a media element such as an icon or image to the alert dialog.':
+    '设置 `size="sm"` 让警告框变小，并用 `AlertDialogMedia` 放图标或图片。',
   "Use the `AlertDialogAction` component to add a destructive action button to the alert dialog.":
     "用 `AlertDialogAction` 添加一个危险操作按钮。",
   size: "尺寸",
@@ -925,7 +981,8 @@ const zh: Record<string, string> = {
     "其他组件和属性见 [Base UI 文档](https://base-ui.com/react/components/alert-dialog#api-reference)。",
   "Input OTP is built on top of [input-otp](https://github.com/guilhermerodz/input-otp) by [@guilherme_rodz](https://twitter.com/guilherme_rodz).":
     "Input OTP 基于 [@guilherme_rodz](https://twitter.com/guilherme_rodz) 的 [input-otp](https://github.com/guilhermerodz/input-otp)。",
-  "Use the following composition to build an `InputOTP`:": "用下面这些部分组成一个 `InputOTP`：",
+  "Use the following composition to build an `InputOTP`:":
+    "用下面这些部分组成一个 `InputOTP`：",
   Pattern: "格式",
   "Use the `pattern` prop to define a custom pattern for the OTP input.":
     "用 `pattern` 给验证码输入指定格式。",
@@ -955,7 +1012,8 @@ const zh: Record<string, string> = {
     "日期选择器由 `Popover` 和 `Calendar` 组成（没有单独的 `DatePicker` 根组件）：",
   "A basic date picker component.": "一个基础的日期选择器。",
   "Range Picker": "范围选择",
-  "A date picker component for selecting a range of dates.": "用来选择一段日期的日期选择器。",
+  "A date picker component for selecting a range of dates.":
+    "用来选择一段日期的日期选择器。",
   "Date of Birth": "出生日期",
   "A date picker component for selecting a date of birth. This component includes a dropdown caption layout for date and month selection.":
     "用来选择出生日期。包含下拉式的年月选择。",
@@ -968,17 +1026,20 @@ const zh: Record<string, string> = {
   "Natural Language Picker": "自然语言选择",
   "This component uses the `chrono-node` library to parse natural language dates.":
     "这个组件用 `chrono-node` 解析自然语言日期。",
-  "Use the following composition to build an `Alert`:": "用下面这些部分组成一个 `Alert`：",
-  "A basic alert with an icon, title and description.": "带图标、标题和说明的基础提示。",
+  "Use the following composition to build an `Alert`:":
+    "用下面这些部分组成一个 `Alert`：",
+  "A basic alert with an icon, title and description.":
+    "带图标、标题和说明的基础提示。",
   'Use `variant="destructive"` to create a destructive alert.':
-    "设置 `variant=\"destructive\"`，做成危险提示。",
+    '设置 `variant="destructive"`，做成危险提示。',
   "Use `AlertAction` to add a button or other action element to the alert.":
     "用 `AlertAction` 在提示里放按钮或其他操作。",
   "You can customize the alert colors by adding custom classes such as `bg-amber-50 dark:bg-amber-950` to the `Alert` component.":
     "给 `Alert` 加上自定义类名来改颜色，例如 `bg-amber-50 dark:bg-amber-950`。",
   "The `Alert` component displays a callout for user attention.":
     "`Alert` 用来显示一条需要注意的提示。",
-  "The `AlertTitle` component displays the title of the alert.": "`AlertTitle` 显示提示的标题。",
+  "The `AlertTitle` component displays the title of the alert.":
+    "`AlertTitle` 显示提示的标题。",
   "The `AlertDescription` component displays the description or content of the alert.":
     "`AlertDescription` 显示提示的说明或内容。",
   "The `AlertAction` component displays an action element (like a button) positioned absolutely in the top-right corner of the alert.":
@@ -987,7 +1048,14 @@ const zh: Record<string, string> = {
 
 const ja: Record<string, string> = {
   "Get Started": "はじめに",
-  Introduction: "紹介",
+  Introduction: "はじめに",
+  Theming: "テーマ",
+  "Import the component from its own entry point:":
+    "コンポーネントごとの入口から import します。",
+  "First time here? Follow the [installation guide](/docs/installation) to import the styles and set up Tailwind CSS.":
+    "初めての場合は、[インストールガイド](/docs/installation)に従ってスタイルを読み込み、Tailwind CSS を設定してください。",
+  "View component source": "コンポーネントのソースを見る",
+  "This example could not be rendered.": "このサンプルは表示できませんでした。",
   Installation: "インストール",
   CLI: "コマンド",
   "Manual installation": "手動インストール",
@@ -1013,10 +1081,12 @@ const ja: Record<string, string> = {
     "ライブラリにあるコンポーネントをすべて掲載しています。今後も追加していきます。",
   "A vertically stacked set of interactive headings that each reveal a section of content.":
     "縦に並んだ見出しです。それぞれが一段の内容を開きます。",
-  "Displays a callout for user attention.": "ユーザーの注意を引くコールアウトを表示します。",
+  "Displays a callout for user attention.":
+    "ユーザーの注意を引くコールアウトを表示します。",
   "A modal dialog that interrupts the user with important content and expects a response.":
     "重要な内容でユーザーの操作を中断し、応答を求めるモーダルダイアログです。",
-  "Displays content within a desired ratio.": "指定した比率で内容を表示します。",
+  "Displays content within a desired ratio.":
+    "指定した比率で内容を表示します。",
   "Displays a file or image attachment with media, metadata, upload state, and actions.":
     "ファイルや画像の添付を、メディア、メタデータ、アップロード状態、操作とともに表示します。",
   "An image element with a fallback for representing the user.":
@@ -1051,7 +1121,8 @@ const ja: Record<string, string> = {
     "検索とクイック操作のためのコマンドメニューです。",
   "Displays a menu of actions triggered by a right click.":
     "右クリックで開く操作メニューです。",
-  "Adding dark mode to your Vite app.": "Vite アプリにダークモードを追加します。",
+  "Adding dark mode to your Vite app.":
+    "Vite アプリにダークモードを追加します。",
   "Powerful table and datagrids built using TanStack Table.":
     "TanStack Table で作るテーブルとデータグリッドです。",
   "A date picker component with range and presets.":
@@ -1406,7 +1477,8 @@ const ja: Record<string, string> = {
   "We are going to build a table to show recent payments. Here's what our data looks like:":
     "最近の支払いを表示するテーブルを作ります。データは次のとおりです。",
   "Project Structure": "プロジェクト構成",
-  "Start by creating the following file structure:": "まず次のファイル構成を作ります。",
+  "Start by creating the following file structure:":
+    "まず次のファイル構成を作ります。",
   "I'm using a Next.js example here but this works for any other React framework.":
     "ここでは Next.js の例を使いますが、他の React フレームワークでも同じです。",
   "`columns.tsx` (client component) will contain our column definitions.":
@@ -1465,7 +1537,8 @@ const ja: Record<string, string> = {
   "See [Reusable Components](#reusable-components) section for a more advanced pagination component.":
     "より詳しいページネーションコンポーネントは[再利用できるコンポーネント](#reusable-components)を見てください。",
   Sorting: "並べ替え",
-  "Let's make the email column sortable.": "メール列を並べ替えられるようにします。",
+  "Let's make the email column sortable.":
+    "メール列を並べ替えられるようにします。",
   "The `rowSortingFeature` and sorted row model are already registered in our features object, so all that's left is wiring up the sorting state.":
     "`rowSortingFeature` とソート済み行モデルは features に登録済みなので、あとは並べ替えの状態をつなぐだけです。",
   "Update `<DataTable>`": "`<DataTable>` を更新する",
@@ -1504,7 +1577,8 @@ const ja: Record<string, string> = {
   "Add pagination controls to your table including page size and selection count.":
     "ページサイズと選択件数を含むページ操作をテーブルに追加します。",
   "Column toggle": "列の表示切り替え",
-  "A component to toggle column visibility.": "列の表示を切り替えるコンポーネントです。",
+  "A component to toggle column visibility.":
+    "列の表示を切り替えるコンポーネントです。",
   "Use the following composition to build a `Dialog`:":
     "次の構成で `Dialog` を組み立てます。",
   "Custom Close Button": "独自の閉じるボタン",
@@ -1565,7 +1639,8 @@ const ja: Record<string, string> = {
   "[Existing Project — Add shadcn/ui to an app you already created.](#existing-project)":
     "[既存プロジェクト — すでに作ったアプリへ shadcn/ui を追加します。](#existing-project)",
   "[Open shadcn/create](/create)": "[shadcn/create を開く](/create)",
-  "[Manual](/docs/installation/manual)": "[手動インストール](/docs/installation/manual)",
+  "[Manual](/docs/installation/manual)":
+    "[手動インストール](/docs/installation/manual)",
   "[Use shadcn/create — Build your preset and generate a Vite project command.](#scaffold-with-create)":
     "[shadcn/create を使う — プリセットを作り、Vite プロジェクトのコマンドを生成します。](#scaffold-with-create)",
   "[Use the CLI — Scaffold a new Vite project directly from the terminal.](#scaffold-with-cli)":
@@ -1603,7 +1678,8 @@ const ja: Record<string, string> = {
   Align: "配置",
   "Use the `align` prop on `PopoverContent` to control the horizontal alignment.":
     "`PopoverContent` の `align` で水平方向の配置を決めます。",
-  "A popover with form fields inside.": "中にフォームフィールドがあるポップオーバーです。",
+  "A popover with form fields inside.":
+    "中にフォームフィールドがあるポップオーバーです。",
   "See the [Base UI Popover](https://base-ui.com/react/components/popover#api-reference) documentation.":
     "[Base UI Popover](https://base-ui.com/react/components/popover#api-reference) のドキュメントを参照してください。",
   "With label and value": "ラベルと値",
@@ -1628,7 +1704,8 @@ const ja: Record<string, string> = {
   "Use `SelectGroup`, `SelectLabel`, and `SelectSeparator` to organize items.":
     "`SelectGroup`、`SelectLabel`、`SelectSeparator` で項目を整理します。",
   Scrollable: "スクロール",
-  "A select with many items that scrolls.": "項目が多く、スクロールするセレクトです。",
+  "A select with many items that scrolls.":
+    "項目が多く、スクロールするセレクトです。",
   "Add the `data-invalid` attribute to the `Field` component and the `aria-invalid` attribute to the `SelectTrigger` component to show an error state.":
     "`Field` に `data-invalid` を、`SelectTrigger` に `aria-invalid` を付けると、エラー状態を表示できます。",
   "See the [Base UI Select](https://base-ui.com/react/components/select#api-reference) documentation.":
@@ -1639,7 +1716,8 @@ const ja: Record<string, string> = {
   "Vertical separators between menu items with descriptions.":
     "説明付きのメニュー項目の間に、垂直の区切り線を置きます。",
   List: "リスト",
-  "Horizontal separators between list items.": "リスト項目の間に、水平の区切り線を置きます。",
+  "Horizontal separators between list items.":
+    "リスト項目の間に、水平の区切り線を置きます。",
   "See the [Base UI Separator](https://base-ui.com/react/components/separator#api-reference) documentation.":
     "[Base UI Separator](https://base-ui.com/react/components/separator#api-reference) のドキュメントを参照してください。",
   "Use the following composition to build a `Sheet`:":
@@ -1669,7 +1747,8 @@ const ja: Record<string, string> = {
     "詳しくは[データテーブル](/docs/components/data-table)を参照してください。",
   "You can also see an example of a data table in the [Tasks](/examples/tasks) demo.":
     "[Tasks](/examples/tasks) のデモにもデータテーブルの例があります。",
-  "Use the following composition to build `Tabs`:": "次の構成で `Tabs` を組み立てます。",
+  "Use the following composition to build `Tabs`:":
+    "次の構成で `Tabs` を組み立てます。",
   Line: "ライン",
   'Use the `variant="line"` prop on `TabsList` for a line style.':
     "`TabsList` の `variant` を `line` にすると、ラインスタイルになります。",
@@ -1717,7 +1796,8 @@ const ja: Record<string, string> = {
     "`<Command />` は [Dip](https://www.dip.org/) の [`cmdk`](https://github.com/dip/cmdk) を使います。",
   "Use the following composition to build a `Command`:":
     "次の構成で `Command` を組み立てます。",
-  "A simple command menu in a dialog.": "ダイアログ内の簡単なコマンドメニューです。",
+  "A simple command menu in a dialog.":
+    "ダイアログ内の簡単なコマンドメニューです。",
   Shortcuts: "ショートカット",
   "A command menu with groups, icons and separators.":
     "グループ、アイコン、区切り線のあるコマンドメニューです。",
@@ -1744,7 +1824,8 @@ const ja: Record<string, string> = {
     "複数の値を持つ配列で、つまみを複数にします。",
   'Use `orientation="vertical"` for a vertical slider.':
     "`orientation` を `vertical` にすると、垂直のスライダーになります。",
-  "Use the `disabled` prop to disable the slider.": "`disabled` でスライダーを無効にします。",
+  "Use the `disabled` prop to disable the slider.":
+    "`disabled` でスライダーを無効にします。",
   "See the [Base UI Slider](https://base-ui.com/react/components/slider#api-reference) documentation.":
     "[Base UI Slider](https://base-ui.com/react/components/slider#api-reference) のドキュメントを参照してください。",
   Customization: "カスタマイズ",
@@ -1753,9 +1834,9 @@ const ja: Record<string, string> = {
   "Use the `size-*` utility class to change the size of the spinner.":
     "`size-*` ユーティリティでスピナーの大きさを変えます。",
   'Add a spinner to a button to indicate a loading state. Place the `<Spinner />` before the label with `data-icon="inline-start"` for a start position, or after the label with `data-icon="inline-end"` for an end position.':
-    "ボタンにスピナーを置いて読み込み中を示します。ラベルの前に置くときは `data-icon=\"inline-start\"`、後ろに置くときは `data-icon=\"inline-end\"` を付けます。",
+    'ボタンにスピナーを置いて読み込み中を示します。ラベルの前に置くときは `data-icon="inline-start"`、後ろに置くときは `data-icon="inline-end"` を付けます。',
   'Add a spinner to a badge to indicate a loading state. Place the `<Spinner />` before the label with `data-icon="inline-start"` for a start position, or after the label with `data-icon="inline-end"` for an end position.':
-    "バッジにスピナーを置いて読み込み中を示します。ラベルの前に置くときは `data-icon=\"inline-start\"`、後ろに置くときは `data-icon=\"inline-end\"` を付けます。",
+    'バッジにスピナーを置いて読み込み中を示します。ラベルの前に置くときは `data-icon="inline-start"`、後ろに置くときは `data-icon="inline-end"` を付けます。',
   Empty: "空の状態",
   "Choice Card": "選択カード",
   "Card-style selection where `FieldLabel` wraps the entire `Field` for a clickable card pattern.":
@@ -1764,7 +1845,8 @@ const ja: Record<string, string> = {
     "`Switch` に `disabled` を付けると無効になります。見た目は `Field` に `data-disabled` を付けて整えます。",
   "Add the `aria-invalid` prop to the `Switch` component to indicate an invalid state. Add the `data-invalid` prop to the `Field` component for styling.":
     "`Switch` に `aria-invalid` を付けると無効値を示します。見た目は `Field` に `data-invalid` を付けて整えます。",
-  "Use the `size` prop to change the size of the switch.": "`size` でスイッチの大きさを変えます。",
+  "Use the `size` prop to change the size of the switch.":
+    "`size` でスイッチの大きさを変えます。",
   "See the [Base UI Switch](https://base-ui.com/react/components/switch#api-reference) documentation.":
     "[Base UI Switch](https://base-ui.com/react/components/switch#api-reference) のドキュメントを参照してください。",
   "Use the following composition to build a `Collapsible`:":
@@ -1805,16 +1887,17 @@ const ja: Record<string, string> = {
   Borders: "境界線",
   "Add `border` to the `Accordion` and `border-b last:border-b-0` to the `AccordionItem` to add borders to the items.":
     "`Accordion` に `border` を、`AccordionItem` に `border-b last:border-b-0` を付けると、項目に境界線が付きます。",
-  "Wrap the `Accordion` in a `Card` component.": "`Accordion` を `Card` で包みます。",
+  "Wrap the `Accordion` in a `Card` component.":
+    "`Accordion` を `Card` で包みます。",
   "See the [Base UI](https://base-ui.com/react/components/accordion#api-reference) documentation for more information.":
     "詳しくは [Base UI](https://base-ui.com/react/components/accordion#api-reference) のドキュメントを参照してください。",
   "Use the `variant` prop to change the variant of the badge.":
     "`variant` でバッジの種類を変えます。",
   'You can render an icon inside the badge. Use `data-icon="inline-start"` to render the icon on the left and `data-icon="inline-end"` to render the icon on the right.':
-    "バッジの中にアイコンを置けます。左は `data-icon=\"inline-start\"`、右は `data-icon=\"inline-end\"` です。",
+    'バッジの中にアイコンを置けます。左は `data-icon="inline-start"`、右は `data-icon="inline-end"` です。',
   "With Spinner": "スピナー付き",
   'You can render a spinner inside the badge. Remember to add the `data-icon="inline-start"` or `data-icon="inline-end"` prop to the spinner.':
-    "バッジの中にスピナーを置けます。スピナーには `data-icon=\"inline-start\"` または `data-icon=\"inline-end\"` を付けてください。",
+    'バッジの中にスピナーを置けます。スピナーには `data-icon="inline-start"` または `data-icon="inline-end"` を付けてください。',
   "Use the `render` prop to render a link as a badge.":
     "`render` で、リンクをバッジとして描画します。",
   "Custom Colors": "独自の色",
@@ -1849,7 +1932,8 @@ const ja: Record<string, string> = {
     "`Tooltip` の中に `Kbd` を置くと、キー付きのツールチップを表示できます。",
   "You can use the `Kbd` component inside a `InputGroupAddon` component to display a keyboard key inside an input group.":
     "`InputGroupAddon` の中に `Kbd` を置くと、入力グループ内にキーを表示できます。",
-  "Use the `Kbd` component to display a keyboard key.": "`Kbd` でキーボードのキーを表示します。",
+  "Use the `Kbd` component to display a keyboard key.":
+    "`Kbd` でキーボードのキーを表示します。",
   "Use the `KbdGroup` component to group `Kbd` components together.":
     "`KbdGroup` で複数の `Kbd` をまとめます。",
   "Use the following composition to build a `RadioGroup`:":
@@ -1900,7 +1984,8 @@ const ja: Record<string, string> = {
     "`ResizableHandle` の `withHandle` で、見えるハンドルを表示します。",
   "See the [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels/tree/main/packages/react-resizable-panels) documentation.":
     "[react-resizable-panels](https://github.com/bvaughn/react-resizable-panels/tree/main/packages/react-resizable-panels) のドキュメントを参照してください。",
-  "2025-02-02 `react-resizable-panels` v4": "2025-02-02 `react-resizable-panels` v4",
+  "2025-02-02 `react-resizable-panels` v4":
+    "2025-02-02 `react-resizable-panels` v4",
   "Updated to `react-resizable-panels` v4. See the [v4.0.0 release notes](https://github.com/bvaughn/react-resizable-panels/releases/tag/4.0.0) for full details.":
     "`react-resizable-panels` v4 に更新しました。詳細は [v4.0.0 のリリースノート](https://github.com/bvaughn/react-resizable-panels/releases/tag/4.0.0)を参照してください。",
   "If you're using `react-resizable-panels` primitives directly, note the following changes:":
@@ -1925,7 +2010,8 @@ const ja: Record<string, string> = {
   "Use the following composition to build a `Pagination`:":
     "次の構成で `Pagination` を組み立てます。",
   Simple: "シンプル",
-  "A simple pagination with only page numbers.": "ページ番号だけのシンプルなページネーションです。",
+  "A simple pagination with only page numbers.":
+    "ページ番号だけのシンプルなページネーションです。",
   "Icons Only": "アイコンのみ",
   "Use just the previous and next buttons without page numbers. This is useful for data tables with a rows per page selector.":
     "ページ番号なしで、前へ・次へだけを使います。ページあたりの行数を選ぶデータテーブルに向いています。",
@@ -1944,13 +2030,13 @@ const ja: Record<string, string> = {
   "A basic alert dialog with a title, description, and cancel and continue buttons.":
     "タイトル、説明、キャンセルと続行のボタンがある基本の警告ダイアログです。",
   Media: "メディア",
-  "Use the `size=\"sm\"` prop to make the alert dialog smaller.":
-    "`size=\"sm\"` で警告ダイアログを小さくします。",
+  'Use the `size="sm"` prop to make the alert dialog smaller.':
+    '`size="sm"` で警告ダイアログを小さくします。',
   "Use the `AlertDialogMedia` component to add a media element such as an icon or image to the alert dialog.":
     "`AlertDialogMedia` で、アイコンや画像などのメディアを警告ダイアログに追加します。",
   "Small with Media": "小サイズとメディア",
-  "Use the `size=\"sm\"` prop to make the alert dialog smaller and the `AlertDialogMedia` component to add a media element such as an icon or image to the alert dialog.":
-    "`size=\"sm\"` で小さくし、`AlertDialogMedia` でアイコンや画像を追加します。",
+  'Use the `size="sm"` prop to make the alert dialog smaller and the `AlertDialogMedia` component to add a media element such as an icon or image to the alert dialog.':
+    '`size="sm"` で小さくし、`AlertDialogMedia` でアイコンや画像を追加します。',
   "Use the `AlertDialogAction` component to add a destructive action button to the alert dialog.":
     "`AlertDialogAction` で、破壊的な操作ボタンを追加します。",
   size: "サイズ",
@@ -1968,7 +2054,8 @@ const ja: Record<string, string> = {
   Separator: "区切り",
   "Use the `<InputOTPSeparator />` component to add a separator between input groups.":
     "`<InputOTPSeparator />` で入力グループの間に区切りを入れます。",
-  "Use the `disabled` prop to disable the input.": "`disabled` で入力を無効にします。",
+  "Use the `disabled` prop to disable the input.":
+    "`disabled` で入力を無効にします。",
   "Use the `value` and `onChange` props to control the input value.":
     "`value` と `onChange` で入力値を制御します。",
   "Use `aria-invalid` on the slots to show an error state.":
@@ -1991,7 +2078,8 @@ const ja: Record<string, string> = {
     "日付選択は `Popover` と `Calendar` で作ります（`DatePicker` というルートコンポーネントはありません）。",
   "A basic date picker component.": "基本の日付選択です。",
   "Range Picker": "範囲の選択",
-  "A date picker component for selecting a range of dates.": "日付の範囲を選ぶ日付選択です。",
+  "A date picker component for selecting a range of dates.":
+    "日付の範囲を選ぶ日付選択です。",
   "Date of Birth": "生年月日",
   "A date picker component for selecting a date of birth. This component includes a dropdown caption layout for date and month selection.":
     "生年月日を選ぶ日付選択です。年月をドロップダウンで選べます。",
@@ -2004,7 +2092,8 @@ const ja: Record<string, string> = {
   "Natural Language Picker": "自然言語での選択",
   "This component uses the `chrono-node` library to parse natural language dates.":
     "このコンポーネントは `chrono-node` で自然言語の日付を解釈します。",
-  "Use the following composition to build an `Alert`:": "次の構成で `Alert` を組み立てます。",
+  "Use the following composition to build an `Alert`:":
+    "次の構成で `Alert` を組み立てます。",
   "A basic alert with an icon, title and description.":
     "アイコン、タイトル、説明のある基本のアラートです。",
   'Use `variant="destructive"` to create a destructive alert.':
@@ -2021,6 +2110,20 @@ const ja: Record<string, string> = {
     "`AlertDescription` はアラートの説明または内容を表示します。",
   "The `AlertAction` component displays an action element (like a button) positioned absolutely in the top-right corner of the alert.":
     "`AlertAction` は、アラートの右上に絶対配置で操作（ボタンなど）を表示します。",
+}
+
+for (const page of pageTranslations) {
+  for (const [text, [zhText, jaText]] of Object.entries(page)) {
+    zh[text] = zhText
+    ja[text] = jaText
+  }
+}
+
+export const translations = { zh, ja }
+
+export function hasTranslation(locale: Locale, text: string) {
+  if (locale === "en") return true
+  return Object.hasOwn(locale === "zh" ? zh : ja, text)
 }
 
 export function translate(locale: Locale, text: string) {

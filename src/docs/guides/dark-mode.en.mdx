@@ -1,0 +1,85 @@
+---
+title: Dark Mode
+description: Switch between light and dark themes with the dark class.
+---
+
+Dark mode is driven by a `dark` class on the `<html>` element. Light and dark share the same class names; only the CSS variables change, including the glass variables.
+
+```html
+<html class="dark">
+```
+
+## Toggle the theme
+
+A minimal toggle that follows the system setting and remembers the user's choice:
+
+```tsx title="src/theme.ts"
+type Theme = "light" | "dark" | "system"
+
+export function applyTheme(theme: Theme) {
+  const dark =
+    theme === "dark" ||
+    (theme === "system" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches)
+  document.documentElement.classList.toggle("dark", dark)
+  localStorage.setItem("theme", theme)
+}
+```
+
+```tsx
+import { Button } from "@asukacc/liquid-sc/button"
+
+import { applyTheme } from "./theme"
+
+export function ThemeToggle() {
+  return (
+    <Button
+      variant="outline"
+      onClick={() =>
+        applyTheme(
+          document.documentElement.classList.contains("dark")
+            ? "light"
+            : "dark"
+        )
+      }
+    >
+      Toggle theme
+    </Button>
+  )
+}
+```
+
+## Avoid a flash on load
+
+Apply the saved theme before React renders by adding a small script to the `<head>` of `index.html`:
+
+```html title="index.html"
+<script>
+  const theme = localStorage.getItem("theme") ?? "system"
+  const dark =
+    theme === "dark" ||
+    (theme === "system" &&
+      matchMedia("(prefers-color-scheme: dark)").matches)
+  document.documentElement.classList.toggle("dark", dark)
+</script>
+```
+
+## Next.js
+
+With [next-themes](https://github.com/pacocoursey/next-themes), set `attribute="class"` so it toggles the `dark` class:
+
+```tsx title="app/layout.tsx"
+import { ThemeProvider } from "next-themes"
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  )
+}
+```

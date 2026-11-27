@@ -9,7 +9,7 @@ export type Translations = Record<string, TranslationEntry>
 
 export function useTranslation<T extends Translations>(
   translations: T,
-  language: keyof T & string,
+  language: keyof T & string
 ) {
   const entry = translations[language]
   return {

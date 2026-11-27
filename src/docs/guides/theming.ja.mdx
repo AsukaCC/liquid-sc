@@ -1,0 +1,86 @@
+---
+title: テーマ
+description: CSS 変数で色、角丸、リキッドグラスの素材をカスタマイズします。
+---
+
+色はすべてセマンティックな CSS 変数で、ライトモードは `:root`、ダークモードは `.dark` に定義されています。コンポーネントはこれらの変数だけを使うので、自分の CSS で上書きすればライブラリ全体の見た目が変わります。
+
+## 変数の上書き
+
+上書きはライブラリのスタイルより後に書きます。
+
+```css title="src/index.css"
+@import "tailwindcss";
+@import "@asukacc/liquid-sc/styles.css";
+
+:root {
+  --primary: oklch(0.62 0.19 150);
+  --radius: 1rem;
+}
+
+.dark {
+  --primary: oklch(0.7 0.17 150);
+}
+```
+
+## 色の変数
+
+| 変数 | 用途 |
+| --- | --- |
+| `--background`、`--foreground` | ページの背景と本文の文字。 |
+| `--card`、`--card-foreground` | カードなどの不透明な面。 |
+| `--popover`、`--popover-foreground` | 浮かぶレイヤーの不透明なフォールバック色。 |
+| `--primary`、`--primary-foreground` | アクセント色。既定のボタン、フォーカス、選択状態。 |
+| `--secondary`、`--secondary-foreground` | セカンダリボタンと控えめな面。 |
+| `--muted`、`--muted-foreground` | 淡い背景と補助的な文字。 |
+| `--accent`、`--accent-foreground` | メニューやリストでホバー・ハイライトされた項目。 |
+| `--destructive` | 破壊的な操作とエラー。 |
+| `--border`、`--input`、`--ring` | 枠線、入力欄の枠線、フォーカスリング。 |
+| `--radius` | 基本の角丸。`rounded-*` の段階はここから計算されます。 |
+
+## ガラスの変数
+
+| 変数 | 用途 |
+| --- | --- |
+| `--glass-fill` | ポップオーバー、メニュー、Toast の塗り。 |
+| `--glass-fill-strong` | ダイアログ、Sheet、Drawer の塗り。 |
+| `--glass-control-fill` | `outline` ボタンの塗り。 |
+| `--glass-edge` | ガラスのレイヤーを囲む細い縁。 |
+| `--glass-highlight` | 内側上端のハイライト。 |
+| `--glass-sheen` | `default`、`secondary` ボタン上端の光沢。 |
+| `--glass-shadow` | ガラスのレイヤーの下に落ちる影。 |
+| `--glass-blur` | 背景のぼかし半径。既定値は `24px`。 |
+| `--glass-saturate` | 背景の彩度。既定値は `180%`。 |
+
+たとえば、より透明でぼかしの強い素材にするには次のようにします。
+
+```css
+:root {
+  --glass-fill: oklch(1 0 0 / 60%);
+  --glass-blur: 32px;
+}
+```
+
+## ガラスのユーティリティ
+
+同じ素材は Tailwind のユーティリティとしても使えるので、自分のレイヤーにも適用できます。
+
+| ユーティリティ | 使う場所 |
+| --- | --- |
+| `glass` | ポップオーバー、各種メニュー、セレクト、コンボボックス、ホバーカード、ナビゲーションメニュー、Toast。 |
+| `glass glass-thick` | ダイアログ、アラートダイアログ、Sheet、Drawer。 |
+| `glass-control` | `outline` ボタン。 |
+| `glass-sheen` | `default`、`secondary` ボタン上端のハイライト。 |
+| `glass-bar` | 上部に固定するナビゲーションバー。 |
+
+```tsx
+<header className="sticky top-0 z-40 glass-bar border-b">…</header>
+
+<div className="glass rounded-2xl p-4">Floating panel</div>
+```
+
+ガラスはコンテンツの上に浮かぶレイヤーだけに使ってください。カード、入力欄、テーブル、長い文章は、読みやすさのため不透明のままにします。
+
+## フォールバック
+
+半透明のユーティリティ（`glass`、`glass-control`、`glass-bar`）は、ブラウザが `backdrop-filter` に対応していない場合や、ユーザーが「透明度を下げる」（`prefers-reduced-transparency: reduce`）を有効にしている場合、不透明な `--popover` または `--background` の色に戻ります。この動作は組み込みなので、追加の対応は不要です。

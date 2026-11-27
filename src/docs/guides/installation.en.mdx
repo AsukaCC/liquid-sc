@@ -1,0 +1,98 @@
+---
+title: Installation
+description: Install @asukacc/liquid-sc and import its styles in a React 19 and Tailwind CSS v4 project.
+---
+
+## Requirements
+
+- React 19 and React DOM 19.
+- Tailwind CSS v4, set up with the Vite plugin, PostCSS or the CLI.
+
+If your project does not use Tailwind CSS yet, follow the [Tailwind CSS installation guide](https://tailwindcss.com/docs/installation) first.
+
+## Install the package
+
+```bash
+npm install @asukacc/liquid-sc
+```
+
+With other package managers:
+
+```bash
+pnpm add @asukacc/liquid-sc
+yarn add @asukacc/liquid-sc
+bun add @asukacc/liquid-sc
+```
+
+Runtime dependencies such as `@base-ui/react`, `lucide-react` and `class-variance-authority` are installed automatically. `react`, `react-dom` and `tailwindcss` are peer dependencies and come from your project.
+
+## Import the styles
+
+Add the library styles to your global CSS file, right after Tailwind:
+
+```css title="src/index.css"
+@import "tailwindcss";
+@import "@asukacc/liquid-sc/styles.css";
+```
+
+`styles.css` contains the theme variables, the glass utilities, the shadcn custom variants and the animations. It also points Tailwind at the component files with `@source`, so their classes are generated without any extra configuration.
+
+## Use a component
+
+```tsx title="src/App.tsx"
+import { Button } from "@asukacc/liquid-sc/button"
+
+export default function App() {
+  return <Button>Click me</Button>
+}
+```
+
+Every component has its own entry point, `@asukacc/liquid-sc/<component>`, named after the component page. You can also import from the package root:
+
+```tsx
+import { Button, Dialog, DialogContent } from "@asukacc/liquid-sc"
+```
+
+## Utilities and hooks
+
+```tsx
+import { cn } from "@asukacc/liquid-sc/utils"
+import { useIsMobile } from "@asukacc/liquid-sc/hooks/use-mobile"
+```
+
+## Providers
+
+Wrap your app in `TooltipProvider` once if you use `Tooltip` or components that contain tooltips, such as `Sidebar`:
+
+```tsx title="src/main.tsx"
+import { createRoot } from "react-dom/client"
+import { TooltipProvider } from "@asukacc/liquid-sc/tooltip"
+
+import App from "./App"
+import "./index.css"
+
+createRoot(document.getElementById("root")!).render(
+  <TooltipProvider>
+    <App />
+  </TooltipProvider>
+)
+```
+
+## Next.js
+
+Components that need client-side features start with `"use client"`, so you can import them directly in the App Router. Put the two `@import` lines in `app/globals.css`.
+
+## Advanced: theme only
+
+If your project already imports `tw-animate-css` and `shadcn/tailwind.css`, import `theme.css` instead of `styles.css` and register the component files yourself:
+
+```css title="src/index.css"
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@asukacc/liquid-sc/theme.css";
+
+@source "../node_modules/@asukacc/liquid-sc/dist/components";
+```
+
+The `@source` path is relative to the CSS file. Adjust it to where `node_modules` sits in your project.

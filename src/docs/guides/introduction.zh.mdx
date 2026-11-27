@@ -1,0 +1,36 @@
+---
+title: 介绍
+description: 基于 Base UI 的 shadcn/ui 组件，打包成 npm 库，并加上克制的苹果风格液态玻璃主题。
+---
+
+`@asukacc/liquid-sc` 把 [shadcn/ui](https://ui.shadcn.com) 的组件（Base UI 底层，`base-nova` 风格）做成了普通的 npm 包。安装一次，按需导入组件，不用再把源码复制进项目。
+
+<ComponentPreview name="dialog-demo" />
+
+## 和 shadcn/ui 的区别
+
+- **从 npm 安装：** 运行 `npm install @asukacc/liquid-sc`，再从 `@asukacc/liquid-sc/button` 导入。修复和新组件随版本更新发布。
+- **适度的玻璃材质：** 只有悬浮在页面上方的层使用半透明玻璃，包括弹出层、菜单、选择框、对话框、Sheet、Drawer 和 Toast。卡片、输入框、表格和正文保持实底。
+- **苹果风格的细节：** 系统蓝强调色、`0.75rem` 圆角、系统字体和柔和的层叠阴影。
+- **API 不变：** 属性、变体和组合方式与 shadcn/ui 的 Base UI 文档一致，现有示例可以直接使用。
+- **无障碍退回：** 浏览器不支持 `backdrop-filter`，或用户开启“减少透明度”时，玻璃层会变成不透明。
+
+## 环境要求
+
+| 包 | 版本 |
+| --- | --- |
+| `react`、`react-dom` | 19 |
+| `tailwindcss` | 4 |
+
+## 下一步
+
+- [安装](/docs/installation)：安装包并引入样式。
+- [主题](/docs/theming)：颜色、圆角和玻璃变量。
+- [深色模式](/docs/dark-mode)：用 `dark` 类名切换主题。
+- [组件](/docs/components)：所有组件和在线预览。
+
+## 链接
+
+- npm：[@asukacc/liquid-sc](https://www.npmjs.com/package/@asukacc/liquid-sc)
+- GitHub：[AsukaCC/liquid-sc](https://github.com/AsukaCC/liquid-sc)
+- 许可：MIT。组件源自 [shadcn/ui](https://github.com/shadcn-ui/ui)（MIT）。

@@ -78,22 +78,9 @@ for (const file of pages) {
   }
 }
 
-for (const file of ["index.mdx", "vite.mdx"]) {
-  const raw = readFileSync(join(upstream, "content/docs/installation", file), "utf8")
-  writeFileSync(join(contentDir, `installation-${file}`), raw)
-}
-
-writeFileSync(
-  join(contentDir, "introduction.mdx"),
-  readFileSync(join(upstream, "content/docs/(root)/index.mdx"), "utf8"),
-)
 writeFileSync(
   join(contentDir, "rtl.mdx"),
   readFileSync(join(upstream, "content/docs/rtl/index.mdx"), "utf8"),
-)
-writeFileSync(
-  join(contentDir, "dark-mode-vite.mdx"),
-  readFileSync(join(upstream, "content/docs/dark-mode/vite.mdx"), "utf8"),
 )
 
 let runnable = 0

@@ -19,6 +19,7 @@
 npm install
 npm run dev          # 文档站开发服务器，默认 http://localhost:5173/
 npm run typecheck    # tsc -b，覆盖组件、文档站和配置文件
+npm run i18n:check   # 检查文档的中文、日文翻译是否齐全
 npm run lint         # ESLint
 npm run format       # Prettier
 npm run build        # 构建 npm 包到 dist/
@@ -37,7 +38,11 @@ npm run pack:check   # 列出将要发布的文件
 | `src/lib`、`src/hooks` | `cn` 工具、代码高亮、组件用到的 hooks | 可以 |
 | `src/index.ts` | 包根的总入口 | 不要，由构建脚本生成 |
 | `src/index.css` | 文档站入口样式，引入 Tailwind 和 `liquid-glass.css` | 可以 |
-| `src/docs/*.tsx`、`src/docs/i18n.ts` | 文档站外壳、MDX 渲染、翻译词典 | 可以 |
+| `src/docs/*.tsx`、`src/docs/parse.ts` | 文档站外壳、MDX 解析与渲染 | 可以 |
+| `src/docs/guides` | 介绍、安装、主题、深色模式指南，每篇按 `名称.en/zh/ja.mdx` 分三份 | 可以 |
+| `src/docs/i18n.ts`、`src/docs/translations` | 界面文字和组件页翻译 | 可以 |
+| `src/docs/component-names.ts` | 组件的中文、日文名称 | 可以 |
+| `scripts/check-i18n.mjs` | 列出缺翻译的句子和缺语言的指南 | 可以 |
 | `src/docs/content`、`src/docs/examples`、`src/docs/skipped`、`src/docs/registry.ts` | 从上游同步的文档和示例 | 不要，会被同步脚本覆盖 |
 | `scripts/build-lib.mjs` | npm 包构建脚本 | 可以 |
 | `scripts/sync-docs.mjs` | 从 shadcn/ui 同步文档和示例 | 可以 |
@@ -81,8 +86,12 @@ npm run pack:check   # 列出将要发布的文件
 
 ## 文档站与翻译
 
-- 文档原文是英文，与 ui.shadcn.com 保持一致。不要改写 `src/docs/content` 里的英文原文。
-- 中文和日文在 `src/docs/i18n.ts`，按整句精确匹配。`zh` 和 `ja` 两张表的键必须一一对应。
+- 组件页原文是英文，与 ui.shadcn.com 保持一致。不要改写 `src/docs/content` 里的英文原文。
+- 组件页渲染时会自动改成 npm 包的用法：安装块换成 `npm install @asukacc/liquid-sc`，代码里的 `@/components/ui/*`、`@/lib/utils`、`@/hooks/*` 显示为 `@asukacc/liquid-sc/*`。这些转换在 `src/docs/parse.ts`，不要去改原文。
+- 指南页（`src/docs/guides`）是本项目自己写的，三种语言各一份，改一份时同步改另外两份。
+- 组件页的翻译按整句精确匹配。界面文字在 `src/docs/i18n.ts`；组件页句子在 `src/docs/translations/<页面>.ts`，格式是 `"英文": ["中文", "日文"]`，新文件要加进 `translations/index.ts`。
+- 改了文档或重新同步后运行 `npm run i18n:check`，CI 也会运行它，有缺漏时构建失败。
+- 侧边栏、目录和标题里组件名保持英文，旁边显示 `component-names.ts` 里的中文或日文名。
 - 只翻译说明文字。组件名、属性名、变体名（如 `default`、`outline`、`ghost`）、代码和框架名保持英文。
 - 链接文字可以翻译，但 Markdown 链接的地址和行内代码必须原样保留。
 - 重新同步文档要先把上游浅克隆到 `/tmp/shadcn-ui-docs`，再运行 `node scripts/sync-docs.mjs`。同步后 `examples` 和 `skipped` 会整体重写。
@@ -104,7 +113,7 @@ npm run pack:check   # 列出将要发布的文件
 
 ## 文档站部署
 
-- 推送到 `main` 后，`.github/workflows/docs.yml` 会依次运行 lint 和组件库构建，再构建文档站并发布到 GitHub Pages：<https://asukacc.github.io/liquid-sc/>。
+- 推送到 `main` 后，`.github/workflows/docs.yml` 会依次运行 lint、翻译检查和组件库构建，再构建文档站并发布到 GitHub Pages：<https://asukacc.github.io/liquid-sc/>。
 - Pages 部署在 `/liquid-sc/` 子路径下，由环境变量 `DOCS_BASE` 传给 Vite。文档站里的站内链接和地址栏读写都要经过 `src/docs/base.ts` 的 `withBase` 和 `appPath`，不要直接写 `/docs/...` 当作 `href`。
 - GitHub Pages 没有服务端重写，深链接依赖构建时复制出的 `404.html`。
 

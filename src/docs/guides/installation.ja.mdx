@@ -1,0 +1,98 @@
+---
+title: インストール
+description: React 19 と Tailwind CSS v4 のプロジェクトに @asukacc/liquid-sc をインストールし、スタイルを読み込みます。
+---
+
+## 動作環境
+
+- React 19 と React DOM 19。
+- Tailwind CSS v4（Vite プラグイン、PostCSS、CLI のいずれかで導入）。
+
+まだ Tailwind CSS を使っていない場合は、先に [Tailwind CSS のインストールガイド](https://tailwindcss.com/docs/installation) に従って設定してください。
+
+## パッケージのインストール
+
+```bash
+npm install @asukacc/liquid-sc
+```
+
+ほかのパッケージマネージャーの場合：
+
+```bash
+pnpm add @asukacc/liquid-sc
+yarn add @asukacc/liquid-sc
+bun add @asukacc/liquid-sc
+```
+
+`@base-ui/react`、`lucide-react`、`class-variance-authority` などの実行時の依存は自動でインストールされます。`react`、`react-dom`、`tailwindcss` はピア依存で、プロジェクト側のものを使います。
+
+## スタイルの読み込み
+
+グローバル CSS で、Tailwind の直後にライブラリのスタイルを読み込みます。
+
+```css title="src/index.css"
+@import "tailwindcss";
+@import "@asukacc/liquid-sc/styles.css";
+```
+
+`styles.css` には、テーマ変数、ガラスのユーティリティ、shadcn のカスタムバリアント、アニメーションが含まれます。さらに `@source` で Tailwind にコンポーネントのファイルを読ませるので、追加の設定なしでクラスが生成されます。
+
+## コンポーネントを使う
+
+```tsx title="src/App.tsx"
+import { Button } from "@asukacc/liquid-sc/button"
+
+export default function App() {
+  return <Button>Click me</Button>
+}
+```
+
+コンポーネントごとに `@asukacc/liquid-sc/<コンポーネント>` という入口があり、名前はコンポーネントのページと同じです。パッケージのルートから import することもできます。
+
+```tsx
+import { Button, Dialog, DialogContent } from "@asukacc/liquid-sc"
+```
+
+## ユーティリティと Hooks
+
+```tsx
+import { cn } from "@asukacc/liquid-sc/utils"
+import { useIsMobile } from "@asukacc/liquid-sc/hooks/use-mobile"
+```
+
+## Provider
+
+`Tooltip`、またはツールチップを含むコンポーネント（`Sidebar` など）を使う場合は、アプリのルートを一度だけ `TooltipProvider` で囲みます。
+
+```tsx title="src/main.tsx"
+import { createRoot } from "react-dom/client"
+import { TooltipProvider } from "@asukacc/liquid-sc/tooltip"
+
+import App from "./App"
+import "./index.css"
+
+createRoot(document.getElementById("root")!).render(
+  <TooltipProvider>
+    <App />
+  </TooltipProvider>
+)
+```
+
+## Next.js
+
+クライアント機能が必要なコンポーネントのファイルは `"use client"` で始まるので、App Router でそのまま import できます。2 行の `@import` は `app/globals.css` に書いてください。
+
+## 応用：テーマだけを読み込む
+
+すでに `tw-animate-css` と `shadcn/tailwind.css` を読み込んでいるプロジェクトでは、`styles.css` の代わりに `theme.css` を読み込み、コンポーネントのファイルを自分で登録します。
+
+```css title="src/index.css"
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@asukacc/liquid-sc/theme.css";
+
+@source "../node_modules/@asukacc/liquid-sc/dist/components";
+```
+
+`@source` のパスはこの CSS ファイルからの相対パスです。プロジェクトの `node_modules` の位置に合わせて調整してください。

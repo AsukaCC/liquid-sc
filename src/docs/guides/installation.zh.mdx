@@ -1,0 +1,98 @@
+---
+title: 安装
+description: 在 React 19 和 Tailwind CSS v4 项目中安装 @asukacc/liquid-sc 并引入样式。
+---
+
+## 环境要求
+
+- React 19 和 React DOM 19。
+- Tailwind CSS v4，可以通过 Vite 插件、PostCSS 或 CLI 接入。
+
+如果项目还没有用 Tailwind CSS，先按 [Tailwind CSS 安装指南](https://tailwindcss.com/docs/installation) 配好。
+
+## 安装包
+
+```bash
+npm install @asukacc/liquid-sc
+```
+
+使用其他包管理器：
+
+```bash
+pnpm add @asukacc/liquid-sc
+yarn add @asukacc/liquid-sc
+bun add @asukacc/liquid-sc
+```
+
+`@base-ui/react`、`lucide-react`、`class-variance-authority` 等运行时依赖会自动安装。`react`、`react-dom` 和 `tailwindcss` 是对等依赖，使用项目自己的版本。
+
+## 引入样式
+
+在全局 CSS 文件里，紧跟 Tailwind 之后引入组件库样式：
+
+```css title="src/index.css"
+@import "tailwindcss";
+@import "@asukacc/liquid-sc/styles.css";
+```
+
+`styles.css` 包含主题变量、玻璃工具类、shadcn 的自定义变体和动画，并通过 `@source` 让 Tailwind 扫描组件文件，不需要额外配置就能生成组件用到的类名。
+
+## 使用组件
+
+```tsx title="src/App.tsx"
+import { Button } from "@asukacc/liquid-sc/button"
+
+export default function App() {
+  return <Button>Click me</Button>
+}
+```
+
+每个组件都有独立入口 `@asukacc/liquid-sc/<组件>`，名称与组件页面一致。也可以从包根导入：
+
+```tsx
+import { Button, Dialog, DialogContent } from "@asukacc/liquid-sc"
+```
+
+## 工具函数和 Hooks
+
+```tsx
+import { cn } from "@asukacc/liquid-sc/utils"
+import { useIsMobile } from "@asukacc/liquid-sc/hooks/use-mobile"
+```
+
+## Provider
+
+用到 `Tooltip`，或用到包含提示的组件（例如 `Sidebar`）时，在应用根部包一层 `TooltipProvider`：
+
+```tsx title="src/main.tsx"
+import { createRoot } from "react-dom/client"
+import { TooltipProvider } from "@asukacc/liquid-sc/tooltip"
+
+import App from "./App"
+import "./index.css"
+
+createRoot(document.getElementById("root")!).render(
+  <TooltipProvider>
+    <App />
+  </TooltipProvider>
+)
+```
+
+## Next.js
+
+需要客户端能力的组件文件开头带有 `"use client"`，可以在 App Router 里直接导入。把上面两行 `@import` 写进 `app/globals.css` 即可。
+
+## 进阶：只引入主题
+
+如果项目已经引入了 `tw-animate-css` 和 `shadcn/tailwind.css`，可以改为引入 `theme.css`，并自己登记组件文件：
+
+```css title="src/index.css"
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@asukacc/liquid-sc/theme.css";
+
+@source "../node_modules/@asukacc/liquid-sc/dist/components";
+```
+
+`@source` 的路径相对于这个 CSS 文件，请按项目中 `node_modules` 的实际位置调整。

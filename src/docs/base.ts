@@ -9,6 +9,7 @@ export function isAppPathname(pathname: string) {
 }
 
 export function appPath(pathname = window.location.pathname) {
-  const local = base && isAppPathname(pathname) ? pathname.slice(base.length) : pathname
+  const local =
+    base && isAppPathname(pathname) ? pathname.slice(base.length) : pathname
   return local.replace(/\/$/, "") || "/"
 }

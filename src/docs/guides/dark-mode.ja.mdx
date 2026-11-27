@@ -1,0 +1,85 @@
+---
+title: ダークモード
+description: dark クラスでライトテーマとダークテーマを切り替えます。
+---
+
+ダークモードは `<html>` 要素の `dark` クラスで切り替わります。ライトとダークは同じクラス名を使い、変わるのは CSS 変数（ガラスの変数を含む）だけです。
+
+```html
+<html class="dark">
+```
+
+## テーマの切り替え
+
+システム設定に従い、ユーザーの選択を記憶する最小限の実装です。
+
+```tsx title="src/theme.ts"
+type Theme = "light" | "dark" | "system"
+
+export function applyTheme(theme: Theme) {
+  const dark =
+    theme === "dark" ||
+    (theme === "system" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches)
+  document.documentElement.classList.toggle("dark", dark)
+  localStorage.setItem("theme", theme)
+}
+```
+
+```tsx
+import { Button } from "@asukacc/liquid-sc/button"
+
+import { applyTheme } from "./theme"
+
+export function ThemeToggle() {
+  return (
+    <Button
+      variant="outline"
+      onClick={() =>
+        applyTheme(
+          document.documentElement.classList.contains("dark")
+            ? "light"
+            : "dark"
+        )
+      }
+    >
+      Toggle theme
+    </Button>
+  )
+}
+```
+
+## 読み込み時のちらつきを防ぐ
+
+`index.html` の `<head>` に小さなスクリプトを置き、React の描画前に保存済みのテーマを適用します。
+
+```html title="index.html"
+<script>
+  const theme = localStorage.getItem("theme") ?? "system"
+  const dark =
+    theme === "dark" ||
+    (theme === "system" &&
+      matchMedia("(prefers-color-scheme: dark)").matches)
+  document.documentElement.classList.toggle("dark", dark)
+</script>
+```
+
+## Next.js
+
+[next-themes](https://github.com/pacocoursey/next-themes) を使う場合は、`attribute="class"` を指定して `dark` クラスを切り替えさせます。
+
+```tsx title="app/layout.tsx"
+import { ThemeProvider } from "next-themes"
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ja" suppressHydrationWarning>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  )
+}
+```

@@ -1,0 +1,86 @@
+---
+title: Theming
+description: Customize colors, radius and the liquid glass material with CSS variables.
+---
+
+All colors are semantic CSS variables defined on `:root` for light mode and on `.dark` for dark mode. Components only use these variables, so overriding them in your own CSS restyles the whole library.
+
+## Override variables
+
+Put your overrides after the library import:
+
+```css title="src/index.css"
+@import "tailwindcss";
+@import "@asukacc/liquid-sc/styles.css";
+
+:root {
+  --primary: oklch(0.62 0.19 150);
+  --radius: 1rem;
+}
+
+.dark {
+  --primary: oklch(0.7 0.17 150);
+}
+```
+
+## Color variables
+
+| Variable | Used for |
+| --- | --- |
+| `--background`, `--foreground` | Page background and body text. |
+| `--card`, `--card-foreground` | Cards and other solid surfaces. |
+| `--popover`, `--popover-foreground` | Opaque fallback for floating layers. |
+| `--primary`, `--primary-foreground` | Accent color: default buttons, focus and selection. |
+| `--secondary`, `--secondary-foreground` | Secondary buttons and quiet surfaces. |
+| `--muted`, `--muted-foreground` | Subtle backgrounds and secondary text. |
+| `--accent`, `--accent-foreground` | Hover and highlighted items in menus and lists. |
+| `--destructive` | Destructive actions and errors. |
+| `--border`, `--input`, `--ring` | Borders, input borders and focus rings. |
+| `--radius` | Base corner radius. The `rounded-*` scale is derived from it. |
+
+## Glass variables
+
+| Variable | Used for |
+| --- | --- |
+| `--glass-fill` | Fill of popovers, menus and toasts. |
+| `--glass-fill-strong` | Fill of dialogs, sheets and drawers. |
+| `--glass-control-fill` | Fill of `outline` buttons. |
+| `--glass-edge` | Hairline border around glass layers. |
+| `--glass-highlight` | Inner top highlight. |
+| `--glass-sheen` | Top sheen on `default` and `secondary` buttons. |
+| `--glass-shadow` | Drop shadow under glass layers. |
+| `--glass-blur` | Backdrop blur radius, `24px` by default. |
+| `--glass-saturate` | Backdrop saturation, `180%` by default. |
+
+For example, a clearer and more blurred material:
+
+```css
+:root {
+  --glass-fill: oklch(1 0 0 / 60%);
+  --glass-blur: 32px;
+}
+```
+
+## Glass utilities
+
+The same material is available as Tailwind utilities for your own layers:
+
+| Utility | Used on |
+| --- | --- |
+| `glass` | Popovers, menus, selects, comboboxes, hover cards, navigation menus and toasts. |
+| `glass glass-thick` | Dialogs, alert dialogs, sheets and drawers. |
+| `glass-control` | `outline` buttons. |
+| `glass-sheen` | The top highlight on `default` and `secondary` buttons. |
+| `glass-bar` | Sticky navigation bars. |
+
+```tsx
+<header className="sticky top-0 z-40 glass-bar border-b">…</header>
+
+<div className="glass rounded-2xl p-4">Floating panel</div>
+```
+
+Use glass only for layers that float above content. Keep cards, inputs, tables and long text solid so they stay readable.
+
+## Fallbacks
+
+The translucent utilities (`glass`, `glass-control` and `glass-bar`) fall back to an opaque `--popover` or `--background` color when the browser does not support `backdrop-filter`, and when the user turns on Reduce Transparency (`prefers-reduced-transparency: reduce`). You do not need to add anything to get this behavior.

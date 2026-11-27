@@ -1,0 +1,85 @@
+---
+title: 深色模式
+description: 用 dark 类名在亮色和暗色主题之间切换。
+---
+
+深色模式由 `<html>` 元素上的 `dark` 类名控制。亮色和暗色共用同一套类名，只有 CSS 变量（包括玻璃变量）会变化。
+
+```html
+<html class="dark">
+```
+
+## 切换主题
+
+一个最小的切换实现，可以跟随系统设置，并记住用户的选择：
+
+```tsx title="src/theme.ts"
+type Theme = "light" | "dark" | "system"
+
+export function applyTheme(theme: Theme) {
+  const dark =
+    theme === "dark" ||
+    (theme === "system" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches)
+  document.documentElement.classList.toggle("dark", dark)
+  localStorage.setItem("theme", theme)
+}
+```
+
+```tsx
+import { Button } from "@asukacc/liquid-sc/button"
+
+import { applyTheme } from "./theme"
+
+export function ThemeToggle() {
+  return (
+    <Button
+      variant="outline"
+      onClick={() =>
+        applyTheme(
+          document.documentElement.classList.contains("dark")
+            ? "light"
+            : "dark"
+        )
+      }
+    >
+      Toggle theme
+    </Button>
+  )
+}
+```
+
+## 避免加载时闪烁
+
+在 `index.html` 的 `<head>` 里加一段小脚本，在 React 渲染之前应用保存的主题：
+
+```html title="index.html"
+<script>
+  const theme = localStorage.getItem("theme") ?? "system"
+  const dark =
+    theme === "dark" ||
+    (theme === "system" &&
+      matchMedia("(prefers-color-scheme: dark)").matches)
+  document.documentElement.classList.toggle("dark", dark)
+</script>
+```
+
+## Next.js
+
+使用 [next-themes](https://github.com/pacocoursey/next-themes) 时，设置 `attribute="class"`，让它切换 `dark` 类名：
+
+```tsx title="app/layout.tsx"
+import { ThemeProvider } from "next-themes"
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="zh-CN" suppressHydrationWarning>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  )
+}
+```

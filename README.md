@@ -77,6 +77,7 @@ export function App({ children }: { children: React.ReactNode }) {
 
 ```bash
 npm run dev          # 文档站，组件预览与中、日、英文档
+npm run i18n:check   # 检查文档翻译是否齐全
 npm run build        # 构建 npm 包到 dist/
 npm run build:docs   # 构建文档站到 dist-docs/
 npm run pack:check   # 查看将要发布的文件
@@ -93,7 +94,7 @@ pnpm publish
 
 每次推送到 `main`，`.github/workflows/docs.yml` 会构建文档站并发布到 GitHub Pages。
 
-文档原文在 `src/docs/content`，示例在 `src/docs/examples`，由 `scripts/sync-docs.mjs` 从 shadcn/ui 同步。
+组件页原文在 `src/docs/content`，示例在 `src/docs/examples`，由 `scripts/sync-docs.mjs` 从 shadcn/ui 同步，渲染时自动换成 `@asukacc/liquid-sc` 的安装和导入方式。介绍、安装、主题、深色模式指南在 `src/docs/guides`，每篇有中、日、英三份。组件页的中文和日文翻译在 `src/docs/translations`。
 
 用 `npx shadcn@latest add <组件> --overwrite` 更新组件会冲掉玻璃类名，更新前先用 `--diff` 看差异。
 

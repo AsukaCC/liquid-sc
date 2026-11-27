@@ -1,0 +1,86 @@
+---
+title: 主题
+description: 用 CSS 变量自定义颜色、圆角和液态玻璃材质。
+---
+
+所有颜色都是语义化的 CSS 变量：亮色定义在 `:root`，暗色定义在 `.dark`。组件只使用这些变量，所以在自己的 CSS 里覆盖它们，就能改变整个组件库的外观。
+
+## 覆盖变量
+
+把覆盖写在组件库样式之后：
+
+```css title="src/index.css"
+@import "tailwindcss";
+@import "@asukacc/liquid-sc/styles.css";
+
+:root {
+  --primary: oklch(0.62 0.19 150);
+  --radius: 1rem;
+}
+
+.dark {
+  --primary: oklch(0.7 0.17 150);
+}
+```
+
+## 颜色变量
+
+| 变量 | 用途 |
+| --- | --- |
+| `--background`、`--foreground` | 页面背景和正文文字。 |
+| `--card`、`--card-foreground` | 卡片等实底表面。 |
+| `--popover`、`--popover-foreground` | 悬浮层的不透明退回色。 |
+| `--primary`、`--primary-foreground` | 强调色：默认按钮、焦点和选中状态。 |
+| `--secondary`、`--secondary-foreground` | 次要按钮和低调的表面。 |
+| `--muted`、`--muted-foreground` | 浅色背景和次要文字。 |
+| `--accent`、`--accent-foreground` | 菜单和列表中悬停或高亮的项。 |
+| `--destructive` | 破坏性操作和错误。 |
+| `--border`、`--input`、`--ring` | 边框、输入框边框和焦点环。 |
+| `--radius` | 基础圆角，`rounded-*` 系列由它推算。 |
+
+## 玻璃变量
+
+| 变量 | 用途 |
+| --- | --- |
+| `--glass-fill` | 弹出层、菜单和 Toast 的填充色。 |
+| `--glass-fill-strong` | 对话框、Sheet 和 Drawer 的填充色。 |
+| `--glass-control-fill` | `outline` 按钮的填充色。 |
+| `--glass-edge` | 玻璃层四周的细边。 |
+| `--glass-highlight` | 内侧顶部高光。 |
+| `--glass-sheen` | `default`、`secondary` 按钮的顶部光泽。 |
+| `--glass-shadow` | 玻璃层下方的投影。 |
+| `--glass-blur` | 背景模糊半径，默认 `24px`。 |
+| `--glass-saturate` | 背景饱和度，默认 `180%`。 |
+
+例如，让材质更通透、模糊更强：
+
+```css
+:root {
+  --glass-fill: oklch(1 0 0 / 60%);
+  --glass-blur: 32px;
+}
+```
+
+## 玻璃工具类
+
+同样的材质也以 Tailwind 工具类的形式提供，可以用在自己的层上：
+
+| 工具类 | 用在 |
+| --- | --- |
+| `glass` | 弹出层、各类菜单、选择框、组合框、悬停卡片、导航菜单和 Toast。 |
+| `glass glass-thick` | 对话框、警告对话框、Sheet 和 Drawer。 |
+| `glass-control` | `outline` 按钮。 |
+| `glass-sheen` | `default`、`secondary` 按钮的顶部高光。 |
+| `glass-bar` | 吸顶导航栏。 |
+
+```tsx
+<header className="sticky top-0 z-40 glass-bar border-b">…</header>
+
+<div className="glass rounded-2xl p-4">Floating panel</div>
+```
+
+玻璃只用于悬浮在内容上方的层。卡片、输入框、表格和长文本请保持实底，保证可读性。
+
+## 退回
+
+半透明的工具类（`glass`、`glass-control` 和 `glass-bar`）在浏览器不支持 `backdrop-filter`，或用户开启“减少透明度”（`prefers-reduced-transparency: reduce`）时，会退回为不透明的 `--popover` 或 `--background` 颜色。这些行为是内置的，不需要额外处理。

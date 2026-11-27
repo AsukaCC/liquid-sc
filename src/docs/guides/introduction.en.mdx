@@ -1,0 +1,36 @@
+---
+title: Introduction
+description: shadcn/ui components on Base UI, packaged for npm, with a restrained Apple-style liquid glass theme.
+---
+
+`@asukacc/liquid-sc` ships the [shadcn/ui](https://ui.shadcn.com) components (Base UI primitives, `base-nova` style) as a regular npm package. Install it once and import the components you need, instead of copying source files into your project.
+
+<ComponentPreview name="dialog-demo" />
+
+## What is different from shadcn/ui
+
+- **Installed from npm:** run `npm install @asukacc/liquid-sc` and import from `@asukacc/liquid-sc/button`. Fixes and new components arrive with a version bump.
+- **Glass, in moderation:** only layers that float above the page use translucent glass: popovers, menus, selects, dialogs, sheets, drawers and toasts. Cards, inputs, tables and body text stay solid.
+- **Apple-style details:** a system blue accent, `0.75rem` corners, the system font stack and soft layered shadows.
+- **Same API:** props, variants and composition match the shadcn/ui Base UI documentation, so existing examples work unchanged.
+- **Accessible fallbacks:** glass layers turn opaque when the browser has no `backdrop-filter` support or when the user turns on Reduce Transparency.
+
+## Requirements
+
+| Package | Version |
+| --- | --- |
+| `react`, `react-dom` | 19 |
+| `tailwindcss` | 4 |
+
+## Next steps
+
+- [Installation](/docs/installation): install the package and import the styles.
+- [Theming](/docs/theming): colors, radius and the glass variables.
+- [Dark Mode](/docs/dark-mode): switch themes with the `dark` class.
+- [Components](/docs/components): every component with live previews.
+
+## Links
+
+- npm: [@asukacc/liquid-sc](https://www.npmjs.com/package/@asukacc/liquid-sc)
+- GitHub: [AsukaCC/liquid-sc](https://github.com/AsukaCC/liquid-sc)
+- License: MIT. The components are derived from [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT).
