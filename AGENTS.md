@@ -102,6 +102,12 @@ npm run pack:check   # 列出将要发布的文件
 2. 运行 `npm run pack:check`，确认只包含 `dist/`、`README.md`、`LICENSE` 和 `package.json`。
 3. 运行 `npm publish` 或 `pnpm publish`。`prepublishOnly` 会先执行类型检查、lint 和构建。
 
+## 文档站部署
+
+- 推送到 `main` 后，`.github/workflows/docs.yml` 会依次运行 lint 和组件库构建，再构建文档站并发布到 GitHub Pages：<https://asukacc.github.io/liquid-sc/>。
+- Pages 部署在 `/liquid-sc/` 子路径下，由环境变量 `DOCS_BASE` 传给 Vite。文档站里的站内链接和地址栏读写都要经过 `src/docs/base.ts` 的 `withBase` 和 `appPath`，不要直接写 `/docs/...` 当作 `href`。
+- GitHub Pages 没有服务端重写，深链接依赖构建时复制出的 `404.html`。
+
 ## 提交与 PR
 
 - 一次提交只做一件事。提交信息写清改了什么、为什么改。

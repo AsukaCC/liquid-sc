@@ -3,6 +3,7 @@ import { MenuIcon, MoonIcon, SunIcon, XIcon } from "lucide-react"
 import { Toaster } from "sonner"
 
 import { useTheme } from "@/components/theme-provider.tsx"
+import { appPath, isAppPathname, withBase } from "@/docs/base.ts"
 import { isLocale, LocaleProvider, useLocale } from "@/docs/locale.tsx"
 import { loadDoc, Mdx, rewriteHref } from "@/docs/mdx.tsx"
 import { components } from "@/docs/registry.ts"
@@ -27,7 +28,7 @@ export function DocsSite() {
 
 function DocsFrame() {
   const [path, setPath] = useState(() => {
-    const current = window.location.pathname.replace(/\/$/, "") || "/"
+    const current = appPath()
     return current === "/" ? "/docs/components/button" : current
   })
   const [open, setOpen] = useState(false)
@@ -35,11 +36,10 @@ function DocsFrame() {
   const { locale, setLocale, t } = useLocale()
 
   useEffect(() => {
-    if ((window.location.pathname.replace(/\/$/, "") || "/") === "/") {
-      window.history.replaceState({}, "", "/docs/components/button")
+    if (appPath() === "/") {
+      window.history.replaceState({}, "", withBase("/docs/components/button"))
     }
-    const onPop = () =>
-      setPath(window.location.pathname.replace(/\/$/, "") || "/")
+    const onPop = () => setPath(appPath())
     const onClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey) {
         return
@@ -48,12 +48,11 @@ function DocsFrame() {
       if (!anchor || anchor.target === "_blank") return
       const url = new URL(anchor.href, window.location.href)
       if (url.origin !== window.location.origin) return
+      if (!isAppPathname(url.pathname)) return
       event.preventDefault()
-      const next = url.pathname.replace(/\/$/, "") || "/"
-      if (next !== window.location.pathname.replace(/\/$/, "")) {
-        window.history.pushState({}, "", `${next}${url.hash}`)
-      } else if (url.hash) {
-        window.history.pushState({}, "", `${next}${url.hash}`)
+      const next = appPath(url.pathname)
+      if (next !== appPath() || url.hash) {
+        window.history.pushState({}, "", `${withBase(next)}${url.hash}`)
       }
       setPath(next)
       setOpen(false)
@@ -82,7 +81,7 @@ function DocsFrame() {
         >
           {open ? <XIcon className="size-5" /> : <MenuIcon className="size-5" />}
         </button>
-        <a href="/docs" className="font-semibold tracking-tight">
+        <a href={withBase("/docs")} className="font-semibold tracking-tight">
           liquid-sc
         </a>
         <select
@@ -187,7 +186,7 @@ function NavLink({
   const active = path === href
   return (
     <a
-      href={href}
+      href={withBase(href)}
       className={cn(
         "rounded-md px-2 py-1.5",
         active
@@ -288,7 +287,7 @@ function Missing() {
   return (
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-4 py-16">
       <h1 className="text-3xl font-semibold tracking-tight">{t("Page not found")}</h1>
-      <a href="/docs/components" className="underline underline-offset-4">
+      <a href={withBase("/docs/components")} className="underline underline-offset-4">
         {t("Browse components")}
       </a>
     </article>

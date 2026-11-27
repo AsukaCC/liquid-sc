@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 
+import { withBase } from "@/docs/base.ts"
 import { useLocale } from "@/docs/locale.tsx"
 import { CodeBlock, ComponentPreview, ComponentSource } from "@/docs/preview.tsx"
 
@@ -503,7 +504,7 @@ export function rewriteHref(href: string) {
     .replace("/docs/components/radix/", "/docs/components/")
   const pathname = rewritten.split(/[?#]/)[0] ?? rewritten
   if (localPaths.has(pathname) || pathname.startsWith("/docs/components/")) {
-    return rewritten
+    return withBase(rewritten)
   }
   if (rewritten.startsWith("/")) return `https://ui.shadcn.com${rewritten}`
   return rewritten

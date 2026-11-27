@@ -1,5 +1,7 @@
 # @asukacc/liquid-sc
 
+文档与在线预览：<https://asukacc.github.io/liquid-sc/>
+
 基于 [shadcn/ui](https://ui.shadcn.com/)（Base UI、nova 风格）的 React 组件库，在原版上加了克制的苹果风格玻璃材质：系统蓝强调色、更大的圆角、系统字体，只有悬浮层是半透明的。
 
 ## 安装
@@ -88,6 +90,8 @@ npm publish          # 会先跑类型检查、lint 和构建
 # 或
 pnpm publish
 ```
+
+每次推送到 `main`，`.github/workflows/docs.yml` 会构建文档站并发布到 GitHub Pages。
 
 文档原文在 `src/docs/content`，示例在 `src/docs/examples`，由 `scripts/sync-docs.mjs` 从 shadcn/ui 同步。
 
