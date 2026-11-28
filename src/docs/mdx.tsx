@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react"
 import { cn } from "cn"
 
 import { withBase } from "@/docs/base.ts"
+import { LiquidGlassShowcase } from "@/docs/glass-playground.tsx"
 import { useLocale } from "@/docs/locale.tsx"
 import { packageName, parseDoc, type Block } from "@/docs/parse.ts"
 import {
@@ -45,8 +46,8 @@ function BlockView({
     case "heading": {
       const className =
         block.level === 2
-          ? "scroll-mt-24 text-2xl font-semibold tracking-tight"
-          : "scroll-mt-24 text-xl font-semibold tracking-tight"
+          ? "scroll-mt-24 text-xl font-semibold tracking-tight sm:text-2xl"
+          : "scroll-mt-24 text-lg font-semibold tracking-tight sm:text-xl"
       if (block.level === 2) {
         return (
           <h2 id={block.id} className={className}>
@@ -62,21 +63,23 @@ function BlockView({
         )
       }
       return (
-        <h4 id={block.id} className="scroll-mt-24 text-lg font-semibold">
+        <h4 id={block.id} className="scroll-mt-24 text-base font-semibold sm:text-lg">
           {renderInline(t(block.text))}
         </h4>
       )
     }
     case "paragraph":
-      return <p className="leading-7">{renderInline(t(block.text))}</p>
+      return (
+        <p className="break-words leading-7">{renderInline(t(block.text))}</p>
+      )
     case "list": {
       const ListTag = block.ordered ? "ol" : "ul"
       return (
         <ListTag
           className={
             block.ordered
-              ? "list-decimal space-y-2 pl-6 leading-7"
-              : "list-disc space-y-2 pl-6 leading-7"
+              ? "list-decimal space-y-2 ps-6 leading-7 break-words"
+              : "list-disc space-y-2 ps-6 leading-7 break-words"
           }
         >
           {block.items.map((item, itemIndex) => (
@@ -87,20 +90,29 @@ function BlockView({
     }
     case "quote":
       return (
-        <blockquote className="border-l-2 pl-4 text-muted-foreground">
+        <blockquote className="border-s-2 ps-4 text-muted-foreground break-words">
           {renderInline(t(block.text))}
         </blockquote>
       )
     case "code":
-      return <CodeBlock code={block.code} title={block.title ?? block.lang} />
+      return (
+        <CodeBlock
+          code={block.code}
+          lang={block.lang}
+          title={block.title ?? (block.lang || undefined)}
+        />
+      )
     case "table":
       return (
-        <div className="overflow-x-auto rounded-xl border">
-          <table className="w-full text-left text-sm">
+        <div className="overflow-x-auto overscroll-x-contain rounded-xl border">
+          <table className="w-full text-start text-xs sm:text-sm">
             <thead className="border-b bg-muted/40">
               <tr>
                 {block.headers.map((header) => (
-                  <th key={header} className="px-4 py-2 font-medium">
+                  <th
+                    key={header}
+                    className="px-3 py-2 font-medium whitespace-nowrap sm:px-4"
+                  >
                     {renderInline(
                       header === "Default" ? t("Default value") : t(header)
                     )}
@@ -114,7 +126,7 @@ function BlockView({
                   {row.map((cell, cellIndex) => (
                     <td
                       key={`${cell}-${cellIndex}`}
-                      className="px-4 py-3 align-top"
+                      className="px-3 py-2.5 align-top sm:px-4 sm:py-3"
                     >
                       {renderInline(t(cell))}
                     </td>
@@ -144,6 +156,8 @@ function BlockView({
       return <ComponentSource name={block.name} title={block.title} />
     case "install":
       return <InstallBlock name={block.name} />
+    case "showcase":
+      return <LiquidGlassShowcase />
   }
 }
 
@@ -161,7 +175,10 @@ function InstallBlock({ name }: { name: string }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
-        <div className="flex gap-1" role="tablist">
+        <div
+          className="flex max-w-full gap-1 overflow-x-auto no-scrollbar"
+          role="tablist"
+        >
           {packageManagers.map(([label], index) => (
             <button
               key={label}
@@ -170,9 +187,9 @@ function InstallBlock({ name }: { name: string }) {
               aria-selected={manager === index}
               onClick={() => setManager(index)}
               className={cn(
-                "rounded-md px-2.5 py-1 font-mono text-xs",
+                "shrink-0 rounded-md px-2.5 py-1.5 font-mono text-xs liquid-press sm:py-1",
                 manager === index
-                  ? "bg-muted font-medium text-foreground"
+                  ? "bg-muted font-medium text-foreground shadow-2xs"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
@@ -180,14 +197,19 @@ function InstallBlock({ name }: { name: string }) {
             </button>
           ))}
         </div>
-        <CodeBlock code={command} title="bash" />
+        <CodeBlock code={command} lang="bash" title="bash" localize={false} />
       </div>
       {hasComponentSource(name) ? (
         <>
           <p className="leading-7">
             {t("Import the component from its own entry point:")}
           </p>
-          <CodeBlock code={componentImport(name)} title="tsx" />
+          <CodeBlock
+            code={componentImport(name)}
+            lang="tsx"
+            title="tsx"
+            localize={false}
+          />
         </>
       ) : null}
       <p className="text-sm leading-6 text-muted-foreground">
@@ -198,11 +220,11 @@ function InstallBlock({ name }: { name: string }) {
         )}
       </p>
       {hasComponentSource(name) ? (
-        <details className="group rounded-xl border">
-          <summary className="cursor-pointer px-4 py-2.5 text-sm font-medium select-none">
+        <details className="group overflow-hidden rounded-xl border">
+          <summary className="cursor-pointer px-4 py-2.5 text-sm font-medium transition-colors select-none hover:bg-muted/40">
             {t("View component source")}
           </summary>
-          <div className="border-t p-3">
+          <div className="border-t p-2.5 liquid-enter sm:p-3">
             <ComponentSource name={name} />
           </div>
         </details>
@@ -219,8 +241,10 @@ const localPaths = new Set([
   "/docs/theming",
   "/docs/dark-mode",
   "/docs/dark-mode/vite",
+  "/docs/ai-prompt",
   "/docs/components",
   "/docs/rtl",
+  "/llms.txt",
 ])
 
 export function rewriteHref(href: string) {
@@ -261,7 +285,7 @@ function renderInline(text: string, keyPrefix = "t"): ReactNode[] {
         nodes.push(
           <code
             key={`${keyPrefix}-${cursor}`}
-            className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em]"
+            className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] break-words"
           >
             {text.slice(cursor + 1, end)}
           </code>

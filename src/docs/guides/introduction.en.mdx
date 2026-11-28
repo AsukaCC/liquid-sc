@@ -5,13 +5,13 @@ description: shadcn/ui components on Base UI, packaged for npm, with a restraine
 
 `@asukacc/liquid-sc` ships the [shadcn/ui](https://ui.shadcn.com) components (Base UI primitives, `base-nova` style) as a regular npm package. Install it once and import the components you need, instead of copying source files into your project.
 
-<ComponentPreview name="dialog-demo" />
+<LiquidGlassShowcase />
 
 ## What is different from shadcn/ui
 
 - **Installed from npm:** run `npm install @asukacc/liquid-sc` and import from `@asukacc/liquid-sc/button`. Fixes and new components arrive with a version bump.
-- **Glass, in moderation:** only layers that float above the page use translucent glass: popovers, menus, selects, dialogs, sheets, drawers and toasts. Cards, inputs, tables and body text stay solid.
-- **Apple-style details:** a system blue accent, `0.75rem` corners, the system font stack and soft layered shadows.
+- **Toggleable Apple Liquid Glass:** floating layers enable liquid glass by default while cards, inputs and tables stay solid; every surface component accepts a unified `glass?: boolean | "regular" | "clear" | "thick"` prop plus global switching via `LiquidGlassProvider`.
+- **Apple-style details:** a system blue accent, `0.75rem` corners, curved Fresnel specular rims, the system font stack and soft layered shadows.
 - **Same API:** props, variants and composition match the shadcn/ui Base UI documentation, so existing examples work unchanged.
 - **Accessible fallbacks:** glass layers turn opaque when the browser has no `backdrop-filter` support or when the user turns on Reduce Transparency.
 
@@ -25,9 +25,10 @@ description: shadcn/ui components on Base UI, packaged for npm, with a restraine
 ## Next steps
 
 - [Installation](/docs/installation): install the package and import the styles.
-- [Theming](/docs/theming): colors, radius and the glass variables.
+- [Theming](/docs/theming): colors, radius, unified `glass` prop and glass variables.
 - [Dark Mode](/docs/dark-mode): switch themes with the `dark` class.
-- [Components](/docs/components): every component with live previews.
+- [AI Prompt](/docs/ai-prompt): copy-ready rules and prompt templates for Cursor, Claude Code and Codex.
+- [Components](/docs/components): every component with live liquid glass previews.
 
 ## Links
 

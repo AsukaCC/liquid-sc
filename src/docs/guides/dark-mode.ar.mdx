@@ -1,0 +1,48 @@
+---
+title: الوضع الداكن
+description: التبديل بين الوضع الفاتح والداكن باستخدام الفئة dark على عنصر html.
+---
+
+يُفعَّل الوضع الداكن بإضافة الفئة `dark` إلى `<html>`، لتتغير جميع متغيرات الألوان والزجاج الدلالية تلقائيًا.
+
+```html
+<html class="dark">
+```
+
+## مثال على مبدل السمة
+
+```tsx title="src/theme.ts"
+type Theme = "light" | "dark" | "system"
+
+export function applyTheme(theme: Theme) {
+  const dark =
+    theme === "dark" ||
+    (theme === "system" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches)
+  document.documentElement.classList.toggle("dark", dark)
+  localStorage.setItem("theme", theme)
+}
+```
+
+```tsx
+import { Button } from "@asukacc/liquid-sc/button"
+
+import { applyTheme } from "./theme"
+
+export function ThemeToggle() {
+  return (
+    <Button
+      variant="outline"
+      onClick={() =>
+        applyTheme(
+          document.documentElement.classList.contains("dark")
+            ? "light"
+            : "dark"
+        )
+      }
+    >
+      تبديل السمة
+    </Button>
+  )
+}
+```

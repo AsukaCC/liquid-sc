@@ -1,0 +1,61 @@
+---
+title: 安裝
+description: 在 React 19 與 Tailwind CSS v4 專案中安裝 @asukacc/liquid-sc、引入樣式並設定 Provider。
+---
+
+## 安裝套件
+
+```bash
+npm install @asukacc/liquid-sc
+```
+
+其他套件管理器：
+
+```bash
+pnpm add @asukacc/liquid-sc
+yarn add @asukacc/liquid-sc
+bun add @asukacc/liquid-sc
+```
+
+## 引入樣式
+
+在全域 CSS 檔案中緊接 Tailwind 之後引入：
+
+```css title="src/index.css"
+@import "tailwindcss";
+@import "@asukacc/liquid-sc/styles.css";
+```
+
+## 使用元件
+
+```tsx title="src/App.tsx"
+import { Button } from "@asukacc/liquid-sc/button"
+
+export default function App() {
+  return <Button>點擊這裡</Button>
+}
+```
+
+## Provider 設定（多語系 / 液態玻璃 / Tooltip）
+
+`LiquidLocaleProvider` 預設依瀏覽器偏好語言自動選擇語系（支援 9 種語言與 RTL），同步所有元件與通知內建文案：
+
+```tsx title="src/main.tsx"
+import { createRoot } from "react-dom/client"
+import { LiquidGlassProvider } from "@asukacc/liquid-sc/liquid-glass"
+import { LiquidLocaleProvider } from "@asukacc/liquid-sc/locale"
+import { TooltipProvider } from "@asukacc/liquid-sc/tooltip"
+
+import App from "./App"
+import "./index.css"
+
+createRoot(document.getElementById("root")!).render(
+  <LiquidLocaleProvider defaultLocale="auto" syncDocument>
+    <LiquidGlassProvider defaultMode="auto">
+      <TooltipProvider>
+        <App />
+      </TooltipProvider>
+    </LiquidGlassProvider>
+  </LiquidLocaleProvider>
+)
+```

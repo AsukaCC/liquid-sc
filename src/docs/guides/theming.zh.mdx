@@ -38,25 +38,58 @@ description: 用 CSS 变量自定义颜色、圆角和液态玻璃材质。
 | `--border`、`--input`、`--ring` | 边框、输入框边框和焦点环。 |
 | `--radius` | 基础圆角，`rounded-*` 系列由它推算。 |
 
+## 通用 `glass` 属性与全局开关
+
+<LiquidGlassShowcase />
+
+所有悬浮层、表单与表面组件都支持统一的 `glass` 属性（`boolean | "regular" | "clear" | "thick"`）：
+
+- 悬浮层组件（`DialogContent`、`AlertDialogContent`、`SheetContent`、`DrawerContent`、`PopoverContent`、各类菜单、`SelectContent`、`ComboboxContent`、`HoverCardContent`、`NavigationMenu`、`Toast`、`Button`）默认开启，传入 `glass={false}` 可关闭并退回实底。
+- 实底组件（`Card`、`TabsList`、`Badge`、`TooltipContent`、`Alert`、`Input`、`Textarea`、`Table`、`Accordion`、`Sidebar`、`Switch`、`Slider` 等）默认实底，传入 `glass` 或指定 `"clear" | "regular" | "thick"` 按需开启。
+
+```tsx
+<Card glass>液态玻璃卡片</Card>
+<Card glass="clear">高通透液态玻璃卡片</Card>
+<Input glass placeholder="搜索…" />
+<DialogContent glass={false}>纯实底对话框</DialogContent>
+```
+
+如需一键控制全局液态玻璃开关，可以使用 `LiquidGlassProvider`（默认作用到 `<html>`，可穿透 Portal 生效）或直接设置 `data-liquid-glass="off" | "regular" | "clear" | "thick"`：
+
+```tsx
+import {
+  LiquidGlassProvider,
+  useLiquidGlass,
+} from "@asukacc/liquid-sc/liquid-glass"
+
+export function App({ children }: { children: React.ReactNode }) {
+  return (
+    <LiquidGlassProvider defaultMode="auto">{children}</LiquidGlassProvider>
+  )
+}
+```
+
 ## 玻璃变量
 
 | 变量 | 用途 |
 | --- | --- |
-| `--glass-fill` | 弹出层、菜单和 Toast 的填充色。 |
-| `--glass-fill-strong` | 对话框、Sheet 和 Drawer 的填充色。 |
-| `--glass-control-fill` | `outline` 按钮的填充色。 |
-| `--glass-edge` | 玻璃层四周的细边。 |
-| `--glass-highlight` | 内侧顶部高光。 |
-| `--glass-sheen` | `default`、`secondary` 按钮的顶部光泽。 |
-| `--glass-shadow` | 玻璃层下方的投影。 |
-| `--glass-blur` | 背景模糊半径，默认 `24px`。 |
-| `--glass-saturate` | 背景饱和度，默认 `180%`。 |
+| `--glass-fill` | 标准液态玻璃层（`regular`）的填充色。 |
+| `--glass-fill-clear` | 高通透层（`clear`）的填充色。 |
+| `--glass-fill-strong` | 厚重层（`thick`：对话框、Sheet、Drawer）的填充色。 |
+| `--glass-control-fill` | 玻璃交互控件的填充色。 |
+| `--glass-input-fill` | 玻璃输入框的填充色。 |
+| `--glass-edge` | 玻璃层四周的折射细边。 |
+| `--glass-highlight`、`--glass-rim-side`、`--glass-rim-bottom` | 曲面菲涅尔顶部、侧边与底部反射高光。 |
+| `--glass-sheen` | `default`、`secondary` 按钮及强调色控件的顶部镜面光泽。 |
+| `--glass-shadow` | 玻璃层下方的多层次环境投影。 |
+| `--glass-blur`、`--glass-blur-clear`、`--glass-blur-thick` | 不同层级的背景模糊半径（默认 `24px` / `14px` / `36px`）。 |
+| `--glass-saturate`、`--glass-brightness`、`--glass-contrast` | 背景色彩饱和度与光学亮度/对比度调制。 |
 
 例如，让材质更通透、模糊更强：
 
 ```css
 :root {
-  --glass-fill: oklch(1 0 0 / 60%);
+  --glass-fill: oklch(1 0 0 / 55%);
   --glass-blur: 32px;
 }
 ```
@@ -67,20 +100,19 @@ description: 用 CSS 变量自定义颜色、圆角和液态玻璃材质。
 
 | 工具类 | 用在 |
 | --- | --- |
-| `glass` | 弹出层、各类菜单、选择框、组合框、悬停卡片、导航菜单和 Toast。 |
-| `glass glass-thick` | 对话框、警告对话框、Sheet 和 Drawer。 |
-| `glass-control` | `outline` 按钮。 |
-| `glass-sheen` | `default`、`secondary` 按钮的顶部高光。 |
-| `glass-bar` | 吸顶导航栏。 |
+| `glass` | 弹出层、各类菜单、选择框、组合框、悬停卡片、导航菜单、Toast 和玻璃卡片。 |
+| `glass-clear`、`glass-regular`、`glass-thick` | 搭配玻璃工具类调整通透度与模糊密度。 |
+| `glass-control` | 按钮、切换组、标签栏、徽章等交互控件。 |
+| `glass-sheen` | `default`、`secondary` 按钮及强调色控件的顶部高光。 |
+| `glass-input` | 输入框、文本域、选择触发器等表单控件。 |
+| `glass-bar` | 吸顶导航栏、菜单栏和侧边栏。 |
 
 ```tsx
 <header className="sticky top-0 z-40 glass-bar border-b">…</header>
 
-<div className="glass rounded-2xl p-4">Floating panel</div>
+<div className="glass glass-clear rounded-2xl p-4">悬浮面板</div>
 ```
-
-玻璃只用于悬浮在内容上方的层。卡片、输入框、表格和长文本请保持实底，保证可读性。
 
 ## 退回
 
-半透明的工具类（`glass`、`glass-control` 和 `glass-bar`）在浏览器不支持 `backdrop-filter`，或用户开启“减少透明度”（`prefers-reduced-transparency: reduce`）时，会退回为不透明的 `--popover` 或 `--background` 颜色。这些行为是内置的，不需要额外处理。
+半透明的工具类（`glass`、`glass-control`、`glass-input` 和 `glass-bar`）在浏览器不支持 `backdrop-filter`、用户开启“减少透明度”（`prefers-reduced-transparency: reduce`）或设置 `data-liquid-glass="off"` 时，会自动退回为不透明的 `--popover` 或 `--background` 颜色。交互微弹性动画也会尊重 `prefers-reduced-motion: reduce`。

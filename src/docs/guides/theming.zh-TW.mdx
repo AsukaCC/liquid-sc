@@ -1,0 +1,46 @@
+---
+title: 主題
+description: 使用 CSS 變數與通用 glass 屬性自訂色彩、圓角與蘋果液態玻璃材質。
+---
+
+所有色彩均採用語意化 CSS 變數：淺色定義於 `:root`，深色定義於 `.dark`。
+
+```css title="src/index.css"
+@import "tailwindcss";
+@import "@asukacc/liquid-sc/styles.css";
+
+:root {
+  --primary: oklch(0.62 0.19 150);
+  --radius: 1rem;
+}
+```
+
+## 通用 `glass` 屬性與全域開關
+
+<LiquidGlassShowcase />
+
+所有懸浮層、表單與表面元件皆支援 `glass?: boolean | "regular" | "clear" | "thick"`：
+
+```tsx
+<Card glass>液態玻璃卡片</Card>
+<Card glass="clear">高通透液態玻璃卡片</Card>
+<Input glass placeholder="搜尋…" />
+<DialogContent glass={false}>純實底對話框</DialogContent>
+```
+
+透過 `LiquidGlassProvider` 或 `<html data-liquid-glass="off | clear | thick | regular">` 即可一鍵切換全域效果（穿透 Portal）。
+
+## 玻璃工具類
+
+| 工具類 | 用途 |
+| --- | --- |
+| `glass` | 彈出層、選單、Toast 與玻璃卡片 |
+| `glass-clear`、`glass-regular`、`glass-thick` | 調整光學通透度與模糊密度 |
+| `glass-control` | 按鈕、切換控制項、分頁列與徽章 |
+| `glass-sheen` | 強調色按鈕與控制項頂部鏡面高光 |
+| `glass-input` | 輸入框與選擇器 |
+| `glass-bar` | 吸頂導覽列、選單列與側邊欄 |
+
+```tsx
+<div className="glass glass-clear rounded-2xl p-4">懸浮面板</div>
+```

@@ -1,0 +1,53 @@
+---
+title: التثبيت
+description: تثبيت @asukacc/liquid-sc في مشروع React 19 و Tailwind CSS v4 وإعداد الأنماط ومزودي السياق.
+---
+
+## تثبيت الحزمة
+
+```bash
+npm install @asukacc/liquid-sc
+```
+
+## استيراد الأنماط
+
+أضف ملف الأنماط مباشرة بعد Tailwind في ملف CSS العام:
+
+```css title="src/index.css"
+@import "tailwindcss";
+@import "@asukacc/liquid-sc/styles.css";
+```
+
+## استخدام مكون
+
+```tsx title="src/App.tsx"
+import { Button } from "@asukacc/liquid-sc/button"
+
+export default function App() {
+  return <Button>انقر هنا</Button>
+}
+```
+
+## إعداد مزودي السياق (اللغة / الزجاج السائل / التلميحات)
+
+يكتشف `LiquidLocaleProvider` لغة المتصفح تلقائيًا عبر `defaultLocale="auto"` ويفعّل اتجاه `dir="rtl"` تلقائيًا للعربية مع مزامنة الإشعارات (`Toast`) ومربعات الحوار:
+
+```tsx title="src/main.tsx"
+import { createRoot } from "react-dom/client"
+import { LiquidGlassProvider } from "@asukacc/liquid-sc/liquid-glass"
+import { LiquidLocaleProvider } from "@asukacc/liquid-sc/locale"
+import { TooltipProvider } from "@asukacc/liquid-sc/tooltip"
+
+import App from "./App"
+import "./index.css"
+
+createRoot(document.getElementById("root")!).render(
+  <LiquidLocaleProvider defaultLocale="auto" syncDocument>
+    <LiquidGlassProvider defaultMode="auto">
+      <TooltipProvider>
+        <App />
+      </TooltipProvider>
+    </LiquidGlassProvider>
+  </LiquidLocaleProvider>
+)
+```

@@ -1,0 +1,23 @@
+---
+title: Introducción
+description: Componentes shadcn/ui basados en Base UI publicados como paquete npm con tema Apple Liquid Glass conmutable e internacionalización integrada.
+---
+
+`@asukacc/liquid-sc` ofrece componentes de [shadcn/ui](https://ui.shadcn.com) (Base UI, estilo `base-nova`) como un paquete npm estándar. Instálalo una vez e importa solo los componentes que necesites.
+
+<LiquidGlassShowcase />
+
+## Características principales
+
+- **Listo para npm:** ejecuta `npm install @asukacc/liquid-sc` e importa desde `@asukacc/liquid-sc/button`.
+- **Apple Liquid Glass conmutable:** las capas flotantes lo activan por defecto mientras tarjetas, entradas y tablas permanecen opacas; todos los componentes de superficie admiten `glass?: boolean | "regular" | "clear" | "thick"` y el control global `LiquidGlassProvider`.
+- **Detección automática del idioma y 9 idiomas:** `LiquidLocaleProvider` detecta automáticamente `navigator.languages`, sincronizando textos integrados y RTL en `Toast`, `Dialog`, `Pagination`, `Sidebar`, `Calendar` y más.
+- **Respaldo accesible:** vuelve automáticamente a superficies sólidas si falta `backdrop-filter` o está activo `prefers-reduced-transparency`.
+
+## Siguientes pasos
+
+- [Instalación](/docs/installation): instala el paquete y configura los Providers
+- [Tematización](/docs/theming): personaliza colores, la propiedad `glass` y las variables CSS
+- [Modo oscuro](/docs/dark-mode): alterna el tema con la clase `dark`
+- [Prompt de IA](/docs/ai-prompt): reglas listas para Cursor / Claude Code / Codex
+- [Componentes](/docs/components): explora todos los componentes con vista previa interactiva de Liquid Glass

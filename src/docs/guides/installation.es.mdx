@@ -1,0 +1,53 @@
+---
+title: Instalación
+description: Instala @asukacc/liquid-sc en un proyecto React 19 y Tailwind CSS v4 y configura estilos y Providers.
+---
+
+## Instalar el paquete
+
+```bash
+npm install @asukacc/liquid-sc
+```
+
+## Importar los estilos
+
+Añade la hoja de estilos justo debajo de Tailwind en tu CSS global:
+
+```css title="src/index.css"
+@import "tailwindcss";
+@import "@asukacc/liquid-sc/styles.css";
+```
+
+## Usar un componente
+
+```tsx title="src/App.tsx"
+import { Button } from "@asukacc/liquid-sc/button"
+
+export default function App() {
+  return <Button>Haz clic</Button>
+}
+```
+
+## Configurar Providers (Idioma / Liquid Glass / Tooltip)
+
+`LiquidLocaleProvider` detecta el idioma del navegador automáticamente con `defaultLocale="auto"` y sincroniza los 9 idiomas junto con notificaciones (`Toast`) y diálogos:
+
+```tsx title="src/main.tsx"
+import { createRoot } from "react-dom/client"
+import { LiquidGlassProvider } from "@asukacc/liquid-sc/liquid-glass"
+import { LiquidLocaleProvider } from "@asukacc/liquid-sc/locale"
+import { TooltipProvider } from "@asukacc/liquid-sc/tooltip"
+
+import App from "./App"
+import "./index.css"
+
+createRoot(document.getElementById("root")!).render(
+  <LiquidLocaleProvider defaultLocale="auto" syncDocument>
+    <LiquidGlassProvider defaultMode="auto">
+      <TooltipProvider>
+        <App />
+      </TooltipProvider>
+    </LiquidGlassProvider>
+  </LiquidLocaleProvider>
+)
+```

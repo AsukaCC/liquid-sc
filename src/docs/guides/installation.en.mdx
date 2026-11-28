@@ -62,21 +62,29 @@ import { useIsMobile } from "@asukacc/liquid-sc/hooks/use-mobile"
 
 ## Providers
 
-Wrap your app in `TooltipProvider` once if you use `Tooltip` or components that contain tooltips, such as `Sidebar`:
+Wrap your app once with `LiquidLocaleProvider` (9 built-in locales with `"auto"` browser detection and RTL), `LiquidGlassProvider` (global glass switch), and `TooltipProvider` (required for `Tooltip` and `Sidebar`):
 
 ```tsx title="src/main.tsx"
 import { createRoot } from "react-dom/client"
+import { LiquidGlassProvider } from "@asukacc/liquid-sc/liquid-glass"
+import { LiquidLocaleProvider } from "@asukacc/liquid-sc/locale"
 import { TooltipProvider } from "@asukacc/liquid-sc/tooltip"
 
 import App from "./App"
 import "./index.css"
 
 createRoot(document.getElementById("root")!).render(
-  <TooltipProvider>
-    <App />
-  </TooltipProvider>
+  <LiquidLocaleProvider defaultLocale="auto" syncDocument>
+    <LiquidGlassProvider defaultMode="auto">
+      <TooltipProvider>
+        <App />
+      </TooltipProvider>
+    </LiquidGlassProvider>
+  </LiquidLocaleProvider>
 )
 ```
+
+`LiquidLocaleProvider` supports `en`, `zh`, `zh-TW`, `ja`, `ko`, `es`, `fr`, `de`, and `ar` (with automatic RTL), automatically localizing built-in labels, notification status titles, and screen-reader strings in `Toast`, `Alert`, `Dialog`, `Sheet`, `Pagination`, `CommandDialog`, `Sidebar`, `Calendar`, `CodeBlockCopyButton`, and more, with partial overrides via `messages`.
 
 ## Next.js
 

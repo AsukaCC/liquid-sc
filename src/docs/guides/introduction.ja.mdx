@@ -5,13 +5,13 @@ description: Base UI ベースの shadcn/ui コンポーネントを npm パッ�
 
 `@asukacc/liquid-sc` は、[shadcn/ui](https://ui.shadcn.com) のコンポーネント（Base UI ベース、`base-nova` スタイル）を通常の npm パッケージとして提供します。一度インストールすれば、必要なコンポーネントを import するだけで使えます。ソースをプロジェクトにコピーする必要はありません。
 
-<ComponentPreview name="dialog-demo" />
+<LiquidGlassShowcase />
 
 ## shadcn/ui との違い
 
 - **npm からインストール：** `npm install @asukacc/liquid-sc` を実行し、`@asukacc/liquid-sc/button` から import します。修正や新しいコンポーネントはバージョンアップで届きます。
-- **控えめなガラス素材：** 半透明のガラスを使うのは、ページの上に浮かぶレイヤーだけです。ポップオーバー、メニュー、セレクト、ダイアログ、Sheet、Drawer、Toast が対象で、カード、入力欄、テーブル、本文は不透明のままです。
-- **Apple 風のディテール：** システムブルーのアクセント、`0.75rem` の角丸、システムフォント、柔らかく重なる影。
+- **切り替え可能な Apple リキッドグラス：** 浮遊レイヤーは既定でオン、カードや入力欄は既定で不透明。さらに全サーフェス系コンポーネントが共通の `glass?: boolean | "regular" | "clear" | "thick"` と `LiquidGlassProvider` グローバル切替に対応しています。
+- **Apple 風のディテール：** システムブルーのアクセント、`0.75rem` の角丸、フレネル鏡面ハイライト、システムフォント、柔らかく重なる影。
 - **API はそのまま：** props、バリアント、組み合わせ方は shadcn/ui の Base UI ドキュメントと同じなので、既存のサンプルをそのまま使えます。
 - **アクセシブルなフォールバック：** ブラウザが `backdrop-filter` に対応していない場合や、ユーザーが「透明度を下げる」を有効にしている場合、ガラスのレイヤーは不透明になります。
 
@@ -25,9 +25,10 @@ description: Base UI ベースの shadcn/ui コンポーネントを npm パッ�
 ## 次のステップ
 
 - [インストール](/docs/installation)：パッケージをインストールし、スタイルを読み込みます。
-- [テーマ](/docs/theming)：色、角丸、ガラスの変数。
+- [テーマ](/docs/theming)：色、角丸、共通 `glass` プロパティとガラスの変数。
 - [ダークモード](/docs/dark-mode)：`dark` クラスでテーマを切り替えます。
-- [コンポーネント](/docs/components)：すべてのコンポーネントとライブプレビュー。
+- [AI プロンプト](/docs/ai-prompt)：Cursor / Claude Code / Codex 向けのコピー用プロンプトと規約。
+- [コンポーネント](/docs/components)：すべてのコンポーネントとリキッドグラスのライブプレビュー。
 
 ## リンク
 

@@ -1,0 +1,30 @@
+---
+title: 介紹
+description: 基於 Base UI 的 shadcn/ui 元件，打包成 npm 套件，並內建可開關的蘋果風格液態玻璃主題與多語系支援。
+---
+
+`@asukacc/liquid-sc` 將 [shadcn/ui](https://ui.shadcn.com) 元件（Base UI 底層、`base-nova` 風格）封裝成標準 npm 套件。安裝一次即可按需匯入，不需手動複製原始碼。
+
+<LiquidGlassShowcase />
+
+## 與 shadcn/ui 的差異
+
+- **從 npm 安裝：** 執行 `npm install @asukacc/liquid-sc`，直接從 `@asukacc/liquid-sc/button` 匯入。
+- **可控的蘋果液態玻璃：** 懸浮層預設開啟，卡片、輸入框與表格預設實底，全部支援統一的 `glass?: boolean | "regular" | "clear" | "thick"` 屬性與 `LiquidGlassProvider` 全域開關。
+- **內建多語系與 RTL：** 透過 `LiquidLocaleProvider` 自動偵測瀏覽器偏好語言，支援 9 種語系與阿拉伯文 RTL，並同步 `Dialog`、`Pagination`、`Toast`、`Sidebar`、`Calendar` 等元件內建文案。
+- **無障礙退回：** 不支援 `backdrop-filter` 或開啟「減少透明度」時，自動退回純實底。
+
+## 環境需求
+
+| 套件 | 版本 |
+| --- | --- |
+| `react`、`react-dom` | 19 |
+| `tailwindcss` | 4 |
+
+## 下一步
+
+- [安裝](/docs/installation)：安裝套件並設定 Provider 與樣式。
+- [主題](/docs/theming)：顏色、圓角、通用 `glass` 屬性與玻璃變數。
+- [深色模式](/docs/dark-mode)：用 `dark` 類別切換亮暗主題。
+- [AI 提示詞](/docs/ai-prompt)：一鍵複製給 Cursor / Claude / Codex 的專案規範。
+- [元件](/docs/components)：全部 64 個元件與即時液態玻璃預覽。

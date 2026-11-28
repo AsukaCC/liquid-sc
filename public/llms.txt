@@ -1,0 +1,78 @@
+# @asukacc/liquid-sc — LLM / AI Coding Reference
+
+> React 19 + Tailwind CSS v4 component library based on shadcn/ui (`base-nova`, `@base-ui/react` primitives) with an Apple Liquid Glass optical material system and a unified `glass` prop across all surface and interactive components.
+
+## 1. Installation & Setup
+
+```bash
+npm install @asukacc/liquid-sc
+```
+
+Import styles directly after Tailwind CSS v4 in your global stylesheet:
+
+```css
+@import "tailwindcss";
+@import "@asukacc/liquid-sc/styles.css";
+```
+
+Wrap your app root when using `Tooltip` / `Sidebar`, global Liquid Glass switching, or built-in 9-language localization (`"en" | "zh" | "zh-TW" | "ja" | "ko" | "es" | "fr" | "de" | "ar"`, with `"auto"` browser detection and automatic RTL for `"ar"`):
+
+```tsx
+import { LiquidGlassProvider } from "@asukacc/liquid-sc/liquid-glass"
+import { LiquidLocaleProvider } from "@asukacc/liquid-sc/locale"
+import { TooltipProvider } from "@asukacc/liquid-sc/tooltip"
+
+export function App({ children }: { children: React.ReactNode }) {
+  return (
+    <LiquidLocaleProvider defaultLocale="auto" syncDocument>
+      <LiquidGlassProvider defaultMode="auto" storageKey="liquid-glass">
+        <TooltipProvider>{children}</TooltipProvider>
+      </LiquidGlassProvider>
+    </LiquidLocaleProvider>
+  )
+}
+```
+
+## 2. Critical Rules for AI Code Generation
+
+1. **Always import from `@asukacc/liquid-sc/<component>`** (or root `@asukacc/liquid-sc`), NEVER `@/components/ui/*` unless the user explicitly copied files locally.
+   - Utilities: `import { cn, resolveLiquidGlass, liquidGlassClassName } from "@asukacc/liquid-sc/utils"`
+   - Global Glass Provider: `import { LiquidGlassProvider, useLiquidGlass } from "@asukacc/liquid-sc/liquid-glass"`
+   - Built-in Component Locale Provider: `import { LiquidLocaleProvider, useLiquidLocale } from "@asukacc/liquid-sc/locale"` (9 languages + `"auto"` browser detection + automatic `ar` RTL via Base UI `DirectionProvider`; drives default labels/notification titles/aria-labels in `Toast`, `Alert`, `Dialog`, `Sheet`, `Pagination`, `Breadcrumb`, `CommandDialog`, `CodeBlockCopyButton`, `Sidebar`, `Carousel`, `Questionnaire`, `MessageScroller`, `Spinner`, `Calendar`)
+   - Hooks: `import { useIsMobile } from "@asukacc/liquid-sc/hooks/use-mobile"`
+2. **Base UI (`@base-ui/react`), NOT Radix UI**:
+   - Use `render={<Button variant="outline" />}` instead of Radix `asChild`.
+   - Never pass `asChild` to triggers, closes, badges, links, or buttons.
+   - For `<a href="...">` links styled as buttons, use `buttonVariants()` on `<a>` rather than `<Button render={<a />} nativeButton={false} />`.
+3. **Unified `glass` Prop API**:
+   ```ts
+   type LiquidGlassVariant = "regular" | "clear" | "thick"
+   type LiquidGlassProp = boolean | LiquidGlassVariant
+   ```
+   - `glass={true}`: enable liquid glass with the component's default density.
+   - `glass={false}`: disable liquid glass and render an opaque solid surface.
+   - `glass="clear"`: high translucency, crisp specular Fresnel rim (best over rich imagery/wallpapers).
+   - `glass="regular"`: balanced Apple standard liquid glass.
+   - `glass="thick"`: denser blur and fill for modal overlays and high-legibility panels.
+4. **Default `glass` Behavior**:
+   - **Default ON (`glass={true}`)**: `Button`, `DialogContent`, `AlertDialogContent`, `SheetContent`, `DrawerContent`, `PopoverContent`, `DropdownMenuContent`, `DropdownMenuSubContent`, `ContextMenuContent`, `ContextMenuSubContent`, `MenubarContent`, `MenubarSubContent`, `SelectContent`, `ComboboxContent`, `HoverCardContent`, `NavigationMenu`, `NavigationMenuPositioner`, `Toast`, `CommandDialog`.
+   - **Default OFF (opt-in via `glass`)**: `Card`, `TabsList`, `TabsTrigger`, `Badge`, `TooltipContent`, `Alert`, `Toggle`, `ToggleGroup`, `ToggleGroupItem`, `Switch`, `Slider`, `Command`, `Sidebar`, `Input`, `Textarea`, `InputGroup`, `InputOTPGroup`, `InputOTPSlot`, `NativeSelect`, `SelectTrigger`, `ComboboxInput`, `ComboboxChips`, `ComboboxChip`, `Menubar`, `NavigationMenuList`, `ButtonGroup`, `ButtonGroupText`, `Accordion`, `AccordionItem`, `Table`, `Calendar`, `Checkbox`, `RadioGroupItem`, `Progress`, `ProgressTrack`, `CodeBlock`, `Empty`, `Item`, `Kbd`, `BubbleContent`, `BubbleReactions`, `Attachment`, `PaginationContent`, `PaginationLink`, `BreadcrumbList`, `AvatarFallback`, `AvatarGroupCount`.
+5. **Global Toggle**:
+   - Use `<LiquidGlassProvider defaultMode="auto" | "off" | "regular" | "clear" | "thick">` or set `data-liquid-glass="off" | "clear" | "thick" | "regular"` on `<html>`.
+   - Setting on `<html>` penetrates portals (`Dialog`, `Popover`, `Select`, `DropdownMenu`, `Toast`, `Tooltip`).
+6. **Styling & Accessibility**:
+   - Only use semantic Tailwind tokens (`bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-primary`, etc.) and `--glass-*` CSS custom properties. Never hardcode light/dark colors.
+   - Dark mode is activated by adding `.dark` on `<html>`.
+   - Do not apply `glass` to dense long-form reading text; keep floating toolbars, modals, cards over media, and navigation pills translucent for Apple HIG clarity.
+
+## 3. CSS Utilities & Variables
+
+- Utilities: `glass`, `glass-regular`, `glass-clear`, `glass-thick`, `glass-control`, `glass-sheen`, `glass-input`, `glass-bar`.
+- Key tokens: `--glass-fill`, `--glass-fill-clear`, `--glass-fill-strong`, `--glass-control-fill`, `--glass-input-fill`, `--glass-edge`, `--glass-highlight`, `--glass-rim-side`, `--glass-rim-bottom`, `--glass-sheen`, `--glass-shadow`, `--glass-blur`, `--glass-blur-clear`, `--glass-blur-thick`, `--glass-saturate`, `--glass-brightness`, `--glass-contrast`.
+
+## 4. Component Index (`@asukacc/liquid-sc/<slug>`)
+
+- **Overlays & Menus**: `dialog`, `alert-dialog`, `sheet`, `drawer`, `popover`, `dropdown-menu`, `context-menu`, `menubar`, `hover-card`, `navigation-menu`, `tooltip`, `command`, `toast`
+- **Forms & Controls**: `button`, `button-group`, `input`, `input-group`, `input-otp`, `textarea`, `select`, `native-select`, `combobox`, `checkbox`, `radio-group`, `switch`, `slider`, `toggle`, `toggle-group`, `calendar`, `field`, `label`
+- **Layout & Display**: `card`, `tabs`, `accordion`, `alert`, `badge`, `avatar`, `table`, `code-block`, `empty`, `item`, `kbd`, `progress`, `breadcrumb`, `pagination`, `sidebar`, `aspect-ratio`, `carousel`, `chart`, `collapsible`, `resizable`, `scroll-area`, `separator`, `skeleton`, `spinner`, `direction`, `liquid-glass`
+- **AI & Chat**: `bubble`, `message`, `message-scroller`, `attachment`, `marker`, `questionnaire`, `trace`

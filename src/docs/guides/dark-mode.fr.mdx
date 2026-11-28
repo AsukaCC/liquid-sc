@@ -1,0 +1,48 @@
+---
+title: Mode sombre
+description: Basculer entre thème clair et sombre avec la classe dark sur l'élément html.
+---
+
+Le mode sombre est activé par la classe `dark` sur `<html>`, qui bascule automatiquement toutes les variables sémantiques de couleur et de verre.
+
+```html
+<html class="dark">
+```
+
+## Exemple de bascule de thème
+
+```tsx title="src/theme.ts"
+type Theme = "light" | "dark" | "system"
+
+export function applyTheme(theme: Theme) {
+  const dark =
+    theme === "dark" ||
+    (theme === "system" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches)
+  document.documentElement.classList.toggle("dark", dark)
+  localStorage.setItem("theme", theme)
+}
+```
+
+```tsx
+import { Button } from "@asukacc/liquid-sc/button"
+
+import { applyTheme } from "./theme"
+
+export function ThemeToggle() {
+  return (
+    <Button
+      variant="outline"
+      onClick={() =>
+        applyTheme(
+          document.documentElement.classList.contains("dark")
+            ? "light"
+            : "dark"
+        )
+      }
+    >
+      Changer de thème
+    </Button>
+  )
+}
+```

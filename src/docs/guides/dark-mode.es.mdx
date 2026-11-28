@@ -1,0 +1,48 @@
+---
+title: Modo oscuro
+description: Alterna entre tema claro y oscuro con la clase dark en el elemento html.
+---
+
+El modo oscuro se activa mediante la clase `dark` en `<html>`, cambiando automáticamente todas las variables semánticas de color y cristal.
+
+```html
+<html class="dark">
+```
+
+## Ejemplo de selector de tema
+
+```tsx title="src/theme.ts"
+type Theme = "light" | "dark" | "system"
+
+export function applyTheme(theme: Theme) {
+  const dark =
+    theme === "dark" ||
+    (theme === "system" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches)
+  document.documentElement.classList.toggle("dark", dark)
+  localStorage.setItem("theme", theme)
+}
+```
+
+```tsx
+import { Button } from "@asukacc/liquid-sc/button"
+
+import { applyTheme } from "./theme"
+
+export function ThemeToggle() {
+  return (
+    <Button
+      variant="outline"
+      onClick={() =>
+        applyTheme(
+          document.documentElement.classList.contains("dark")
+            ? "light"
+            : "dark"
+        )
+      }
+    >
+      Cambiar tema
+    </Button>
+  )
+}
+```

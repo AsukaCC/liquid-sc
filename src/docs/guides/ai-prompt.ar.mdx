@@ -1,0 +1,19 @@
+---
+title: أوامر الذكاء الاصطناعي
+description: قواعد وقوالب أوامر لمساعدي البرمجة مثل Cursor و Claude Code و Codex و Antigravity.
+---
+
+الصق هذه القواعد في `AGENTS.md` أو `CLAUDE.md` أو `.cursor/rules` ليستخدم الذكاء الاصطناعي `@asukacc/liquid-sc` وصيغة `render` في Base UI وخاصية `glass` و `LiquidLocaleProvider` بدقة. يمكنك أيضًا إتاحة الفهرس الثابت [`/llms.txt`](/llms.txt).
+
+## قالب قواعد المشروع
+
+```markdown title="AGENTS.md"
+# قواعد مكونات الواجهة (@asukacc/liquid-sc)
+
+- استورد المكونات دائمًا من `@asukacc/liquid-sc/<slug>` (أو `@asukacc/liquid-sc`) وأضف `@import "@asukacc/liquid-sc/styles.css";` في ملف CSS العام.
+- مبني على `@base-ui/react` (وليس Radix UI). استخدم `render={<Button />}` بدلاً من `asChild` لتخصيص المشغلات.
+- خاصية الزجاج السائل الموحدة: `glass?: boolean | "regular" | "clear" | "thick"`. الطبقات العائمة مفعّلة افتراضيًا (`glass={false}` للتعطيل)، بينما البطاقات والحقول والجداول معتمة افتراضيًا (مرّر `glass` للتفعيل).
+- التحكم العام بالزجاج: `LiquidGlassProvider` من `@asukacc/liquid-sc/liquid-glass`.
+- التدويل العام والإشعارات: `LiquidLocaleProvider` من `@asukacc/liquid-sc/locale` (`defaultLocale="auto"` يكتشف تلقائيًا 9 لغات مع دعم RTL ونصوص `Toast`/`Dialog`/`Pagination`).
+- استخدم متغيرات الألوان الدلالية ومتغيرات `--glass-*` فقط.
+```

@@ -19,6 +19,7 @@ export type Block =
     }
   | { type: "source"; name: string; title?: string }
   | { type: "install"; name: string }
+  | { type: "showcase" }
 
 export type Doc = {
   title: string
@@ -127,6 +128,14 @@ function parseMdx(body: string, ids = new Set<string>()): Block[] {
     }
 
     if (trimmed.startsWith("<") && /^<\/?[A-Za-z]/.test(trimmed)) {
+      if (trimmed.startsWith("<LiquidGlassShowcase")) {
+        while (index < lines.length && !lines[index]?.includes("/>")) {
+          index += 1
+        }
+        index += 1
+        blocks.push({ type: "showcase" })
+        continue
+      }
       if (trimmed.startsWith("<Component")) {
         const chunk = [line]
         while (index < lines.length && !lines[index]?.includes("/>")) {

@@ -1,0 +1,48 @@
+---
+title: 다크 모드
+description: html 요소의 dark 클래스로 라이트 모드와 다크 모드를 전환합니다.
+---
+
+다크 모드는 `<html>`의 `dark` 클래스로 동작하며 모든 시맨틱 색상 및 글래스 변수가 자동으로 전환됩니다.
+
+```html
+<html class="dark">
+```
+
+## 테마 전환 예제
+
+```tsx title="src/theme.ts"
+type Theme = "light" | "dark" | "system"
+
+export function applyTheme(theme: Theme) {
+  const dark =
+    theme === "dark" ||
+    (theme === "system" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches)
+  document.documentElement.classList.toggle("dark", dark)
+  localStorage.setItem("theme", theme)
+}
+```
+
+```tsx
+import { Button } from "@asukacc/liquid-sc/button"
+
+import { applyTheme } from "./theme"
+
+export function ThemeToggle() {
+  return (
+    <Button
+      variant="outline"
+      onClick={() =>
+        applyTheme(
+          document.documentElement.classList.contains("dark")
+            ? "light"
+            : "dark"
+        )
+      }
+    >
+      테마 전환
+    </Button>
+  )
+}
+```

@@ -1,6 +1,8 @@
+import type { LiquidLocale } from "../lib/locale.ts"
+import { extendedLocaleTables } from "./locale-packs.ts"
 import { pageTranslations } from "./translations/index.ts"
 
-export type Locale = "zh" | "ja" | "en"
+export type Locale = LiquidLocale
 
 const zh: Record<string, string> = {
   "Get Started": "开始使用",
@@ -22,6 +24,48 @@ const zh: Record<string, string> = {
   "Page not found": "找不到页面",
   "Browse components": "浏览组件",
   Language: "语言",
+  "Liquid Glass": "液态玻璃",
+  "Glass: Auto": "玻璃：默认",
+  "Glass: Clear": "玻璃：通透",
+  "Glass: Thick": "玻璃：厚重",
+  "Glass: Off": "玻璃：关闭",
+  "AI Prompt": "AI 提示词",
+  "Interactive Liquid Glass Showcase": "液态玻璃交互展示",
+  "Liquid Glass Playground": "液态玻璃属性演示",
+  "Glass enabled by default — toggle off or change density":
+    "默认开启液态玻璃 — 可切换关闭或调整通透层级",
+  "Opt-in glass — toggle on and test density levels":
+    "默认实底 — 点击开关测试不同通透层级",
+  "glass prop": "glass 属性",
+  Solid: "实底 (false)",
+  Regular: "标准 (regular)",
+  Clear: "通透 (clear)",
+  Thick: "厚重 (thick)",
+  Wallpaper: "壁纸背景",
+  Plain: "纯色背景",
+  "Toggle wallpaper backdrop": "切换壁纸背景以观察折射效果",
+  "Preview glass mode": "预览玻璃模式",
+  "Supported on": "支持组件",
+  "View code": "查看代码",
+  "Back to preview": "返回预览",
+  "Overlays & Menus": "悬浮层与菜单",
+  "Forms & Controls": "表单与交互控件",
+  "Layout & Display": "布局与展示",
+  "AI & Chat": "AI 与对话",
+  "Copy AI Prompt": "复制 AI 提示词",
+  "AI Prompt Copied": "已复制提示词",
+  "Copy Import": "复制导入",
+  "Glass: Default On": "玻璃：默认开启",
+  "Glass: Opt-in": "玻璃：按需开启",
+  All: "全部",
+  "Glass Default": "默认玻璃",
+  "Glass Opt-in": "按需玻璃",
+  "Clear search": "清空搜索",
+  "No matching components": "没有匹配的组件",
+  "Press / to search": "按 / 搜索组件",
+  "Previous page": "上一篇",
+  "Next page": "下一篇",
+  Docs: "文档",
   "Toggle theme": "切换主题",
   "Open menu": "打开菜单",
   "Close menu": "关闭菜单",
@@ -1067,6 +1111,48 @@ const ja: Record<string, string> = {
   "Page not found": "ページが見つかりません",
   "Browse components": "コンポーネントを見る",
   Language: "言語",
+  "Liquid Glass": "リキッドグラス",
+  "Glass: Auto": "グラス：既定",
+  "Glass: Clear": "グラス：クリア",
+  "Glass: Thick": "グラス：シック",
+  "Glass: Off": "グラス：オフ",
+  "AI Prompt": "AI プロンプト",
+  "Interactive Liquid Glass Showcase": "リキッドグラス対話デモ",
+  "Liquid Glass Playground": "リキッドグラス属性デモ",
+  "Glass enabled by default — toggle off or change density":
+    "既定で有効 — オフや透過度を切り替えて確認できます",
+  "Opt-in glass — toggle on and test density levels":
+    "既定は不透明 — オンにして透過度を比較できます",
+  "glass prop": "glass プロパティ",
+  Solid: "不透明 (false)",
+  Regular: "標準 (regular)",
+  Clear: "クリア (clear)",
+  Thick: "シック (thick)",
+  Wallpaper: "壁紙背景",
+  Plain: "無地背景",
+  "Toggle wallpaper backdrop": "背景を切り替えて屈折を確認",
+  "Preview glass mode": "プレビューのグラスモード",
+  "Supported on": "対応コンポーネント",
+  "View code": "コードを見る",
+  "Back to preview": "プレビューに戻る",
+  "Overlays & Menus": "オーバーレイ・メニュー",
+  "Forms & Controls": "フォーム・操作",
+  "Layout & Display": "レイアウト・表示",
+  "AI & Chat": "AI・チャット",
+  "Copy AI Prompt": "AI プロンプトをコピー",
+  "AI Prompt Copied": "コピーしました",
+  "Copy Import": "Import をコピー",
+  "Glass: Default On": "グラス：既定オン",
+  "Glass: Opt-in": "グラス：任意オン",
+  All: "すべて",
+  "Glass Default": "既定グラス",
+  "Glass Opt-in": "任意グラス",
+  "Clear search": "検索をクリア",
+  "No matching components": "一致するコンポーネントがありません",
+  "Press / to search": "/ で検索",
+  "Previous page": "前のページ",
+  "Next page": "次のページ",
+  Docs: "ドキュメント",
   "Toggle theme": "テーマを切り替える",
   "Open menu": "メニューを開く",
   "Close menu": "メニューを閉じる",
@@ -2119,15 +2205,20 @@ for (const page of pageTranslations) {
   }
 }
 
-export const translations = { zh, ja }
+export const translations = {
+  zh,
+  ja,
+  ...extendedLocaleTables,
+}
 
 export function hasTranslation(locale: Locale, text: string) {
   if (locale === "en") return true
-  return Object.hasOwn(locale === "zh" ? zh : ja, text)
+  const table = translations[locale]
+  return table ? Object.hasOwn(table, text) : false
 }
 
 export function translate(locale: Locale, text: string) {
   if (locale === "en" || text.length === 0) return text
-  const table = locale === "zh" ? zh : ja
-  return table[text] ?? text
+  const table = translations[locale]
+  return table?.[text] ?? text
 }

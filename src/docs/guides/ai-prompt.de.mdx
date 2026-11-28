@@ -1,0 +1,19 @@
+---
+title: KI-Prompt
+description: Regel- und Prompt-Vorlagen für KI-Coding-Assistenten wie Cursor, Claude Code, Codex und Antigravity.
+---
+
+Füge diese Regeln in `AGENTS.md`, `CLAUDE.md` oder `.cursor/rules` ein, damit KI-Assistenten `@asukacc/liquid-sc`, die Base-UI-`render`-Syntax, die `glass`-Prop und `LiquidLocaleProvider` korrekt verwenden. Der statische Index [`/llms.txt`](/llms.txt) steht ebenfalls bereit.
+
+## Projektregel-Prompt
+
+```markdown title="AGENTS.md"
+# UI-Komponentenregeln (@asukacc/liquid-sc)
+
+- Komponenten immer aus `@asukacc/liquid-sc/<slug>` (oder `@asukacc/liquid-sc`) importieren und `@import "@asukacc/liquid-sc/styles.css";` im globalen CSS laden.
+- Basiert auf `@base-ui/react` (NICHT Radix UI). Für benutzerdefinierte Trigger `render={<Button />}` statt `asChild` verwenden.
+- Einheitliche Liquid-Glass-Prop: `glass?: boolean | "regular" | "clear" | "thick"`. Overlays sind standardmäßig aktiv (`glass={false}` zum Deaktivieren); Karten, Eingaben und Tabellen sind standardmäßig opak (`glass` zum Aktivieren).
+- Globale Glassteuerung: `LiquidGlassProvider` aus `@asukacc/liquid-sc/liquid-glass`.
+- Globale Mehrsprachigkeit & Benachrichtigungen: `LiquidLocaleProvider` aus `@asukacc/liquid-sc/locale` (`defaultLocale="auto"` erkennt automatisch 9 Browsersprachen inkl. RTL sowie integrierte Texte für `Toast`/`Dialog`/`Pagination`).
+- Nur semantische Farbtokens und `--glass-*`-Variablen verwenden.
+```

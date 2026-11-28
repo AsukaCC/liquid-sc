@@ -1,0 +1,48 @@
+---
+title: Dunkelmodus
+description: Zwischen hellem und dunklem Design über die Klasse dark am html-Element umschalten.
+---
+
+Der Dunkelmodus wird über die Klasse `dark` auf `<html>` aktiviert und schaltet alle semantischen Farb- und Glasvariablen automatisch um.
+
+```html
+<html class="dark">
+```
+
+## Beispiel für einen Theme-Umschalter
+
+```tsx title="src/theme.ts"
+type Theme = "light" | "dark" | "system"
+
+export function applyTheme(theme: Theme) {
+  const dark =
+    theme === "dark" ||
+    (theme === "system" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches)
+  document.documentElement.classList.toggle("dark", dark)
+  localStorage.setItem("theme", theme)
+}
+```
+
+```tsx
+import { Button } from "@asukacc/liquid-sc/button"
+
+import { applyTheme } from "./theme"
+
+export function ThemeToggle() {
+  return (
+    <Button
+      variant="outline"
+      onClick={() =>
+        applyTheme(
+          document.documentElement.classList.contains("dark")
+            ? "light"
+            : "dark"
+        )
+      }
+    >
+      Design wechseln
+    </Button>
+  )
+}
+```

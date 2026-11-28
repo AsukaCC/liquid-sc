@@ -1,0 +1,23 @@
+---
+title: 소개
+description: Base UI 기반 shadcn/ui 컴포넌트를 npm 패키지로 제공하고 Apple 스타일 리퀴드 글래스 테마와 다국어를 기본 지원합니다.
+---
+
+`@asukacc/liquid-sc`는 [shadcn/ui](https://ui.shadcn.com) 컴포넌트(Base UI, `base-nova` 스타일)를 표준 npm 패키지로 제공합니다. 한 번 설치하고 필요한 컴포넌트만 가져다 쓰세요.
+
+<LiquidGlassShowcase />
+
+## 주요 특징
+
+- **npm 설치:** `npm install @asukacc/liquid-sc` 후 `@asukacc/liquid-sc/button`에서 바로 가져올 수 있습니다.
+- **전환 가능한 Apple 리퀴드 글래스:** 오버레이는 기본 켜짐, 카드·입력창·테이블은 기본 불투명이며 모든 서피스 컴포넌트가 공통 `glass?: boolean | "regular" | "clear" | "thick"` 속성과 `LiquidGlassProvider` 전역 스위치를 지원합니다.
+- **브라우저 언어 자동 감지 및 9개 언어 지원:** `LiquidLocaleProvider`가 브라우저 언어 목록(`navigator.languages`)을 자동 매칭하며 `Toast`, `Dialog`, `Pagination`, `Sidebar`, `Calendar` 등의 내장 문구와 RTL을 동기화합니다.
+- **접근성 폴백:** `backdrop-filter` 미지원 또는 투명도 줄이기 설정 시 자동으로 불투명 표면으로 전환됩니다.
+
+## 다음 단계
+
+- [설치](/docs/installation): 패키지 설치 및 Provider 설정
+- [테마](/docs/theming): 색상, `glass` 속성, CSS 변수 커스터마이징
+- [다크 모드](/docs/dark-mode): `dark` 클래스로 테마 전환
+- [AI 프롬프트](/docs/ai-prompt): Cursor / Claude Code / Codex용 프롬프트 규칙
+- [컴포넌트](/docs/components): 전체 컴포넌트와 실시간 리퀴드 글래스 미리보기

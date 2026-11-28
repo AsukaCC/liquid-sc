@@ -73,10 +73,21 @@ const onlyJa = [...jaKeys].filter((key) => !translations.zh[key])
 const guideDir = join(root, "src/docs/guides")
 const guideFiles = new Set(readdirSync(guideDir))
 const guideNames = new Set(
-  [...guideFiles].map((file) => file.replace(/\.\w+\.mdx$/, ""))
+  [...guideFiles].map((file) => file.replace(/\.[\w-]+\.mdx$/, ""))
 )
+const guideLocales = [
+  "en",
+  "zh",
+  "zh-TW",
+  "ja",
+  "ko",
+  "es",
+  "fr",
+  "de",
+  "ar",
+]
 const missingGuides = [...guideNames].flatMap((name) =>
-  ["en", "zh", "ja"]
+  guideLocales
     .map((locale) => `${name}.${locale}.mdx`)
     .filter((file) => !guideFiles.has(file))
 )

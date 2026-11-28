@@ -1,13 +1,42 @@
-import { useEffect, useMemo, useState } from "react"
-import { MenuIcon, MoonIcon, SunIcon, XIcon } from "lucide-react"
+import { useEffect, useMemo, useRef, useState } from "react"
+import {
+  BotIcon,
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CopyIcon,
+  GlobeIcon,
+  MenuIcon,
+  MoonIcon,
+  SearchIcon,
+  SparklesIcon,
+  SunIcon,
+  XIcon,
+} from "lucide-react"
 import { Toaster } from "sonner"
 
 import { useTheme } from "@/components/theme-provider.tsx"
+import {
+  LiquidGlassProvider,
+  useLiquidGlass,
+} from "@/components/ui/liquid-glass.tsx"
 import { appPath, isAppPathname, withBase } from "@/docs/base.ts"
 import { localizedComponentName } from "@/docs/component-names.ts"
-import { isLocale, LocaleProvider, useLocale } from "@/docs/locale.tsx"
+import {
+  buildComponentAiPrompt,
+  CATEGORY_LABELS,
+  CATEGORY_ORDER,
+  getComponentCategory,
+  GLASS_COMPONENT_META,
+  type ComponentCategory,
+} from "@/docs/glass-meta.ts"
+import { LiquidGlassPlayground } from "@/docs/glass-playground.tsx"
+import { isLocale, localeOptions, LocaleProvider, useLocale } from "@/docs/locale.tsx"
+import { useLocalizedPortals } from "@/docs/localize-code.ts"
 import { loadDoc, Mdx, rewriteHref } from "@/docs/mdx.tsx"
+import { componentImport, hasComponentSource } from "@/docs/preview.tsx"
 import { components } from "@/docs/registry.ts"
+import type { LiquidGlassMode } from "@/lib/liquid-glass.ts"
 import { cn } from "cn"
 
 const guides = [
@@ -15,6 +44,7 @@ const guides = [
   { href: "/docs/installation", label: "Installation" },
   { href: "/docs/theming", label: "Theming" },
   { href: "/docs/dark-mode", label: "Dark Mode" },
+  { href: "/docs/ai-prompt", label: "AI Prompt" },
   { href: "/docs/rtl", label: "RTL" },
   { href: "/docs/components", label: "Components" },
 ]
@@ -26,6 +56,7 @@ const guidePages: Record<string, string> = {
   "/docs/theming": "theming",
   "/docs/dark-mode": "dark-mode",
   "/docs/dark-mode/vite": "dark-mode",
+  "/docs/ai-prompt": "ai-prompt",
 }
 
 const externalLinks = [
@@ -35,9 +66,11 @@ const externalLinks = [
 
 export function DocsSite() {
   return (
-    <LocaleProvider>
-      <DocsFrame />
-    </LocaleProvider>
+    <LiquidGlassProvider storageKey="liquid-glass-mode">
+      <LocaleProvider>
+        <DocsFrame />
+      </LocaleProvider>
+    </LiquidGlassProvider>
   )
 }
 
@@ -48,7 +81,10 @@ function DocsFrame() {
   })
   const [open, setOpen] = useState(false)
   const { theme, setTheme } = useTheme()
-  const { locale, setLocale, t } = useLocale()
+  const { mode, setMode } = useLiquidGlass()
+  const { locale, dir, setLocale, t } = useLocale()
+
+  useLocalizedPortals(locale)
 
   useEffect(() => {
     if (appPath() === "/") {
@@ -69,8 +105,9 @@ function DocsFrame() {
       const url = new URL(anchor.href, window.location.href)
       if (url.origin !== window.location.origin) return
       if (!isAppPathname(url.pathname)) return
-      event.preventDefault()
       const next = appPath(url.pathname)
+      if (next.endsWith(".txt")) return
+      event.preventDefault()
       if (next !== appPath() || url.hash) {
         window.history.pushState({}, "", `${withBase(next)}${url.hash}`)
       }
@@ -90,77 +127,198 @@ function DocsFrame() {
     }
   }, [])
 
+  useEffect(() => {
+    if (!open) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false)
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener("keydown", onKeyDown)
+    }
+  }, [open])
+
   return (
-    <div className="min-h-svh bg-background text-foreground">
-      <header className="sticky top-0 z-40 flex h-14 items-center gap-3 border-b glass-bar px-4">
-        <button
-          type="button"
-          className="md:hidden"
-          aria-label={open ? t("Close menu") : t("Open menu")}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? (
-            <XIcon className="size-5" />
-          ) : (
-            <MenuIcon className="size-5" />
-          )}
-        </button>
-        <a href={withBase("/docs")} className="font-semibold tracking-tight">
-          liquid-sc
-        </a>
-        <nav className="ml-auto hidden items-center gap-1 text-sm sm:flex">
-          {externalLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-md px-2 py-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+    <div className="min-h-dvh bg-background text-foreground">
+      <header className="sticky top-0 z-40 border-b glass-bar pt-[env(safe-area-inset-top)]">
+        <div className="flex h-14 items-center gap-2 px-3 sm:gap-2.5 sm:px-4">
+          <button
+            type="button"
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background/75 liquid-press hover:bg-muted md:hidden"
+            aria-label={open ? t("Close menu") : t("Open menu")}
+            aria-expanded={open}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? (
+              <XIcon key="close" className="size-4 liquid-pop" />
+            ) : (
+              <MenuIcon key="menu" className="size-4 liquid-pop" />
+            )}
+          </button>
+
+          <a
+            href={withBase("/docs")}
+            className="inline-flex min-w-0 shrink-0 items-center gap-2 font-semibold tracking-tight liquid-press"
+          >
+            <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
+              <SparklesIcon className="size-3.5" />
+            </span>
+            <span className="hidden min-[360px]:inline">liquid-sc</span>
+          </a>
+
+          <nav className="ms-3 hidden items-center gap-1 text-sm lg:flex">
+            {[
+              { href: "/docs", label: t("Docs") },
+              { href: "/docs/components", label: t("Components") },
+              { href: "/docs/ai-prompt", label: t("AI Prompt") },
+            ].map((item) => {
+              const active =
+                item.href === "/docs"
+                  ? path === "/docs" ||
+                    path === "/docs/installation" ||
+                    path === "/docs/theming" ||
+                    path === "/docs/dark-mode"
+                  : path === item.href || path.startsWith(`${item.href}/`)
+              return (
+                <a
+                  key={item.href}
+                  href={withBase(item.href)}
+                  className={cn(
+                    "rounded-lg px-2.5 py-1 liquid-press",
+                    active
+                      ? "bg-muted font-medium text-foreground"
+                      : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+                  )}
+                >
+                  {item.label}
+                </a>
+              )
+            })}
+          </nav>
+
+          <div className="ms-auto flex min-w-0 items-center gap-1.5">
+            <nav className="me-1 hidden items-center gap-1 text-sm md:flex">
+              {externalLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-lg px-2 py-1 text-muted-foreground liquid-press hover:bg-muted hover:text-foreground"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="hidden h-8 items-center gap-1.5 rounded-lg border bg-background/80 px-2 text-xs transition-colors hover:border-border/80 sm:inline-flex">
+              <SparklesIcon className="size-3.5 shrink-0 text-primary" />
+              <select
+                value={mode}
+                aria-label={t("Liquid Glass")}
+                className="bg-transparent text-xs font-medium text-foreground outline-none"
+                onChange={(event) => {
+                  setMode(event.target.value as LiquidGlassMode)
+                }}
+              >
+                <option value="auto">{t("Glass: Auto")}</option>
+                <option value="clear">{t("Glass: Clear")}</option>
+                <option value="thick">{t("Glass: Thick")}</option>
+                <option value="off">{t("Glass: Off")}</option>
+              </select>
+            </div>
+
+            <div className="inline-flex h-9 min-w-0 items-center gap-1 rounded-lg border bg-background/80 px-2 text-xs transition-colors hover:border-border/80 sm:h-8 sm:gap-1.5">
+              <GlobeIcon className="size-3.5 shrink-0 text-muted-foreground" />
+              <select
+                value={locale}
+                aria-label={t("Language")}
+                className="max-w-[6.75rem] truncate bg-transparent text-xs font-medium text-foreground outline-none sm:max-w-none"
+                onChange={(event) => {
+                  if (isLocale(event.target.value)) setLocale(event.target.value)
+                }}
+              >
+                {localeOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <button
+              type="button"
+              className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background/80 liquid-press hover:bg-muted sm:size-8"
+              aria-label={t("Toggle theme")}
+              title={`${t("Toggle theme")} (D)`}
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-        <select
-          value={locale}
-          aria-label={t("Language")}
-          className="ml-auto h-8 rounded-md border bg-background px-2 text-sm sm:ml-0"
-          onChange={(event) => {
-            if (isLocale(event.target.value)) setLocale(event.target.value)
-          }}
-        >
-          <option value="zh">中文</option>
-          <option value="ja">日本語</option>
-          <option value="en">English</option>
-        </select>
-        <button
-          type="button"
-          className="inline-flex size-8 items-center justify-center rounded-md border"
-          aria-label={t("Toggle theme")}
-          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-        >
-          {theme === "dark" ? (
-            <SunIcon className="size-4" />
-          ) : (
-            <MoonIcon className="size-4" />
-          )}
-        </button>
+              {theme === "dark" ? (
+                <SunIcon key="sun" className="size-4 liquid-pop" />
+              ) : (
+                <MoonIcon key="moon" className="size-4 liquid-pop" />
+              )}
+            </button>
+          </div>
+        </div>
       </header>
-      <div className="md:grid md:grid-cols-[16rem_minmax(0,1fr)]">
-        <Sidebar path={path} open={open} />
-        <Page path={path} />
+
+      <div className="min-w-0 md:grid md:grid-cols-[16.5rem_minmax(0,1fr)]">
+        <Sidebar path={path} open={open} onClose={() => setOpen(false)} />
+        <div className="min-w-0">
+          <Page path={path} />
+        </div>
       </div>
-      <Toaster theme={theme === "system" ? "system" : theme} />
+      <Toaster
+        dir={dir}
+        theme={theme === "system" ? "system" : theme}
+      />
     </div>
   )
 }
 
-function Sidebar({ path, open }: { path: string; open: boolean }) {
+function Sidebar({
+  path,
+  open,
+  onClose,
+}: {
+  path: string
+  open: boolean
+  onClose: () => void
+}) {
   const { locale, t } = useLocale()
+  const { mode, setMode } = useLiquidGlass()
   const [query, setQuery] = useState("")
-  const items = useMemo(() => {
+  const searchRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) {
+        return
+      }
+      const target = event.target as HTMLElement | null
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return
+      }
+      event.preventDefault()
+      searchRef.current?.focus()
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [])
+
+  const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase()
-    if (!needle) return components
+    if (!needle) return null
     return components.filter((item) =>
       `${item.title} ${item.slug} ${localizedComponentName(item.slug, locale) ?? ""} ${t(item.description)}`
         .toLowerCase()
@@ -168,47 +326,190 @@ function Sidebar({ path, open }: { path: string; open: boolean }) {
     )
   }, [locale, query, t])
 
+  const grouped = useMemo(() => {
+    const map: Record<ComponentCategory, typeof components> = {
+      overlays: [],
+      forms: [],
+      layout: [],
+      ai: [],
+    }
+    for (const item of components) {
+      map[getComponentCategory(item.slug)].push(item)
+    }
+    return map
+  }, [])
+
   return (
-    <aside
-      className={cn(
-        "border-b bg-background md:sticky md:top-14 md:block md:h-[calc(100svh-3.5rem)] md:overflow-y-auto md:border-r md:border-b-0",
-        open ? "block" : "hidden"
-      )}
-    >
-      <nav className="flex flex-col gap-6 px-4 py-6 text-sm">
-        <section className="flex flex-col gap-1">
-          <p className="px-2 pb-1 text-xs font-medium text-muted-foreground">
-            {t("Get Started")}
-          </p>
-          {guides.map((item) => (
-            <NavLink key={item.href} href={item.href} path={path}>
-              {t(item.label)}
-            </NavLink>
-          ))}
-        </section>
-        <section className="flex flex-col gap-1">
-          <p className="px-2 pb-1 text-xs font-medium text-muted-foreground">
-            {t("Components")}
-          </p>
-          <input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder={t("Search components")}
-            className="mb-2 h-8 rounded-md border bg-background px-2 text-sm"
-          />
-          {items.map((item) => (
-            <NavLink
-              key={item.slug}
-              href={`/docs/components/${item.slug}`}
-              path={path}
-              hint={localizedComponentName(item.slug, locale)}
+    <>
+      <div
+        aria-hidden={!open}
+        onClick={onClose}
+        className={cn(
+          "fixed inset-0 z-40 bg-black/30 backdrop-blur-xs transition-opacity duration-250 ease-[var(--ease-apple)] md:hidden",
+          open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+        )}
+      />
+      <aside
+        className={cn(
+          "fixed inset-y-0 start-0 z-50 flex h-dvh w-[min(86vw,20rem)] flex-col overflow-hidden border-e glass glass-thick pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] transition-transform duration-300 ease-[var(--ease-apple)] md:sticky md:top-14 md:z-auto md:h-[calc(100svh-3.5rem)] md:w-auto md:translate-x-0 md:bg-background/95 md:bg-none md:pt-0 md:pb-0 md:shadow-none md:backdrop-blur-none",
+          open
+            ? "translate-x-0"
+            : "pointer-events-none -translate-x-full rtl:translate-x-full md:pointer-events-auto md:translate-x-0 md:rtl:translate-x-0"
+        )}
+      >
+        <div className="flex items-center justify-between gap-2 border-b px-4 py-3 md:hidden">
+          <a
+            href={withBase("/docs")}
+            className="inline-flex items-center gap-2 font-semibold tracking-tight"
+          >
+            <span className="inline-flex size-6 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
+              <SparklesIcon className="size-3.5" />
+            </span>
+            <span>liquid-sc</span>
+          </a>
+          <div className="flex items-center gap-1.5">
+            {externalLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-md border bg-background/70 px-2 py-1 text-xs font-medium text-muted-foreground liquid-press hover:text-foreground"
+              >
+                {link.label}
+              </a>
+            ))}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={t("Close menu")}
+              className="inline-flex size-8 items-center justify-center rounded-lg border bg-background/70 liquid-press hover:bg-muted"
             >
-              {item.title}
-            </NavLink>
-          ))}
-        </section>
-      </nav>
-    </aside>
+              <XIcon className="size-4" />
+            </button>
+          </div>
+        </div>
+
+        <div className="border-b px-4 py-2.5 sm:hidden">
+          <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
+            <SparklesIcon className="size-3 text-primary" />
+            <span>{t("Liquid Glass")}</span>
+          </div>
+          <div className="grid grid-cols-2 gap-1 rounded-lg border bg-background/70 p-1 text-xs">
+            {(
+              [
+                ["auto", "Glass: Auto"],
+                ["clear", "Glass: Clear"],
+                ["thick", "Glass: Thick"],
+                ["off", "Glass: Off"],
+              ] as const
+            ).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setMode(value)}
+                className={cn(
+                  "rounded-md px-2 py-1.5 text-center text-xs font-medium liquid-press",
+                  mode === value
+                    ? "bg-primary text-primary-foreground shadow-2xs"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {t(label)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="sticky top-0 z-10 border-b bg-background/85 px-4 py-3 backdrop-blur-sm md:bg-background/90">
+          <div className="relative flex items-center">
+            <SearchIcon className="pointer-events-none absolute start-2.5 size-3.5 text-muted-foreground" />
+            <input
+              ref={searchRef}
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={t("Press / to search")}
+              aria-label={t("Search components")}
+              className="h-9 w-full rounded-lg border bg-muted/40 pe-8 ps-8 text-base outline-none transition-all duration-200 focus:border-ring focus:bg-background focus:ring-2 focus:ring-ring/30 md:h-8 md:text-sm"
+            />
+            {query ? (
+              <button
+                type="button"
+                aria-label={t("Clear search")}
+                onClick={() => setQuery("")}
+                className="absolute end-2 text-muted-foreground liquid-press hover:text-foreground"
+              >
+                <XIcon className="size-3.5" />
+              </button>
+            ) : null}
+          </div>
+        </div>
+
+        <nav className="flex flex-1 flex-col gap-6 overflow-y-auto overscroll-contain px-4 py-5 text-sm">
+          {!filtered ? (
+            <section className="flex flex-col gap-0.5">
+              <p className="px-2 pb-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                {t("Get Started")}
+              </p>
+              {guides.map((item) => (
+                <NavLink
+                  key={item.href}
+                  href={item.href}
+                  path={path}
+                  badge={item.href === "/docs/ai-prompt" ? "AI" : undefined}
+                >
+                  {t(item.label)}
+                </NavLink>
+              ))}
+            </section>
+          ) : null}
+
+          {filtered ? (
+            <section className="flex flex-col gap-0.5">
+              <p className="px-2 pb-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                {t("Components")} ({filtered.length})
+              </p>
+              {filtered.length === 0 ? (
+                <p className="px-2 py-4 text-xs text-muted-foreground">
+                  {t("No matching components")}
+                </p>
+              ) : (
+                filtered.map((item) => (
+                  <NavLink
+                    key={item.slug}
+                    href={`/docs/components/${item.slug}`}
+                    path={path}
+                    hint={localizedComponentName(item.slug, locale)}
+                    hasGlass={item.slug in GLASS_COMPONENT_META}
+                  >
+                    {item.title}
+                  </NavLink>
+                ))
+              )}
+            </section>
+          ) : (
+            CATEGORY_ORDER.map((category) => (
+              <section key={category} className="flex flex-col gap-0.5">
+                <p className="px-2 pb-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                  {t(CATEGORY_LABELS[category])}
+                </p>
+                {grouped[category].map((item) => (
+                  <NavLink
+                    key={item.slug}
+                    href={`/docs/components/${item.slug}`}
+                    path={path}
+                    hint={localizedComponentName(item.slug, locale)}
+                    hasGlass={item.slug in GLASS_COMPONENT_META}
+                  >
+                    {item.title}
+                  </NavLink>
+                ))}
+              </section>
+            ))
+          )}
+        </nav>
+      </aside>
+    </>
   )
 }
 
@@ -216,11 +517,15 @@ function NavLink({
   href,
   path,
   hint,
+  badge,
+  hasGlass,
   children,
 }: {
   href: string
   path: string
   hint?: string
+  badge?: string
+  hasGlass?: boolean
   children: string
 }) {
   const guide = guidePages[href]
@@ -230,15 +535,27 @@ function NavLink({
       href={withBase(href)}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex items-baseline justify-between gap-2 rounded-md px-2 py-1.5",
+        "flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 liquid-press md:px-2 md:py-1.5",
         active
-          ? "bg-muted font-medium text-foreground"
+          ? "bg-primary/10 font-medium text-primary"
           : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
       )}
     >
-      <span>{children}</span>
-      {hint ? (
-        <span className="truncate text-xs font-normal text-muted-foreground">
+      <span className="flex min-w-0 items-center gap-1.5 truncate">
+        <span className="truncate">{children}</span>
+        {hasGlass ? (
+          <span
+            aria-hidden="true"
+            className="size-1.5 shrink-0 rounded-full bg-primary/55"
+          />
+        ) : null}
+      </span>
+      {badge ? (
+        <span className="rounded bg-primary/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-primary">
+          {badge}
+        </span>
+      ) : hint ? (
+        <span className="truncate text-xs font-normal text-muted-foreground/85">
           {hint}
         </span>
       ) : null}
@@ -249,57 +566,284 @@ function NavLink({
 function Page({ path }: { path: string }) {
   const { locale } = useLocale()
   const guide = guidePages[path === "/" ? "/docs" : path]
-  if (guide) return <DocFile file={`guides/${guide}.${locale}.mdx`} />
-  if (path === "/docs/rtl") return <DocFile file="content/rtl.mdx" />
+  if (guide) {
+    return (
+      <DocFile
+        file={`guides/${guide}.${locale}.mdx`}
+        fallbackFile={`guides/${guide}.en.mdx`}
+        path={path}
+      />
+    )
+  }
+  if (path === "/docs/rtl") return <DocFile file="content/rtl.mdx" path={path} />
   if (path === "/docs/components") return <Catalog />
   if (path.startsWith("/docs/components/")) {
     const slug = path.slice("/docs/components/".length)
     const page = components.find((item) => item.slug === slug)
     if (!page) return <Missing />
-    return <DocFile file={`content/${slug}.mdx`} slug={slug} />
+    return <DocFile file={`content/${slug}.mdx`} slug={slug} path={path} />
   }
   return <Missing />
 }
 
-function DocFile({ file, slug }: { file: string; slug?: string }) {
+function DocFile({
+  file,
+  fallbackFile,
+  slug,
+  path,
+}: {
+  file: string
+  fallbackFile?: string
+  slug?: string
+  path: string
+}) {
   const { locale, t } = useLocale()
-  const doc = loadDoc(file)
+  const [copiedPrompt, setCopiedPrompt] = useState(false)
+  const [copiedImport, setCopiedImport] = useState(false)
+  const doc = loadDoc(file) ?? (fallbackFile ? loadDoc(fallbackFile) : null)
   const title = doc ? (slug ? doc.title : t(doc.title)) : ""
   const subtitle = slug ? localizedComponentName(slug, locale) : undefined
+  const glassMeta = slug ? GLASS_COMPONENT_META[slug] : undefined
+
+  const toc = useMemo(() => {
+    if (!doc) return []
+    const base = doc.toc
+    if (!glassMeta) return base
+    return [
+      { id: "liquid-glass-prop", text: "Liquid Glass Playground", level: 2 },
+      ...base,
+    ]
+  }, [doc, glassMeta])
+
+  const neighbors = useMemo(() => {
+    if (slug) {
+      const idx = components.findIndex((item) => item.slug === slug)
+      const prev = idx > 0 ? components[idx - 1] : null
+      const next =
+        idx !== -1 && idx < components.length - 1 ? components[idx + 1] : null
+      return {
+        prev: prev
+          ? {
+              href: `/docs/components/${prev.slug}`,
+              label: prev.title,
+              hint: localizedComponentName(prev.slug, locale),
+            }
+          : null,
+        next: next
+          ? {
+              href: `/docs/components/${next.slug}`,
+              label: next.title,
+              hint: localizedComponentName(next.slug, locale),
+            }
+          : null,
+      }
+    }
+    const currentGuide = guidePages[path]
+    const idx = guides.findIndex((item) =>
+      currentGuide ? guidePages[item.href] === currentGuide : item.href === path
+    )
+    const prev = idx > 0 ? guides[idx - 1] : null
+    const next = idx !== -1 && idx < guides.length - 1 ? guides[idx + 1] : null
+    return {
+      prev: prev ? { href: prev.href, label: t(prev.label) } : null,
+      next: next ? { href: next.href, label: t(next.label) } : null,
+    }
+  }, [locale, path, slug, t])
 
   useEffect(() => {
     document.title = title ? `${title} · liquid-sc` : "liquid-sc"
   }, [title])
 
   if (!doc) return <Missing />
+
+  const importCode = slug && hasComponentSource(slug) ? componentImport(slug) : ""
+
   return (
-    <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_14rem]">
-      <article className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8 md:px-8">
-        <header className="flex flex-col gap-2">
-          <h1 className="flex flex-wrap items-baseline gap-x-3 text-3xl font-semibold tracking-tight">
-            {title}
+    <div className="min-w-0 xl:grid xl:grid-cols-[minmax(0,1fr)_14.5rem]">
+      <article
+        key={path}
+        className="mx-auto flex w-full min-w-0 max-w-5xl flex-col gap-5 px-3.5 py-5 pb-[calc(2rem+env(safe-area-inset-bottom))] liquid-enter sm:gap-6 sm:px-6 sm:py-7 md:px-8 md:py-8"
+      >
+        <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+          <a
+            href={withBase("/docs")}
+            className="transition-colors hover:text-foreground"
+          >
+            {t("Docs")}
+          </a>
+          <ChevronRightIcon className="size-3.5 shrink-0 rtl:rotate-180" />
+          {slug ? (
+            <>
+              <a
+                href={withBase("/docs/components")}
+                className="transition-colors hover:text-foreground"
+              >
+                {t("Components")}
+              </a>
+              <ChevronRightIcon className="size-3.5 shrink-0 rtl:rotate-180" />
+            </>
+          ) : null}
+          <span className="font-medium text-foreground">{title}</span>
+        </div>
+
+        <header className="flex flex-col gap-3 border-b pb-5 sm:pb-6">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+              {title}
+            </h1>
             {subtitle ? (
-              <span className="text-xl font-normal text-muted-foreground">
+              <span className="text-lg font-normal text-muted-foreground sm:text-xl">
                 {subtitle}
               </span>
             ) : null}
-          </h1>
+          </div>
           {doc.description ? (
-            <p className="text-lg text-muted-foreground">
+            <p className="max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
               {t(doc.description)}
             </p>
           ) : null}
+
+          {slug ? (
+            <div className="mt-1 flex flex-wrap items-center gap-2">
+              {glassMeta ? (
+                <a
+                  href="#liquid-glass-prop"
+                  className={cn(
+                    "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium liquid-press sm:h-7 sm:px-2.5",
+                    glassMeta.defaultGlass
+                      ? "border-primary/30 bg-primary/10 text-primary hover:bg-primary/15"
+                      : "bg-muted/60 text-foreground hover:bg-muted"
+                  )}
+                >
+                  <SparklesIcon className="size-3" />
+                  <span>
+                    {glassMeta.defaultGlass
+                      ? t("Glass: Default On")
+                      : t("Glass: Opt-in")}
+                  </span>
+                </a>
+              ) : null}
+
+              {importCode ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    void navigator.clipboard.writeText(importCode).then(() => {
+                      setCopiedImport(true)
+                      window.setTimeout(() => setCopiedImport(false), 1500)
+                    })
+                  }}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full border bg-background px-3 text-xs font-medium text-muted-foreground liquid-press hover:bg-muted hover:text-foreground sm:h-7 sm:px-2.5"
+                >
+                  {copiedImport ? (
+                    <CheckIcon
+                      key="ok"
+                      className="size-3 text-primary liquid-pop"
+                    />
+                  ) : (
+                    <CopyIcon className="size-3" />
+                  )}
+                  <span>{copiedImport ? t("Copied") : t("Copy Import")}</span>
+                </button>
+              ) : null}
+
+              <button
+                type="button"
+                onClick={() => {
+                  const prompt = buildComponentAiPrompt(
+                    slug,
+                    title,
+                    importCode || `import { ${title.replace(/\s+/g, "")} } from "@asukacc/liquid-sc/${slug}"`,
+                    locale
+                  )
+                  void navigator.clipboard.writeText(prompt).then(() => {
+                    setCopiedPrompt(true)
+                    window.setTimeout(() => setCopiedPrompt(false), 1800)
+                  })
+                }}
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border bg-background px-3 text-xs font-medium text-muted-foreground liquid-press hover:border-primary/40 hover:bg-primary/5 hover:text-primary sm:h-7 sm:px-2.5"
+              >
+                {copiedPrompt ? (
+                  <CheckIcon
+                    key="ok"
+                    className="size-3 text-primary liquid-pop"
+                  />
+                ) : (
+                  <BotIcon className="size-3" />
+                )}
+                <span>
+                  {copiedPrompt ? t("AI Prompt Copied") : t("Copy AI Prompt")}
+                </span>
+              </button>
+            </div>
+          ) : null}
         </header>
+
+        {slug && glassMeta ? (
+          <LiquidGlassPlayground key={slug} slug={slug} />
+        ) : null}
+
         <Mdx blocks={doc.blocks} />
+
+        {neighbors.prev || neighbors.next ? (
+          <nav className="mt-8 grid gap-3 border-t pt-6 sm:grid-cols-2">
+            {neighbors.prev ? (
+              <a
+                href={withBase(neighbors.prev.href)}
+                className="group flex flex-col gap-1 rounded-xl border bg-card/60 p-4 liquid-hover-lift hover:border-primary/35 hover:bg-muted/40 hover:shadow-xs"
+              >
+                <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                  <ChevronLeftIcon className="size-3.5 transition-transform duration-200 ease-[var(--ease-liquid)] rtl:rotate-180 motion-safe:group-hover:-translate-x-0.5 motion-safe:rtl:group-hover:translate-x-0.5" />
+                  {t("Previous page")}
+                </span>
+                <span className="font-medium transition-colors group-hover:text-primary">
+                  {neighbors.prev.label}
+                  {"hint" in neighbors.prev && neighbors.prev.hint ? (
+                    <span className="ms-2 text-sm font-normal text-muted-foreground">
+                      {neighbors.prev.hint}
+                    </span>
+                  ) : null}
+                </span>
+              </a>
+            ) : (
+              <div className="hidden sm:block" />
+            )}
+            {neighbors.next ? (
+              <a
+                href={withBase(neighbors.next.href)}
+                className="group flex flex-col items-end gap-1 rounded-xl border bg-card/60 p-4 text-end liquid-hover-lift hover:border-primary/35 hover:bg-muted/40 hover:shadow-xs"
+              >
+                <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                  {t("Next page")}
+                  <ChevronRightIcon className="size-3.5 transition-transform duration-200 ease-[var(--ease-liquid)] rtl:rotate-180 motion-safe:group-hover:translate-x-0.5 motion-safe:rtl:group-hover:-translate-x-0.5" />
+                </span>
+                <span className="font-medium transition-colors group-hover:text-primary">
+                  {neighbors.next.label}
+                  {"hint" in neighbors.next && neighbors.next.hint ? (
+                    <span className="ms-2 text-sm font-normal text-muted-foreground">
+                      {neighbors.next.hint}
+                    </span>
+                  ) : null}
+                </span>
+              </a>
+            ) : null}
+          </nav>
+        ) : null}
       </article>
-      <aside className="sticky top-20 hidden h-fit px-4 py-10 xl:block">
-        <p className="mb-2 text-sm font-medium">{t("On This Page")}</p>
-        <div className="flex flex-col gap-2 text-sm text-muted-foreground">
-          {doc.toc.map((item) => (
+
+      <aside className="sticky top-18 hidden h-fit max-h-[calc(100svh-5rem)] overflow-y-auto px-4 py-8 xl:block">
+        <p className="mb-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+          {t("On This Page")}
+        </p>
+        <div className="flex flex-col gap-2 border-s ps-3 text-sm text-muted-foreground">
+          {toc.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
-              className={item.level === 3 ? "pl-3" : undefined}
+              className={cn(
+                "transition-colors duration-150 hover:text-foreground",
+                item.level === 3 && "ps-3 text-xs"
+              )}
             >
               {t(item.text).replace(/[`*_]/g, "")}
             </a>
@@ -312,37 +856,158 @@ function DocFile({ file, slug }: { file: string; slug?: string }) {
 
 function Catalog() {
   const { locale, t } = useLocale()
+  const [category, setCategory] = useState<"all" | ComponentCategory>("all")
+  const [glassFilter, setGlassFilter] = useState<"all" | "default" | "opt-in">(
+    "all"
+  )
+  const [query, setQuery] = useState("")
+
+  const visible = useMemo(() => {
+    const needle = query.trim().toLowerCase()
+    return components.filter((item) => {
+      if (category !== "all" && getComponentCategory(item.slug) !== category) {
+        return false
+      }
+      const meta = GLASS_COMPONENT_META[item.slug]
+      if (glassFilter === "default" && !meta?.defaultGlass) return false
+      if (glassFilter === "opt-in" && (!meta || meta.defaultGlass)) {
+        return false
+      }
+      if (!needle) return true
+      return `${item.title} ${item.slug} ${localizedComponentName(item.slug, locale) ?? ""} ${t(item.description)}`
+        .toLowerCase()
+        .includes(needle)
+    })
+  }, [category, glassFilter, locale, query, t])
+
   return (
-    <article className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8 md:px-8">
+    <article className="mx-auto flex w-full min-w-0 max-w-5xl flex-col gap-5 px-3.5 py-5 pb-[calc(2rem+env(safe-area-inset-bottom))] liquid-enter sm:gap-6 sm:px-6 sm:py-7 md:px-8 md:py-8">
       <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold tracking-tight">
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
           {t("Components")}
         </h1>
-        <p className="text-lg text-muted-foreground">
+        <p className="text-sm leading-6 text-muted-foreground sm:text-base">
           {t(
             "Here you can find all the components available in the library. We are working on adding more components."
           )}
         </p>
       </header>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {components.map((item) => (
-          <a
-            key={item.slug}
-            href={rewriteHref(`/docs/components/${item.slug}`)}
-            className="rounded-xl border p-4 transition-colors hover:bg-muted/50"
-          >
-            <div className="flex items-baseline gap-2">
-              <span className="font-medium">{item.title}</span>
-              <span className="text-sm text-muted-foreground">
-                {localizedComponentName(item.slug, locale)}
-              </span>
-            </div>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">
-              {t(item.description)}
-            </p>
-          </a>
-        ))}
+
+      <div className="flex flex-col gap-3 rounded-2xl border bg-muted/25 p-3 sm:p-4">
+        <div className="relative flex items-center">
+          <SearchIcon className="pointer-events-none absolute start-3 size-4 text-muted-foreground" />
+          <input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={t("Search components")}
+            className="h-10 w-full rounded-xl border bg-background pe-9 ps-9 text-base outline-none transition-all duration-200 focus:border-ring focus:ring-2 focus:ring-ring/30 sm:h-9 sm:text-sm"
+          />
+          {query ? (
+            <button
+              type="button"
+              aria-label={t("Clear search")}
+              onClick={() => setQuery("")}
+              className="absolute end-2.5 text-muted-foreground liquid-press hover:text-foreground"
+            >
+              <XIcon className="size-4" />
+            </button>
+          ) : null}
+        </div>
+
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="flex max-w-full gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
+            {(["all", ...CATEGORY_ORDER] as const).map((item) => (
+              <button
+                key={item}
+                type="button"
+                onClick={() => setCategory(item)}
+                className={cn(
+                  "shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-medium whitespace-nowrap liquid-press sm:py-1",
+                  category === item
+                    ? "bg-primary text-primary-foreground shadow-2xs"
+                    : "bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
+                )}
+              >
+                {item === "all" ? t("All") : t(CATEGORY_LABELS[item])}
+              </button>
+            ))}
+          </div>
+
+          <div className="inline-flex w-fit max-w-full overflow-x-auto no-scrollbar rounded-lg border bg-background p-0.5 text-xs">
+            {(
+              [
+                ["all", "All"],
+                ["default", "Glass Default"],
+                ["opt-in", "Glass Opt-in"],
+              ] as const
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setGlassFilter(key)}
+                className={cn(
+                  "shrink-0 rounded-md px-2.5 py-1 font-medium whitespace-nowrap liquid-press sm:px-2",
+                  glassFilter === key
+                    ? "bg-muted text-foreground shadow-2xs"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {t(label)}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
+
+      {visible.length === 0 ? (
+        <p className="py-12 text-center text-sm text-muted-foreground">
+          {t("No matching components")}
+        </p>
+      ) : (
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-3.5">
+          {visible.map((item) => {
+            const meta = GLASS_COMPONENT_META[item.slug]
+            return (
+              <a
+                key={item.slug}
+                href={rewriteHref(`/docs/components/${item.slug}`)}
+                className="group flex flex-col justify-between gap-2 rounded-2xl border bg-card p-3.5 liquid-hover-lift hover:border-primary/35 hover:shadow-sm sm:p-4"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      <span className="font-semibold transition-colors group-hover:text-primary">
+                        {item.title}
+                      </span>
+                      <span className="truncate text-xs text-muted-foreground">
+                        {localizedComponentName(item.slug, locale)}
+                      </span>
+                    </div>
+                    {meta ? (
+                      <span
+                        className={cn(
+                          "inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium",
+                          meta.defaultGlass
+                            ? "bg-primary/10 text-primary"
+                            : "bg-muted text-muted-foreground"
+                        )}
+                      >
+                        <SparklesIcon className="size-2.5" />
+                        {meta.defaultGlass
+                          ? t("Glass Default")
+                          : t("Glass Opt-in")}
+                      </span>
+                    ) : null}
+                  </div>
+                  <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+                    {t(item.description)}
+                  </p>
+                </div>
+              </a>
+            )
+          })}
+        </div>
+      )}
     </article>
   )
 }

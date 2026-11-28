@@ -38,25 +38,58 @@ Put your overrides after the library import:
 | `--border`, `--input`, `--ring` | Borders, input borders and focus rings. |
 | `--radius` | Base corner radius. The `rounded-*` scale is derived from it. |
 
+## The `glass` prop and global toggle
+
+<LiquidGlassShowcase />
+
+Floating layers, form controls and surface components share a unified `glass` prop (`boolean | "regular" | "clear" | "thick"`):
+
+- Floating layers (`DialogContent`, `AlertDialogContent`, `SheetContent`, `DrawerContent`, `PopoverContent`, menus, `SelectContent`, `ComboboxContent`, `HoverCardContent`, `NavigationMenu`, `Toast`, `Button`) enable liquid glass by default. Pass `glass={false}` to switch to an opaque solid surface, or pick a density.
+- Solid surfaces and inputs (`Card`, `TabsList`, `Badge`, `TooltipContent`, `Alert`, `Input`, `Textarea`, `Table`, `Accordion`, `Sidebar`, `Switch`, `Slider`, etc.) stay solid by default. Pass `glass` or `"clear" | "regular" | "thick"` to opt in.
+
+```tsx
+<Card glass>Liquid glass card</Card>
+<Card glass="clear">Clear liquid glass card</Card>
+<Input glass placeholder="Search…" />
+<DialogContent glass={false}>Opaque solid dialog</DialogContent>
+```
+
+To toggle or override liquid glass globally (including portals), wrap your app in `LiquidGlassProvider` or set `data-liquid-glass="off" | "regular" | "clear" | "thick"` on `<html>`:
+
+```tsx
+import {
+  LiquidGlassProvider,
+  useLiquidGlass,
+} from "@asukacc/liquid-sc/liquid-glass"
+
+export function App({ children }: { children: React.ReactNode }) {
+  return (
+    <LiquidGlassProvider defaultMode="auto">{children}</LiquidGlassProvider>
+  )
+}
+```
+
 ## Glass variables
 
 | Variable | Used for |
 | --- | --- |
-| `--glass-fill` | Fill of popovers, menus and toasts. |
-| `--glass-fill-strong` | Fill of dialogs, sheets and drawers. |
-| `--glass-control-fill` | Fill of `outline` buttons. |
-| `--glass-edge` | Hairline border around glass layers. |
-| `--glass-highlight` | Inner top highlight. |
-| `--glass-sheen` | Top sheen on `default` and `secondary` buttons. |
-| `--glass-shadow` | Drop shadow under glass layers. |
-| `--glass-blur` | Backdrop blur radius, `24px` by default. |
-| `--glass-saturate` | Backdrop saturation, `180%` by default. |
+| `--glass-fill` | Fill of `regular` liquid glass surfaces. |
+| `--glass-fill-clear` | Fill of `clear` high-translucency layers. |
+| `--glass-fill-strong` | Fill of `thick` layers (dialogs, sheets, drawers). |
+| `--glass-control-fill` | Fill of interactive glass controls. |
+| `--glass-input-fill` | Fill of recessed glass form inputs. |
+| `--glass-edge` | Refractive hairline ring around glass layers. |
+| `--glass-highlight`, `--glass-rim-side`, `--glass-rim-bottom` | Top, side and bottom Fresnel specular rim highlights. |
+| `--glass-sheen` | Specular top sheen on `default`, `secondary` and tinted controls. |
+| `--glass-shadow` | Multi-layered ambient shadow under glass layers. |
+| `--glass-blur`, `--glass-blur-clear`, `--glass-blur-thick` | Backdrop blur radii (`24px` / `14px` / `36px` by default). |
+| `--glass-saturate`, `--glass-brightness`, `--glass-contrast` | Optical backdrop saturation, brightness and contrast modulation. |
 
 For example, a clearer and more blurred material:
 
 ```css
 :root {
-  --glass-fill: oklch(1 0 0 / 60%);
+  --glass-fill: oklch(1 0 0 / 55%);
   --glass-blur: 32px;
 }
 ```
@@ -67,20 +100,19 @@ The same material is available as Tailwind utilities for your own layers:
 
 | Utility | Used on |
 | --- | --- |
-| `glass` | Popovers, menus, selects, comboboxes, hover cards, navigation menus and toasts. |
-| `glass glass-thick` | Dialogs, alert dialogs, sheets and drawers. |
-| `glass-control` | `outline` buttons. |
-| `glass-sheen` | The top highlight on `default` and `secondary` buttons. |
-| `glass-bar` | Sticky navigation bars. |
+| `glass` | Popovers, menus, selects, comboboxes, hover cards, navigation menus, toasts and glass cards. |
+| `glass-clear`, `glass-regular`, `glass-thick` | Optical density modifiers paired with any glass utility. |
+| `glass-control` | Buttons, toggle groups, tab lists and badges. |
+| `glass-sheen` | Top specular sheen on `default`, `secondary` and tinted controls. |
+| `glass-input` | Inputs, textareas and select triggers. |
+| `glass-bar` | Sticky navigation bars, menubars and sidebars. |
 
 ```tsx
 <header className="sticky top-0 z-40 glass-bar border-b">…</header>
 
-<div className="glass rounded-2xl p-4">Floating panel</div>
+<div className="glass glass-clear rounded-2xl p-4">Floating panel</div>
 ```
-
-Use glass only for layers that float above content. Keep cards, inputs, tables and long text solid so they stay readable.
 
 ## Fallbacks
 
-The translucent utilities (`glass`, `glass-control` and `glass-bar`) fall back to an opaque `--popover` or `--background` color when the browser does not support `backdrop-filter`, and when the user turns on Reduce Transparency (`prefers-reduced-transparency: reduce`). You do not need to add anything to get this behavior.
+The translucent utilities (`glass`, `glass-control`, `glass-input` and `glass-bar`) automatically fall back to an opaque `--popover` or `--background` color when the browser does not support `backdrop-filter`, when Reduce Transparency (`prefers-reduced-transparency: reduce`) is active, or when `data-liquid-glass="off"` is set. Interactive press animations also respect `prefers-reduced-motion: reduce`.

@@ -1,0 +1,48 @@
+---
+title: 深色模式
+description: 透過 html 上的 dark 類別在淺色與深色主題之間切換。
+---
+
+深色模式由 `<html>` 上的 `dark` 類別驅動，所有元件與液態玻璃光學變數會自動切換：
+
+```html
+<html class="dark">
+```
+
+## 切換主題
+
+```tsx title="src/theme.ts"
+type Theme = "light" | "dark" | "system"
+
+export function applyTheme(theme: Theme) {
+  const dark =
+    theme === "dark" ||
+    (theme === "system" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches)
+  document.documentElement.classList.toggle("dark", dark)
+  localStorage.setItem("theme", theme)
+}
+```
+
+```tsx
+import { Button } from "@asukacc/liquid-sc/button"
+
+import { applyTheme } from "./theme"
+
+export function ThemeToggle() {
+  return (
+    <Button
+      variant="outline"
+      onClick={() =>
+        applyTheme(
+          document.documentElement.classList.contains("dark")
+            ? "light"
+            : "dark"
+        )
+      }
+    >
+      切換主題
+    </Button>
+  )
+}
+```

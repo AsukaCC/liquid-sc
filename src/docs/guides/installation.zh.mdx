@@ -43,7 +43,7 @@ bun add @asukacc/liquid-sc
 import { Button } from "@asukacc/liquid-sc/button"
 
 export default function App() {
-  return <Button>Click me</Button>
+  return <Button>点击这里</Button>
 }
 ```
 
@@ -62,21 +62,29 @@ import { useIsMobile } from "@asukacc/liquid-sc/hooks/use-mobile"
 
 ## Provider
 
-用到 `Tooltip`，或用到包含提示的组件（例如 `Sidebar`）时，在应用根部包一层 `TooltipProvider`：
+用到 `Tooltip` / `Sidebar`、全局液态玻璃开关或组件内置多语言时，在应用根部包裹对应的 Provider：
 
 ```tsx title="src/main.tsx"
 import { createRoot } from "react-dom/client"
+import { LiquidGlassProvider } from "@asukacc/liquid-sc/liquid-glass"
+import { LiquidLocaleProvider } from "@asukacc/liquid-sc/locale"
 import { TooltipProvider } from "@asukacc/liquid-sc/tooltip"
 
 import App from "./App"
 import "./index.css"
 
 createRoot(document.getElementById("root")!).render(
-  <TooltipProvider>
-    <App />
-  </TooltipProvider>
+  <LiquidLocaleProvider defaultLocale="auto" syncDocument>
+    <LiquidGlassProvider defaultMode="auto">
+      <TooltipProvider>
+        <App />
+      </TooltipProvider>
+    </LiquidGlassProvider>
+  </LiquidLocaleProvider>
 )
 ```
+
+`LiquidLocaleProvider` 内置 9 种语言词典（`en`、`zh`、`zh-TW`、`ja`、`ko`、`es`、`fr`、`de`、`ar`），支持 `defaultLocale="auto"` 自动检测浏览器语言并在阿拉伯语下自动启用 RTL；自动同步 `Toast`、`Alert`、`Dialog`、`Sheet`、`Pagination`、`CommandDialog`、`Sidebar`、`Calendar`、`CodeBlockCopyButton` 等组件内置文案，也可通过 `messages` 覆盖单个词条。
 
 ## Next.js
 

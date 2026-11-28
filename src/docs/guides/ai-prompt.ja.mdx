@@ -1,0 +1,97 @@
+---
+title: AI プロンプト
+description: Cursor、Claude Code、Codex、Antigravity などの AI コーディングアシスタント向けルールとプロンプト集です。
+---
+
+以下のプロンプトをプロジェクトの `AGENTS.md`、`CLAUDE.md`、`.cursor/rules`、またはチャットのプロンプトに貼り付けるだけで、AI が `@asukacc/liquid-sc` のインポート、Base UI 記法、および共通 `glass` プロパティを正確に使えるようになります。
+
+AI ツールに直接渡せる静的インデックス [`/llms.txt`](/llms.txt) も用意しています。
+
+## そのまま使えるプロジェクトルール（推奨）
+
+`AGENTS.md`、`CLAUDE.md`、または `.cursor/rules/liquid-sc.mdc` に貼り付けて使用します。
+
+```markdown title="AGENTS.md"
+# UI ライブラリ規約（@asukacc/liquid-sc）
+
+このプロジェクトは `@asukacc/liquid-sc`（React 19 + Tailwind CSS v4 + Base UI）を使用します。UI を生成・修正する際は以下を厳守してください。
+
+## 1. インポートとスタイル
+- グローバル CSS には以下を読み込み済み：
+  `@import "tailwindcss";`
+  `@import "@asukacc/liquid-sc/styles.css";`
+- コンポーネントは `@asukacc/liquid-sc/<slug>`（またはルート `@asukacc/liquid-sc`）からインポートし、`@/components/ui/*` は使わないこと。
+- ユーティリティは `@asukacc/liquid-sc/utils`（`cn`、`resolveLiquidGlass`、`liquidGlassClassName`）からインポートすること。
+- グローバル切替 Provider は `@asukacc/liquid-sc/liquid-glass`（`LiquidGlassProvider`、`useLiquidGlass`）からインポートすること。
+- 内蔵多言語 Provider は `@asukacc/liquid-sc/locale`（`LiquidLocaleProvider`、`useLiquidLocale`、`defaultLocale="auto"` ブラウザ自動検出・9 言語・RTL・`messages` 上書き対応）からインポートし、`Toast`、`Alert`、`Dialog`、`Pagination`、`CommandDialog`、`Sidebar`、`Calendar` などの内部文言を統一管理すること。
+- `Tooltip` や `Sidebar` を使う場合はアプリルートを `TooltipProvider` で囲むこと。
+
+## 2. Base UI 記法（Radix の asChild は禁止）
+- ベースは Radix UI ではなく `@base-ui/react` です。
+- トリガーのカスタマイズには必ず `render={<Button variant="outline" />}` を使用し、`asChild` は使用しないでください。
+- ボタン風のリンクには `<Button render={<a />} nativeButton={false} />` ではなく `<a className={buttonVariants({ variant: "outline" })}>` を使用してください。
+
+## 3. Apple リキッドグラス共通 `glass` プロパティ
+すべての浮遊レイヤー・フォーム・サーフェス系コンポーネントは共通プロパティに対応します：
+`glass?: boolean | "regular" | "clear" | "thick"`
+- `glass={true}`：コンポーネント既定の透過度で有効化
+- `glass={false}`：ガラスを無効化し不透明サーフェスに戻す
+- `glass="clear"`：高透過・鏡面ハイライト強調（背景画像やグラデーション上に最適）
+- `glass="regular"`：標準の Apple リキッドグラス
+- `glass="thick"`：視認性重視の厚めぼかし（ダイアログ・ドロワー向け）
+
+### 既定の挙動
+- 既定で有効（`glass={true}`）：`Button`、`DialogContent`、`AlertDialogContent`、`SheetContent`、`DrawerContent`、`PopoverContent`、`DropdownMenuContent`、`ContextMenuContent`、`MenubarContent`、`SelectContent`、`ComboboxContent`、`HoverCardContent`、`NavigationMenu`、`Toast`、`CommandDialog`。
+- 既定で不透明（`glass` 指定で有効化）：`Card`、`TabsList`、`Badge`、`TooltipContent`、`Alert`、`Toggle`、`ToggleGroup`、`Switch`、`Slider`、`Command`、`Sidebar`、`Input`、`Textarea`、`InputGroup`、`InputOTPSlot`、`NativeSelect`、`SelectTrigger`、`ButtonGroup`、`Accordion`、`Table`、`Calendar`、`Checkbox`、`RadioGroupItem`、`Progress`、`CodeBlock`、`Empty`、`Item`、`Kbd`、`BubbleContent`、`Attachment`、`PaginationContent`、`BreadcrumbList`、`AvatarFallback`。
+
+### グローバル切替
+- アプリルートを `<LiquidGlassProvider defaultMode="auto" storageKey="liquid-glass">` で囲み、`useLiquidGlass()` で `"auto" | "off" | "regular" | "clear" | "thick"` を一括切替できます（`<html>` に適用され Portal にも反映）。
+
+## 4. デザインとアクセシビリティ
+- 色はセマンティックトークン（`bg-background`、`text-foreground`、`border-border`、`bg-primary` など）と `--glass-*` 変数のみを使用すること。
+- ダークモードは `<html class="dark">` で切り替わります。
+- 長文や高密度テーブルは既定で不透明に保ち、浮遊 UI や強調パネルにリキッドグラスを使用してください。
+```
+
+## タスク別プロンプトテンプレート
+
+### 1. リキッドグラス風コントロールパネルを新規作成する
+
+```markdown title="prompt-dashboard.md"
+`@asukacc/liquid-sc` を使って Apple macOS 風の設定・コントロールセンター画面を作成してください：
+- 上部固定バーは `glass-bar` を使い、テーマ切替と `useLiquidGlass()` のモード切替を配置する。
+- サイドナビゲーションには `<Sidebar glass="thick">` を使用する。
+- メインカードは `<Card glass="clear">` とし、内部に `<TabsList glass>`、`<Input glass>`、`<Switch glass>`、`<Slider glass>` を組み合わせる。
+- ダイアログは `<DialogTrigger render={<Button variant="outline" />}>`（Base UI の `render` 記法、`asChild` 不使用）で実装する。
+- セマンティックカラー変数のみを使用し、ライト／ダーク双方で見やすく保つ。
+```
+
+### 2. Radix 版 shadcn/ui から `@asukacc/liquid-sc` へ移行する
+
+```markdown title="prompt-migrate.md"
+このファイルを Radix 版 shadcn/ui から `@asukacc/liquid-sc` へ移行してください：
+1. `@/components/ui/*` のインポートを `@asukacc/liquid-sc/*` に、`@/lib/utils` を `@asukacc/liquid-sc/utils` に置換する。
+2. すべての `asChild` を Base UI の `render={<... />}` に書き換える。
+3. 浮遊レイヤーは既定のリキッドグラスを活かし、不透明にしたい箇所には `glass={false}`、カードや入力欄をガラスにしたい箇所には `glass` または `glass="clear"` を付ける。
+4. 不要になった `@radix-ui/*` のインポートを削除する。
+```
+
+### 3. カスタムのリキッドグラス対応コンポーネントを作る
+
+```markdown title="prompt-custom-component.md"
+`@asukacc/liquid-sc/utils` の `resolveLiquidGlass` と `LiquidGlassProps` を使って、カスタムのフローティングツールバーを作成してください：
+- `glass?: boolean | "regular" | "clear" | "thick"` を受け取り、既定値は `glass = true`、`surface: "bar"` にする。
+- ルート要素に `data-glass={resolved.dataGlass}` を付け、`cn()` で `resolved.className` と `className` を合成する。
+- `data-liquid-glass="off"` と `prefers-reduced-transparency: reduce` 時に不透明へフォールバックすることを確認する。
+```
+
+## コンポーネント一覧（AI 参照用）
+
+| カテゴリ | エントリポイント（`@asukacc/liquid-sc/<slug>`） |
+| --- | --- |
+| オーバーレイ・メニュー | `dialog`、`alert-dialog`、`sheet`、`drawer`、`popover`、`dropdown-menu`、`context-menu`、`menubar`、`hover-card`、`navigation-menu`、`tooltip`、`command`、`toast` |
+| フォーム・操作 | `button`、`button-group`、`input`、`input-group`、`input-otp`、`textarea`、`select`、`native-select`、`combobox`、`checkbox`、`radio-group`、`switch`、`slider`、`toggle`、`toggle-group`、`calendar`、`field`、`label` |
+| レイアウト・表示 | `card`、`tabs`、`accordion`、`alert`、`badge`、`avatar`、`table`、`code-block`、`empty`、`item`、`kbd`、`progress`、`breadcrumb`、`pagination`、`sidebar`、`aspect-ratio`、`carousel`、`chart`、`collapsible`、`resizable`、`scroll-area`、`separator`、`skeleton`、`spinner`、`direction`、`liquid-glass` |
+| AI・チャット | `bubble`、`message`、`message-scroller`、`attachment`、`marker`、`questionnaire`、`trace` |
+
+> ヒント：各コンポーネントページの上部にも「AI プロンプトをコピー」ボタンがあり、そのコンポーネント専用の簡潔なプロンプトを 1 クリックでコピーできます。

@@ -1,0 +1,23 @@
+---
+title: مقدمة
+description: مكونات shadcn/ui مبنية على Base UI كحزمة npm مع سمة Apple Liquid Glass قابلة للتبديل ودعم مدمج لتعدد اللغات و RTL.
+---
+
+توفر حزمة `@asukacc/liquid-sc` مكونات [shadcn/ui](https://ui.shadcn.com) (بنية Base UI ونمط `base-nova`) كحزمة npm قياسية. ثبّتها مرة واحدة واستورد المكونات التي تحتاجها فقط.
+
+<LiquidGlassShowcase />
+
+## المزايا الرئيسية
+
+- **جاهزة عبر npm:** ثبّت عبر `npm install @asukacc/liquid-sc` واستورد مباشرة من `@asukacc/liquid-sc/button`.
+- **تأثير Apple Liquid Glass القابل للتبديل:** مفعّل افتراضيًا للطبقات العائمة بينما تبقى البطاقات والحقول والجداول معتمة؛ جميع مكونات الأسطح تدعم `glass?: boolean | "regular" | "clear" | "thick"` والتحكم العام عبر `LiquidGlassProvider`.
+- **اكتشاف تلقائي للغة المتصفح و 9 لغات مع RTL:** يطابق `LiquidLocaleProvider` قائمة `navigator.languages` تلقائيًا، ويزامن النصوص المدمجة واتجاه RTL في `Toast` و `Dialog` و `Pagination` و `Sidebar` و `Calendar`.
+- **بديل متوافق مع إمكانية الوصول:** يعود تلقائيًا إلى الأسطح المعتمة عند عدم دعم `backdrop-filter` أو تفعيل تقليل الشفافية.
+
+## الخطوات التالية
+
+- [التثبيت](/docs/installation): تثبيت الحزمة وإعداد مزودي السياق (Providers)
+- [السمات](/docs/theming): تخصيص الألوان وخاصية `glass` ومتغيرات CSS
+- [الوضع الداكن](/docs/dark-mode): تبديل السمة باستخدام الفئة `dark`
+- [أوامر الذكاء الاصطناعي](/docs/ai-prompt): قواعد جاهزة لـ Cursor و Claude Code و Codex
+- [المكونات](/docs/components): استعراض جميع المكونات مع معاينة تفاعلية لتأثير Liquid Glass

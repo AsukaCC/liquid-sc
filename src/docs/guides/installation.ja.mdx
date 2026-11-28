@@ -43,7 +43,7 @@ bun add @asukacc/liquid-sc
 import { Button } from "@asukacc/liquid-sc/button"
 
 export default function App() {
-  return <Button>Click me</Button>
+  return <Button>クリック</Button>
 }
 ```
 
@@ -62,21 +62,29 @@ import { useIsMobile } from "@asukacc/liquid-sc/hooks/use-mobile"
 
 ## Provider
 
-`Tooltip`、またはツールチップを含むコンポーネント（`Sidebar` など）を使う場合は、アプリのルートを一度だけ `TooltipProvider` で囲みます。
+コンポーネント内蔵の 9 言語対応（`defaultLocale="auto"` によるブラウザ言語自動検出と RTL 対応）、グローバルのリキッドグラス切替、および `Tooltip` / `Sidebar` を使う場合は、アプリのルートを各 Provider で囲みます。
 
 ```tsx title="src/main.tsx"
 import { createRoot } from "react-dom/client"
+import { LiquidGlassProvider } from "@asukacc/liquid-sc/liquid-glass"
+import { LiquidLocaleProvider } from "@asukacc/liquid-sc/locale"
 import { TooltipProvider } from "@asukacc/liquid-sc/tooltip"
 
 import App from "./App"
 import "./index.css"
 
 createRoot(document.getElementById("root")!).render(
-  <TooltipProvider>
-    <App />
-  </TooltipProvider>
+  <LiquidLocaleProvider defaultLocale="auto" syncDocument>
+    <LiquidGlassProvider defaultMode="auto">
+      <TooltipProvider>
+        <App />
+      </TooltipProvider>
+    </LiquidGlassProvider>
+  </LiquidLocaleProvider>
 )
 ```
+
+`LiquidLocaleProvider` を配置すると、`Toast`、`Alert`、`Dialog`、`Sheet`、`Pagination`、`CommandDialog`、`Sidebar`、`Calendar`、`CodeBlockCopyButton` などの内部ラベルや通知ステータス文言が 9 言語（`en` / `zh` / `zh-TW` / `ja` / `ko` / `es` / `fr` / `de` / `ar`）で自動で切り替わります（`messages` で個別上書きも可能）。
 
 ## Next.js
 
