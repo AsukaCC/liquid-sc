@@ -870,32 +870,30 @@ export function LiquidGlassPlayground({ slug }: { slug: string }) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 sm:ms-auto">
-          <div
-            role="radiogroup"
-            aria-label={t("glass prop")}
-            className="inline-flex max-w-full items-center overflow-x-auto no-scrollbar rounded-lg border bg-background/85 p-0.5"
+          <Tabs
+            value={String(glass)}
+            onValueChange={(next) => {
+              const matched = GLASS_OPTIONS.find(
+                (o) => String(o.value) === next
+              )
+              if (matched) setGlass(matched.value)
+            }}
           >
-            {GLASS_OPTIONS.map((option) => {
-              const active = glass === option.value
-              return (
-                <button
+            <TabsList
+              aria-label={t("glass prop")}
+              className="h-8 border bg-background/85 p-0.5 sm:h-7"
+            >
+              {GLASS_OPTIONS.map((option) => (
+                <TabsTrigger
                   key={String(option.value)}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => setGlass(option.value)}
-                  className={cn(
-                    "shrink-0 rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap liquid-press sm:py-1",
-                    active
-                      ? "bg-primary text-primary-foreground shadow-2xs"
-                      : "text-muted-foreground hover:text-foreground"
-                  )}
+                  value={String(option.value)}
+                  className="shrink-0 px-2.5 text-xs"
                 >
                   {t(option.labelKey)}
-                </button>
-              )
-            })}
-          </div>
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
 
           <div className="inline-flex items-center rounded-lg border bg-background/85 p-0.5">
             <BackdropButton
@@ -921,34 +919,29 @@ export function LiquidGlassPlayground({ slug }: { slug: string }) {
             </BackdropButton>
           </div>
 
-          <div className="inline-flex items-center rounded-lg border bg-background/85 p-0.5">
-            <button
-              type="button"
-              onClick={() => setTab("preview")}
-              className={cn(
-                "inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium liquid-press sm:px-2 sm:py-1",
-                tab === "preview"
-                  ? "bg-muted text-foreground shadow-2xs"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-            >
-              <EyeIcon className="size-3.5" />
-              {t("Preview")}
-            </button>
-            <button
-              type="button"
-              onClick={() => setTab("code")}
-              className={cn(
-                "inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium liquid-press sm:px-2 sm:py-1",
-                tab === "code"
-                  ? "bg-muted text-foreground shadow-2xs"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-            >
-              <Code2Icon className="size-3.5" />
-              {t("Code")}
-            </button>
-          </div>
+          <Tabs
+            value={tab}
+            onValueChange={(next) => {
+              if (next === "preview" || next === "code") setTab(next)
+            }}
+          >
+            <TabsList className="h-8 border bg-background/85 p-0.5 sm:h-7">
+              <TabsTrigger
+                value="preview"
+                className="px-2.5 text-xs [&_svg:not([class*='size-'])]:size-3.5"
+              >
+                <EyeIcon />
+                {t("Preview")}
+              </TabsTrigger>
+              <TabsTrigger
+                value="code"
+                className="px-2.5 text-xs [&_svg:not([class*='size-'])]:size-3.5"
+              >
+                <Code2Icon />
+                {t("Code")}
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
         </div>
       </div>
 
@@ -956,14 +949,14 @@ export function LiquidGlassPlayground({ slug }: { slug: string }) {
         <div
           key="preview"
           className={cn(
-            "flex min-h-52 items-center justify-center overflow-x-auto overscroll-x-contain p-4 transition-colors duration-300 liquid-enter sm:min-h-56 sm:p-10",
+            "flex min-h-52 items-center justify-center overflow-x-auto overscroll-x-contain p-4 transition-colors duration-300 liquid-panel-enter sm:min-h-56 sm:p-10",
             backdropClass(backdrop)
           )}
         >
           <DemoRenderer slug={slug} glass={glass} copy={copy} />
         </div>
       ) : (
-        <div key="code" className="liquid-enter">
+        <div key="code" className="liquid-panel-enter">
           <CodeBlock
             code={code}
             lang="tsx"
@@ -1811,54 +1804,50 @@ export function ControlCenterDemo() {
           {t("Interactive Liquid Glass Showcase")}
         </span>
         <div className="flex flex-wrap items-center gap-2 sm:ms-auto">
-          <div className="inline-flex max-w-full items-center overflow-x-auto no-scrollbar rounded-lg border bg-background/85 p-0.5">
-            {GLASS_OPTIONS.map((option) => {
-              const active = glass === option.value
-              return (
-                <button
+          <Tabs
+            value={String(glass)}
+            onValueChange={(next) => {
+              const matched = GLASS_OPTIONS.find(
+                (o) => String(o.value) === next
+              )
+              if (matched) setGlass(matched.value)
+            }}
+          >
+            <TabsList className="h-8 border bg-background/85 p-0.5 sm:h-7">
+              {GLASS_OPTIONS.map((option) => (
+                <TabsTrigger
                   key={String(option.value)}
-                  type="button"
-                  onClick={() => setGlass(option.value)}
-                  className={cn(
-                    "shrink-0 rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap liquid-press sm:py-1",
-                    active
-                      ? "bg-primary text-primary-foreground shadow-2xs"
-                      : "text-muted-foreground hover:text-foreground"
-                  )}
+                  value={String(option.value)}
+                  className="shrink-0 px-2.5 text-xs"
                 >
                   {t(option.labelKey)}
-                </button>
-              )
-            })}
-          </div>
-          <div className="inline-flex items-center rounded-lg border bg-background/85 p-0.5">
-            <button
-              type="button"
-              onClick={() => setTab("preview")}
-              className={cn(
-                "inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium liquid-press sm:px-2 sm:py-1",
-                tab === "preview"
-                  ? "bg-muted text-foreground shadow-2xs"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-            >
-              <EyeIcon className="size-3.5" />
-              {t("Preview")}
-            </button>
-            <button
-              type="button"
-              onClick={() => setTab("code")}
-              className={cn(
-                "inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium liquid-press sm:px-2 sm:py-1",
-                tab === "code"
-                  ? "bg-muted text-foreground shadow-2xs"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-            >
-              <Code2Icon className="size-3.5" />
-              {t("Code")}
-            </button>
-          </div>
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+          <Tabs
+            value={tab}
+            onValueChange={(next) => {
+              if (next === "preview" || next === "code") setTab(next)
+            }}
+          >
+            <TabsList className="h-8 border bg-background/85 p-0.5 sm:h-7">
+              <TabsTrigger
+                value="preview"
+                className="px-2.5 text-xs [&_svg:not([class*='size-'])]:size-3.5"
+              >
+                <EyeIcon />
+                {t("Preview")}
+              </TabsTrigger>
+              <TabsTrigger
+                value="code"
+                className="px-2.5 text-xs [&_svg:not([class*='size-'])]:size-3.5"
+              >
+                <Code2Icon />
+                {t("Code")}
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
         </div>
       </div>
 
@@ -1866,7 +1855,7 @@ export function ControlCenterDemo() {
         <div
           key="preview"
           className={cn(
-            "flex items-center justify-center overflow-x-auto overscroll-x-contain p-4 liquid-enter sm:p-10",
+            "flex items-center justify-center overflow-x-auto overscroll-x-contain p-4 liquid-panel-enter sm:p-10",
             WALLPAPER_BACKDROP_CLASS
           )}
         >
@@ -1889,40 +1878,47 @@ export function ControlCenterDemo() {
                   <TabsTrigger value="one">{copy.tabOne}</TabsTrigger>
                   <TabsTrigger value="two">{copy.tabTwo}</TabsTrigger>
                 </TabsList>
+                <TabsContent value="one" className="mt-3 flex flex-col gap-3.5">
+                  <InputGroup glass={glass}>
+                    <InputGroupAddon>
+                      <SearchIcon />
+                    </InputGroupAddon>
+                    <InputGroupInput placeholder={copy.search} />
+                  </InputGroup>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2 text-sm font-medium">
+                      <WifiIcon className="size-4 text-primary" />
+                      <span>{copy.wifi}</span>
+                    </div>
+                    <Switch
+                      glass={glass}
+                      checked={wifiOn}
+                      onCheckedChange={setWifiOn}
+                    />
+                  </div>
+                </TabsContent>
+                <TabsContent value="two" className="mt-3 flex flex-col gap-3.5">
+                  <div className="flex flex-col gap-2">
+                    <div className="flex items-center justify-between text-xs font-medium">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Volume2Icon className="size-3.5 text-primary" />
+                        {copy.brightness}
+                      </span>
+                      <span className="tabular-nums">{level[0]}%</span>
+                    </div>
+                    <Slider
+                      glass={glass}
+                      value={level}
+                      onValueChange={(next) =>
+                        setLevel(Array.isArray(next) ? [...next] : [next])
+                      }
+                    />
+                  </div>
+                  <p className="text-xs leading-5 text-muted-foreground">
+                    {copy.sampleMessage}
+                  </p>
+                </TabsContent>
               </Tabs>
-              <InputGroup glass={glass}>
-                <InputGroupAddon>
-                  <SearchIcon />
-                </InputGroupAddon>
-                <InputGroupInput placeholder={copy.search} />
-              </InputGroup>
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-sm font-medium">
-                  <WifiIcon className="size-4 text-primary" />
-                  <span>{copy.wifi}</span>
-                </div>
-                <Switch
-                  glass={glass}
-                  checked={wifiOn}
-                  onCheckedChange={setWifiOn}
-                />
-              </div>
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between text-xs font-medium">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Volume2Icon className="size-3.5 text-primary" />
-                    {copy.brightness}
-                  </span>
-                  <span className="tabular-nums">{level[0]}%</span>
-                </div>
-                <Slider
-                  glass={glass}
-                  value={level}
-                  onValueChange={(next) =>
-                    setLevel(Array.isArray(next) ? [...next] : [next])
-                  }
-                />
-              </div>
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <Popover>
                   <PopoverTrigger
@@ -1940,22 +1936,33 @@ export function ControlCenterDemo() {
                     </PopoverHeader>
                   </PopoverContent>
                 </Popover>
-                <Button size="sm" glass={glass}>
-                  <CheckIcon data-icon="inline-start" />
-                  {copy.action}
-                </Button>
+                <Dialog>
+                  <DialogTrigger render={<Button size="sm" glass={glass} />}>
+                    <CheckIcon data-icon="inline-start" />
+                    {copy.action}
+                  </DialogTrigger>
+                  <DialogContent glass={glass}>
+                    <DialogHeader>
+                      <DialogTitle>{copy.title}</DialogTitle>
+                      <DialogDescription>{copy.subtitle}</DialogDescription>
+                    </DialogHeader>
+                    <DialogFooter showCloseButton />
+                  </DialogContent>
+                </Dialog>
               </div>
             </CardContent>
           </Card>
         </div>
       ) : (
-        <CodeBlock
-          code={code}
-          lang="tsx"
-          title="control-center.tsx"
-          localize={false}
-          framed={false}
-        />
+        <div key="code" className="liquid-panel-enter">
+          <CodeBlock
+            code={code}
+            lang="tsx"
+            title="control-center.tsx"
+            localize={false}
+            framed={false}
+          />
+        </div>
       )}
     </div>
   )

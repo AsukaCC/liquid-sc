@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react"
-import { cn } from "cn"
 
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx"
 import { withBase } from "@/docs/base.ts"
 import { LiquidGlassShowcase } from "@/docs/glass-playground.tsx"
 import { useLocale } from "@/docs/locale.tsx"
@@ -175,28 +175,25 @@ function InstallBlock({ name }: { name: string }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
-        <div
-          className="flex max-w-full gap-1 overflow-x-auto no-scrollbar"
-          role="tablist"
+        <Tabs
+          value={String(manager)}
+          onValueChange={(next) => {
+            const idx = Number(next)
+            if (!Number.isNaN(idx)) setManager(idx)
+          }}
         >
-          {packageManagers.map(([label], index) => (
-            <button
-              key={label}
-              type="button"
-              role="tab"
-              aria-selected={manager === index}
-              onClick={() => setManager(index)}
-              className={cn(
-                "shrink-0 rounded-md px-2.5 py-1.5 font-mono text-xs liquid-press sm:py-1",
-                manager === index
-                  ? "bg-muted font-medium text-foreground shadow-2xs"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+          <TabsList className="h-8 border bg-muted/50 p-0.5 sm:h-7">
+            {packageManagers.map(([label], index) => (
+              <TabsTrigger
+                key={label}
+                value={String(index)}
+                className="shrink-0 px-2.5 font-mono text-xs"
+              >
+                {label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
         <CodeBlock code={command} lang="bash" title="bash" localize={false} />
       </div>
       {hasComponentSource(name) ? (

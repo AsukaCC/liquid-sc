@@ -16,6 +16,7 @@ import {
 import { Toaster } from "sonner"
 
 import { useTheme } from "@/components/theme-provider.tsx"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx"
 import { appPath, isAppPathname, withBase } from "@/docs/base.ts"
 import { localizedComponentName } from "@/docs/component-names.ts"
 import {
@@ -876,29 +877,28 @@ function Catalog() {
             ))}
           </div>
 
-          <div className="inline-flex w-fit max-w-full overflow-x-auto no-scrollbar rounded-lg border bg-background p-0.5 text-xs">
-            {(
-              [
-                ["all", "All"],
-                ["default", "Glass Default"],
-                ["opt-in", "Glass Opt-in"],
-              ] as const
-            ).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setGlassFilter(key)}
-                className={cn(
-                  "shrink-0 rounded-md px-2.5 py-1 font-medium whitespace-nowrap liquid-press sm:px-2",
-                  glassFilter === key
-                    ? "bg-muted text-foreground shadow-2xs"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                {t(label)}
-              </button>
-            ))}
-          </div>
+          <Tabs
+            value={glassFilter}
+            onValueChange={(next) => {
+              if (next === "all" || next === "default" || next === "opt-in") {
+                setGlassFilter(next)
+              }
+            }}
+          >
+            <TabsList className="h-8 border bg-background p-0.5 text-xs">
+              {(
+                [
+                  ["all", "All"],
+                  ["default", "Glass Default"],
+                  ["opt-in", "Glass Opt-in"],
+                ] as const
+              ).map(([key, label]) => (
+                <TabsTrigger key={key} value={key} className="px-2.5 text-xs">
+                  {t(label)}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
         </div>
       </div>
 

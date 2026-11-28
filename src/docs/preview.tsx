@@ -16,6 +16,7 @@ import {
   ImageIcon,
 } from "lucide-react"
 
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx"
 import { useLocale } from "@/docs/locale.tsx"
 import {
   localizeCode,
@@ -141,19 +142,29 @@ export function ComponentPreview({
             {t("Preview")}
           </span>
         ) : (
-          <div className="inline-flex items-center rounded-lg border bg-background/80 p-0.5">
-            <TabButton
-              active={tab === "preview"}
-              onClick={() => setTab("preview")}
-            >
-              <EyeIcon className="size-3.5" />
-              {t("Preview")}
-            </TabButton>
-            <TabButton active={tab === "code"} onClick={() => setTab("code")}>
-              <Code2Icon className="size-3.5" />
-              {t("Code")}
-            </TabButton>
-          </div>
+          <Tabs
+            value={tab}
+            onValueChange={(next) => {
+              if (next === "preview" || next === "code") setTab(next)
+            }}
+          >
+            <TabsList className="h-8 border bg-background/80 p-0.5 sm:h-7">
+              <TabsTrigger
+                value="preview"
+                className="px-2.5 text-xs [&_svg:not([class*='size-'])]:size-3.5"
+              >
+                <EyeIcon />
+                {t("Preview")}
+              </TabsTrigger>
+              <TabsTrigger
+                value="code"
+                className="px-2.5 text-xs [&_svg:not([class*='size-'])]:size-3.5"
+              >
+                <Code2Icon />
+                {t("Code")}
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
         )}
 
         <div className="ms-auto flex flex-wrap items-center gap-1.5">
@@ -207,7 +218,7 @@ export function ComponentPreview({
           ref={previewRef}
           dir={direction}
           className={cn(
-            "flex min-h-48 overflow-x-auto overscroll-x-contain p-4 transition-colors duration-300 liquid-enter sm:min-h-52 sm:p-8",
+            "flex min-h-48 overflow-x-auto overscroll-x-contain p-4 transition-colors duration-300 liquid-panel-enter sm:min-h-52 sm:p-8",
             wallpaper ? WALLPAPER_BACKDROP_CLASS : GRID_BACKDROP_CLASS,
             align === "start"
               ? "h-auto items-start justify-start"
@@ -238,7 +249,7 @@ export function ComponentPreview({
           )}
         </div>
       ) : (
-        <div key="code" className="liquid-enter">
+        <div key="code" className="liquid-panel-enter">
           <CodeBlock
             code={source}
             lang="tsx"
@@ -254,31 +265,6 @@ export function ComponentPreview({
         </p>
       ) : null}
     </div>
-  )
-}
-
-function TabButton({
-  active,
-  children,
-  onClick,
-}: {
-  active: boolean
-  children: ReactNode
-  onClick: () => void
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium liquid-press sm:py-1",
-        active
-          ? "bg-muted text-foreground shadow-2xs"
-          : "text-muted-foreground hover:text-foreground"
-      )}
-    >
-      {children}
-    </button>
   )
 }
 
