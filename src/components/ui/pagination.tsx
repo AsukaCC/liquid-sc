@@ -1,7 +1,11 @@
+"use client"
+
 import * as React from "react"
 import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
+import { useLiquidLocale } from "@/components/ui/locale"
+import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
@@ -18,12 +22,19 @@ function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
 
 function PaginationContent({
   className,
+  glass,
   ...props
-}: React.ComponentProps<"ul">) {
+}: React.ComponentProps<"ul"> & LiquidGlassProps) {
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    surface: "bar",
+    glassClassName: "rounded-xl border border-transparent p-1",
+  })
+
   return (
     <ul
       data-slot="pagination-content"
-      className={cn("flex items-center gap-0.5", className)}
+      data-glass={resolvedGlass.dataGlass}
+      className={cn("flex items-center gap-0.5", resolvedGlass.className, className)}
       {...props}
     />
   )
@@ -35,19 +46,21 @@ function PaginationItem({ ...props }: React.ComponentProps<"li">) {
 
 type PaginationLinkProps = {
   isActive?: boolean
-} & Pick<React.ComponentProps<typeof Button>, "size"> &
+} & Pick<React.ComponentProps<typeof Button>, "size" | "glass"> &
   React.ComponentProps<"a">
 
 function PaginationLink({
   className,
   isActive,
   size = "icon",
+  glass,
   ...props
 }: PaginationLinkProps) {
   return (
     <Button
       variant={isActive ? "outline" : "ghost"}
       size={size}
+      glass={glass}
       className={cn(className)}
       nativeButton={false}
       render={
@@ -64,35 +77,39 @@ function PaginationLink({
 
 function PaginationPrevious({
   className,
-  text = "Previous",
+  text,
   ...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
+  const { messages } = useLiquidLocale()
+
   return (
     <PaginationLink
-      aria-label="Go to previous page"
+      aria-label={messages.previousPageLabel}
       size="default"
       className={cn("pl-1.5!", className)}
       {...props}
     >
       <ChevronLeftIcon data-icon="inline-start" />
-      <span className="hidden sm:block">{text}</span>
+      <span className="hidden sm:block">{text ?? messages.previous}</span>
     </PaginationLink>
   )
 }
 
 function PaginationNext({
   className,
-  text = "Next",
+  text,
   ...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
+  const { messages } = useLiquidLocale()
+
   return (
     <PaginationLink
-      aria-label="Go to next page"
+      aria-label={messages.nextPageLabel}
       size="default"
       className={cn("pr-1.5!", className)}
       {...props}
     >
-      <span className="hidden sm:block">{text}</span>
+      <span className="hidden sm:block">{text ?? messages.next}</span>
       <ChevronRightIcon data-icon="inline-end" />
     </PaginationLink>
   )
@@ -102,6 +119,8 @@ function PaginationEllipsis({
   className,
   ...props
 }: React.ComponentProps<"span">) {
+  const { messages } = useLiquidLocale()
+
   return (
     <span
       aria-hidden
@@ -114,7 +133,7 @@ function PaginationEllipsis({
     >
       <MoreHorizontalIcon
       />
-      <span className="sr-only">More pages</span>
+      <span className="sr-only">{messages.morePages}</span>
     </span>
   )
 }

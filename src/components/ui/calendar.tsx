@@ -10,6 +10,9 @@ import {
 } from "react-day-picker"
 
 import { Button, buttonVariants } from "@/components/ui/button"
+import { useLiquidLocale } from "@/components/ui/locale"
+import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
+import { LIQUID_LOCALE_TAG } from "@/lib/locale"
 import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon } from "lucide-react"
 
 function Calendar({
@@ -18,20 +21,30 @@ function Calendar({
   showOutsideDays = true,
   captionLayout = "label",
   buttonVariant = "ghost",
+  glass,
   locale,
   formatters,
   components,
   ...props
-}: React.ComponentProps<typeof DayPicker> & {
-  buttonVariant?: React.ComponentProps<typeof Button>["variant"]
-}) {
+}: React.ComponentProps<typeof DayPicker> &
+  LiquidGlassProps & {
+    buttonVariant?: React.ComponentProps<typeof Button>["variant"]
+  }) {
   const defaultClassNames = getDefaultClassNames()
+  const { locale: liquidLocale } = useLiquidLocale()
+  const localeTag = locale?.code ?? LIQUID_LOCALE_TAG[liquidLocale]
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    solidClassName: "bg-background",
+    glassClassName: "rounded-xl",
+  })
 
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
+      data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "group/calendar bg-background p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(7)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
+        "group/calendar p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(7)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
+        resolvedGlass.className,
         String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
         String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
         className
@@ -39,8 +52,12 @@ function Calendar({
       captionLayout={captionLayout}
       locale={locale}
       formatters={{
+        formatCaption: (date) =>
+          date.toLocaleString(localeTag, { month: "long", year: "numeric" }),
+        formatWeekdayName: (date) =>
+          date.toLocaleString(localeTag, { weekday: "short" }),
         formatMonthDropdown: (date) =>
-          date.toLocaleString(locale?.code, { month: "short" }),
+          date.toLocaleString(localeTag, { month: "short" }),
         ...formatters,
       }}
       classNames={{

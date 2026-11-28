@@ -2,6 +2,8 @@ import * as React from "react"
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
 import { cn } from "cn"
 
+import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
+
 function Avatar({
   className,
   size = "default",
@@ -37,13 +39,21 @@ function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
 
 function AvatarFallback({
   className,
+  glass,
   ...props
-}: AvatarPrimitive.Fallback.Props) {
+}: AvatarPrimitive.Fallback.Props & LiquidGlassProps) {
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    surface: "control",
+    solidClassName: "bg-muted",
+  })
+
   return (
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
+      data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs",
+        "flex size-full items-center justify-center rounded-full text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs",
+        resolvedGlass.className,
         className
       )}
       {...props}
@@ -82,13 +92,21 @@ function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
 
 function AvatarGroupCount({
   className,
+  glass,
   ...props
-}: React.ComponentProps<"div">) {
+}: React.ComponentProps<"div"> & LiquidGlassProps) {
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    surface: "control",
+    solidClassName: "bg-muted",
+  })
+
   return (
     <div
       data-slot="avatar-group-count"
+      data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3",
+        "relative flex size-8 shrink-0 items-center justify-center rounded-full text-sm text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3",
+        resolvedGlass.className,
         className
       )}
       {...props}

@@ -1,11 +1,22 @@
 import * as React from "react"
 import { cn } from "cn"
 
-function Table({ className, ...props }: React.ComponentProps<"table">) {
+import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
+
+function Table({
+  className,
+  glass,
+  ...props
+}: React.ComponentProps<"table"> & LiquidGlassProps) {
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    glassClassName: "rounded-xl",
+  })
+
   return (
     <div
       data-slot="table-container"
-      className="relative w-full overflow-x-auto"
+      data-glass={resolvedGlass.dataGlass}
+      className={cn("relative w-full overflow-x-auto", resolvedGlass.className)}
     >
       <table
         data-slot="table"

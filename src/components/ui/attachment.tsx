@@ -5,9 +5,10 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
+import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
 
 const attachmentVariants = cva(
-  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl border bg-card text-card-foreground transition-colors focus-within:ring-1 focus-within:ring-ring/50 has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
+  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl border text-card-foreground transition-colors focus-within:ring-1 focus-within:ring-ring/50 has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
   {
     variants: {
       size: {
@@ -29,18 +30,30 @@ function Attachment({
   state = "done",
   size = "default",
   orientation = "horizontal",
+  glass,
   ...props
 }: React.ComponentProps<"div"> &
-  VariantProps<typeof attachmentVariants> & {
+  VariantProps<typeof attachmentVariants> &
+  LiquidGlassProps & {
     state?: "idle" | "uploading" | "processing" | "error" | "done"
   }) {
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    solidClassName: "bg-card",
+    glassClassName: "border-transparent",
+  })
+
   return (
     <div
       data-slot="attachment"
       data-state={state}
       data-size={size}
       data-orientation={orientation}
-      className={cn(attachmentVariants({ size, orientation }), className)}
+      data-glass={resolvedGlass.dataGlass}
+      className={cn(
+        attachmentVariants({ size, orientation }),
+        resolvedGlass.className,
+        className
+      )}
       {...props}
     />
   )

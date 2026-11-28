@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { Command as CommandPrimitive } from "cmdk"
 import { cn } from "cn"
@@ -13,17 +15,27 @@ import {
   InputGroup,
   InputGroupAddon,
 } from "@/components/ui/input-group"
+import { useLiquidLocale } from "@/components/ui/locale"
 import { SearchIcon, CheckIcon } from "lucide-react"
+
+import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
 
 function Command({
   className,
+  glass,
   ...props
-}: React.ComponentProps<typeof CommandPrimitive>) {
+}: React.ComponentProps<typeof CommandPrimitive> & LiquidGlassProps) {
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    solidClassName: "bg-popover",
+  })
+
   return (
     <CommandPrimitive
       data-slot="command"
+      data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "flex size-full flex-col overflow-hidden rounded-xl! bg-popover p-1 text-popover-foreground in-data-[slot=dialog-content]:bg-transparent",
+        "flex size-full flex-col overflow-hidden rounded-xl! p-1 text-popover-foreground in-data-[slot=dialog-content]:bg-transparent",
+        resolvedGlass.className,
         className
       )}
       {...props}
@@ -32,26 +44,33 @@ function Command({
 }
 
 function CommandDialog({
-  title = "Command Palette",
-  description = "Search for a command to run...",
+  title,
+  description,
   children,
   className,
   showCloseButton = false,
+  glass = true,
   ...props
-}: Omit<React.ComponentProps<typeof Dialog>, "children"> & {
-  title?: string
-  description?: string
-  className?: string
-  showCloseButton?: boolean
-  children: React.ReactNode
-}) {
+}: Omit<React.ComponentProps<typeof Dialog>, "children"> &
+  LiquidGlassProps & {
+    title?: string
+    description?: string
+    className?: string
+    showCloseButton?: boolean
+    children: React.ReactNode
+  }) {
+  const { messages } = useLiquidLocale()
+
   return (
     <Dialog {...props}>
       <DialogHeader className="sr-only">
-        <DialogTitle>{title}</DialogTitle>
-        <DialogDescription>{description}</DialogDescription>
+        <DialogTitle>{title ?? messages.commandPalette}</DialogTitle>
+        <DialogDescription>
+          {description ?? messages.commandSearchDescription}
+        </DialogDescription>
       </DialogHeader>
       <DialogContent
+        glass={glass}
         className={cn(
           "top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0",
           className

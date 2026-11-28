@@ -1,22 +1,43 @@
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
 import { cn } from "cn"
-import { ChevronDownIcon, ChevronUpIcon } from "lucide-react"
+import { ChevronDownIcon } from "lucide-react"
 
-function Accordion({ className, ...props }: AccordionPrimitive.Root.Props) {
+import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
+
+function Accordion({
+  className,
+  glass,
+  ...props
+}: AccordionPrimitive.Root.Props & LiquidGlassProps) {
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    glassClassName: "rounded-2xl px-4",
+  })
+
   return (
     <AccordionPrimitive.Root
       data-slot="accordion"
-      className={cn("flex w-full flex-col", className)}
+      data-glass={resolvedGlass.dataGlass}
+      className={cn("flex w-full flex-col", resolvedGlass.className, className)}
       {...props}
     />
   )
 }
 
-function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
+function AccordionItem({
+  className,
+  glass,
+  ...props
+}: AccordionPrimitive.Item.Props & LiquidGlassProps) {
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    solidClassName: "not-last:border-b",
+    glassClassName: "rounded-xl px-4 not-last:mb-2",
+  })
+
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn("not-last:border-b", className)}
+      data-glass={resolvedGlass.dataGlass}
+      className={cn(resolvedGlass.className, className)}
       {...props}
     />
   )
@@ -38,8 +59,10 @@ function AccordionTrigger({
         {...props}
       >
         {children}
-        <ChevronDownIcon data-slot="accordion-trigger-icon" className="pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden" />
-        <ChevronUpIcon data-slot="accordion-trigger-icon" className="pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline" />
+        <ChevronDownIcon
+          data-slot="accordion-trigger-icon"
+          className="pointer-events-none shrink-0 transition-transform duration-250 ease-[var(--ease-liquid)] group-aria-expanded/accordion-trigger:rotate-180"
+        />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )

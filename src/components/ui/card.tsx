@@ -1,17 +1,27 @@
 import * as React from "react"
 import { cn } from "cn"
 
+import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
+
 function Card({
   className,
   size = "default",
+  glass,
   ...props
-}: React.ComponentProps<"div"> & { size?: "default" | "sm" }) {
+}: React.ComponentProps<"div"> &
+  LiquidGlassProps & { size?: "default" | "sm" }) {
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    solidClassName: "bg-card ring-1 ring-foreground/10",
+  })
+
   return (
     <div
       data-slot="card"
       data-size={size}
+      data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card py-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-sm text-card-foreground transition-[background-color,border-color,box-shadow,backdrop-filter] duration-250 ease-[var(--ease-liquid)] [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+        resolvedGlass.className,
         className
       )}
       {...props}
@@ -83,7 +93,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-footer"
       className={cn(
-        "flex items-center rounded-b-xl border-t bg-muted/50 p-(--card-spacing)",
+        "flex items-center rounded-b-xl border-t bg-muted/50 p-(--card-spacing) group-data-[glass]/card:bg-muted/25 group-data-[glass=off]/card:bg-muted/50",
         className
       )}
       {...props}

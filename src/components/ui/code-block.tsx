@@ -5,6 +5,8 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
+import { useLiquidLocale } from "@/components/ui/locale"
+import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
 import { CheckIcon, CopyIcon } from "lucide-react"
 
 const codeBlockVariants = cva(
@@ -28,15 +30,26 @@ function CodeBlock({
   className,
   variant = "default",
   size = "default",
+  glass,
   ...props
 }: React.ComponentProps<"div"> &
-  VariantProps<typeof codeBlockVariants> & { size?: "default" | "sm" }) {
+  VariantProps<typeof codeBlockVariants> &
+  LiquidGlassProps & { size?: "default" | "sm" }) {
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    glassClassName: "rounded-xl border-transparent",
+  })
+
   return (
     <div
       data-slot="code-block"
       data-variant={variant}
       data-size={size}
-      className={cn(codeBlockVariants({ variant }), className)}
+      data-glass={resolvedGlass.dataGlass}
+      className={cn(
+        codeBlockVariants({ variant }),
+        resolvedGlass.className,
+        className
+      )}
       {...props}
     />
   )
@@ -93,6 +106,7 @@ function CodeBlockCopyButton({
   ...props
 }: React.ComponentProps<typeof Button> & { value: string }) {
   const [copied, setCopied] = React.useState(false)
+  const { messages } = useLiquidLocale()
 
   React.useEffect(() => {
     if (!copied) {
@@ -110,7 +124,7 @@ function CodeBlockCopyButton({
         data-copied={copied || undefined}
         variant={variant}
         size={size}
-        aria-label={copied ? "Copied" : "Copy"}
+        aria-label={copied ? messages.copied : messages.copy}
         className={cn(className)}
         onClick={(event) => {
           onClick?.(event)
@@ -130,7 +144,7 @@ function CodeBlockCopyButton({
         )}
       </Button>
       <span aria-live="polite" className="sr-only">
-        {copied ? "Copied" : ""}
+        {copied ? messages.copied : ""}
       </span>
     </>
   )

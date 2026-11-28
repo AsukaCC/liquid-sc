@@ -5,6 +5,7 @@ import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionn
 import { cn } from "cn"
 
 import { buttonVariants, type Button } from "@/components/ui/button"
+import { useLiquidLocale } from "@/components/ui/locale"
 import { CheckIcon } from "lucide-react"
 
 function Questionnaire({
@@ -213,6 +214,8 @@ function QuestionnairePrevious({
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Previous> &
   Pick<React.ComponentProps<typeof Button>, "size" | "variant">) {
+  const { messages } = useLiquidLocale()
+
   return (
     <QuestionnairePrimitive.Previous
       data-slot="questionnaire-previous"
@@ -225,7 +228,7 @@ function QuestionnairePrevious({
       )}
       {...props}
     >
-      {children ?? "Previous"}
+      {children ?? messages.previous}
     </QuestionnairePrimitive.Previous>
   )
 }
@@ -238,6 +241,8 @@ function QuestionnaireSkip({
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Skip> &
   Pick<React.ComponentProps<typeof Button>, "size" | "variant">) {
+  const { messages } = useLiquidLocale()
+
   return (
     <QuestionnairePrimitive.Skip
       data-slot="questionnaire-skip"
@@ -250,7 +255,7 @@ function QuestionnaireSkip({
       )}
       {...props}
     >
-      {children ?? "Skip"}
+      {children ?? messages.skip}
     </QuestionnairePrimitive.Skip>
   )
 }
@@ -263,6 +268,8 @@ function QuestionnaireNext({
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Next> &
   Pick<React.ComponentProps<typeof Button>, "size" | "variant">) {
+  const { messages } = useLiquidLocale()
+
   return (
     <QuestionnairePrimitive.Next
       data-slot="questionnaire-next"
@@ -275,7 +282,7 @@ function QuestionnaireNext({
       )}
       {...props}
     >
-      {children ?? "Next"}
+      {children ?? messages.next}
     </QuestionnairePrimitive.Next>
   )
 }
@@ -288,6 +295,8 @@ function QuestionnaireSubmit({
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Submit> &
   Pick<React.ComponentProps<typeof Button>, "size" | "variant">) {
+  const { messages } = useLiquidLocale()
+
   return (
     <QuestionnairePrimitive.Submit
       data-slot="questionnaire-submit"
@@ -300,7 +309,7 @@ function QuestionnaireSubmit({
       )}
       {...props}
     >
-      {children ?? "Submit"}
+      {children ?? messages.submit}
     </QuestionnairePrimitive.Submit>
   )
 }

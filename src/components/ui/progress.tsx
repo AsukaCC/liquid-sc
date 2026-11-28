@@ -3,12 +3,15 @@
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 import { cn } from "cn"
 
+import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
+
 function Progress({
   className,
   children,
   value,
+  glass,
   ...props
-}: ProgressPrimitive.Root.Props) {
+}: ProgressPrimitive.Root.Props & LiquidGlassProps) {
   return (
     <ProgressPrimitive.Root
       value={value}
@@ -17,21 +20,33 @@ function Progress({
       {...props}
     >
       {children}
-      <ProgressTrack>
-        <ProgressIndicator />
+      <ProgressTrack glass={glass}>
+        <ProgressIndicator className={glass ? "glass-sheen" : undefined} />
       </ProgressTrack>
     </ProgressPrimitive.Root>
   )
 }
 
-function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
+function ProgressTrack({
+  className,
+  glass,
+  ...props
+}: ProgressPrimitive.Track.Props & LiquidGlassProps) {
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    surface: "control",
+    solidClassName: "bg-muted",
+    glassClassName: "h-1.5 border",
+  })
+
   return (
     <ProgressPrimitive.Track
       className={cn(
-        "relative flex h-1 w-full items-center overflow-x-hidden rounded-full bg-muted",
+        "relative flex h-1 w-full items-center overflow-x-hidden rounded-full",
+        resolvedGlass.className,
         className
       )}
       data-slot="progress-track"
+      data-glass={resolvedGlass.dataGlass}
       {...props}
     />
   )

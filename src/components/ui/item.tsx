@@ -5,6 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 import { Separator } from "@/components/ui/separator"
+import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
 
 function ItemGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -60,14 +61,25 @@ function Item({
   className,
   variant = "default",
   size = "default",
+  glass,
   render,
   ...props
-}: useRender.ComponentProps<"div"> & VariantProps<typeof itemVariants>) {
+}: useRender.ComponentProps<"div"> &
+  VariantProps<typeof itemVariants> &
+  LiquidGlassProps) {
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    glassClassName: "rounded-xl border-transparent",
+  })
+
   return useRender({
     defaultTagName: "div",
     props: mergeProps<"div">(
       {
-        className: cn(itemVariants({ variant, size, className })),
+        className: cn(
+          itemVariants({ variant, size }),
+          resolvedGlass.className,
+          className
+        ),
       },
       props
     ),
@@ -76,6 +88,7 @@ function Item({
       slot: "item",
       variant,
       size,
+      glass: resolvedGlass.dataGlass,
     },
   })
 }

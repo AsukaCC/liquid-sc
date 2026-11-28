@@ -1,8 +1,13 @@
+"use client"
+
 import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { cn } from "cn"
 import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
+
+import { useLiquidLocale } from "@/components/ui/locale"
+import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
 
 function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
   return (
@@ -15,12 +20,23 @@ function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
   )
 }
 
-function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
+function BreadcrumbList({
+  className,
+  glass,
+  ...props
+}: React.ComponentProps<"ol"> & LiquidGlassProps) {
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    surface: "bar",
+    glassClassName: "w-fit rounded-full border border-transparent px-3 py-1",
+  })
+
   return (
     <ol
       data-slot="breadcrumb-list"
+      data-glass={resolvedGlass.dataGlass}
       className={cn(
         "flex flex-wrap items-center gap-1.5 text-sm wrap-break-word text-muted-foreground",
+        resolvedGlass.className,
         className
       )}
       {...props}
@@ -95,6 +111,8 @@ function BreadcrumbEllipsis({
   className,
   ...props
 }: React.ComponentProps<"span">) {
+  const { messages } = useLiquidLocale()
+
   return (
     <span
       data-slot="breadcrumb-ellipsis"
@@ -108,7 +126,7 @@ function BreadcrumbEllipsis({
     >
       <MoreHorizontalIcon
       />
-      <span className="sr-only">More</span>
+      <span className="sr-only">{messages.more}</span>
     </span>
   )
 }

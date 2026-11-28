@@ -5,6 +5,8 @@ import { Toast as ToastPrimitive } from "@base-ui/react/toast"
 import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
+import { useLiquidLocale } from "@/components/ui/locale"
+import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
 import { XIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
 
 const toast = ToastPrimitive.createToastManager()
@@ -18,11 +20,15 @@ function ToastPortal({ ...props }: ToastPrimitive.Portal.Props) {
 }
 
 function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {
+  const { messages, dir } = useLiquidLocale()
+
   return (
     <ToastPrimitive.Viewport
       data-slot="toast-viewport"
+      dir={dir}
+      aria-label={messages.notifications}
       className={cn(
-        "pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto w-auto max-w-sm outline-none sm:right-4 sm:left-auto sm:mx-0 sm:w-full",
+        "pointer-events-none fixed inset-x-3 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 mx-auto w-auto max-w-sm outline-none sm:inset-x-4 sm:start-auto sm:end-4 sm:mx-0 sm:w-full",
         className
       )}
       {...props}
@@ -30,12 +36,23 @@ function ToastViewport({ className, ...props }: ToastPrimitive.Viewport.Props) {
   )
 }
 
-function Toast({ className, ...props }: ToastPrimitive.Root.Props) {
+function Toast({
+  className,
+  glass = true,
+  ...props
+}: ToastPrimitive.Root.Props & LiquidGlassProps) {
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    defaultGlass: true,
+    solidClassName: "bg-popover shadow-md ring-1 ring-foreground/10",
+  })
+
   return (
     <ToastPrimitive.Root
       data-slot="toast"
+      data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "group/toast pointer-events-auto absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-2xl glass text-popover-foreground will-change-transform outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "group/toast pointer-events-auto absolute end-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-2xl text-popover-foreground will-change-transform outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        resolvedGlass.className,
         "[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]",
         "h-(--height) [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms,height_150ms]",
         "after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']",
@@ -114,10 +131,12 @@ function ToastClose({
   render = <Button variant="ghost" size="icon-sm" />,
   ...props
 }: ToastPrimitive.Close.Props) {
+  const { messages } = useLiquidLocale()
+
   return (
     <ToastPrimitive.Close
       data-slot="toast-close"
-      aria-label="Close toast"
+      aria-label={messages.closeToast}
       render={render}
       className={cn(
         "relative shrink-0 text-muted-foreground after:absolute after:-inset-2 after:content-[''] hover:text-foreground",
@@ -133,36 +152,33 @@ function ToastClose({
 }
 
 function ToastIcon({ type }: { type: string | undefined }) {
+  const { messages } = useLiquidLocale()
   let icon: React.ReactNode = null
+  let label: string | undefined
 
   if (type === "success") {
-    icon = (
-      <CircleCheckIcon aria-hidden="true" />
-    )
+    icon = <CircleCheckIcon aria-hidden="true" />
+    label = messages.toastSuccess
   }
 
   if (type === "info") {
-    icon = (
-      <InfoIcon aria-hidden="true" />
-    )
+    icon = <InfoIcon aria-hidden="true" />
+    label = messages.toastInfo
   }
 
   if (type === "warning") {
-    icon = (
-      <TriangleAlertIcon aria-hidden="true" />
-    )
+    icon = <TriangleAlertIcon aria-hidden="true" />
+    label = messages.toastWarning
   }
 
   if (type === "error") {
-    icon = (
-      <OctagonXIcon className="text-destructive" aria-hidden="true" />
-    )
+    icon = <OctagonXIcon className="text-destructive" aria-hidden="true" />
+    label = messages.toastError
   }
 
   if (type === "loading") {
-    icon = (
-      <Loader2Icon className="animate-spin" aria-hidden="true" />
-    )
+    icon = <Loader2Icon className="animate-spin" aria-hidden="true" />
+    label = messages.toastLoading
   }
 
   if (!icon) {
@@ -175,39 +191,59 @@ function ToastIcon({ type }: { type: string | undefined }) {
       className="shrink-0 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
     >
       {icon}
+      {label ? <span className="sr-only">{label}</span> : null}
     </span>
   )
 }
 
-function ToastList() {
-  const { toasts } = ToastPrimitive.useToastManager()
+function defaultToastTitle(
+  type: string | undefined,
+  messages: ReturnType<typeof useLiquidLocale>["messages"]
+) {
+  if (type === "success") return messages.toastSuccess
+  if (type === "info") return messages.toastInfo
+  if (type === "warning") return messages.toastWarning
+  if (type === "error") return messages.toastError
+  if (type === "loading") return messages.toastLoading
+  return undefined
+}
 
-  return toasts.map((toastItem) => (
-    <Toast key={toastItem.id} toast={toastItem}>
-      <ToastContent>
-        <ToastIcon type={toastItem.type} />
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <ToastTitle />
-          <ToastDescription />
-        </div>
-        <ToastAction />
-        <ToastClose />
-      </ToastContent>
-    </Toast>
-  ))
+function ToastList({ glass = true }: LiquidGlassProps) {
+  const { toasts } = ToastPrimitive.useToastManager()
+  const { messages } = useLiquidLocale()
+
+  return toasts.map((toastItem) => {
+    const fallbackTitle = !toastItem.title
+      ? defaultToastTitle(toastItem.type, messages)
+      : undefined
+    return (
+      <Toast key={toastItem.id} toast={toastItem} glass={glass}>
+        <ToastContent>
+          <ToastIcon type={toastItem.type} />
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <ToastTitle>{toastItem.title ?? fallbackTitle}</ToastTitle>
+            <ToastDescription />
+          </div>
+          <ToastAction />
+          <ToastClose />
+        </ToastContent>
+      </Toast>
+    )
+  })
 }
 
 function Toaster({
   children,
   toastManager = toast,
+  glass = true,
   ...props
-}: ToastPrimitive.Provider.Props) {
+}: ToastPrimitive.Provider.Props & LiquidGlassProps) {
   return (
     <ToastProvider toastManager={toastManager} {...props}>
       {children}
       <ToastPortal>
         <ToastViewport>
-          <ToastList />
+          <ToastList glass={glass} />
         </ToastViewport>
       </ToastPortal>
     </ToastProvider>

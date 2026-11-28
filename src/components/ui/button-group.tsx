@@ -4,6 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 import { Separator } from "@/components/ui/separator"
+import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
 
 const buttonGroupVariants = cva(
   "flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 has-[>[data-slot=button-group]]:gap-2 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-lg [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
@@ -25,14 +26,27 @@ const buttonGroupVariants = cva(
 function ButtonGroup({
   className,
   orientation,
+  glass,
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof buttonGroupVariants>) {
+}: React.ComponentProps<"div"> &
+  VariantProps<typeof buttonGroupVariants> &
+  LiquidGlassProps) {
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    surface: "control",
+    glassClassName: "rounded-lg border",
+  })
+
   return (
     <div
       role="group"
       data-slot="button-group"
       data-orientation={orientation}
-      className={cn(buttonGroupVariants({ orientation }), className)}
+      data-glass={resolvedGlass.dataGlass}
+      className={cn(
+        buttonGroupVariants({ orientation }),
+        resolvedGlass.className,
+        className
+      )}
       {...props}
     />
   )
@@ -40,15 +54,22 @@ function ButtonGroup({
 
 function ButtonGroupText({
   className,
+  glass,
   render,
   ...props
-}: useRender.ComponentProps<"div">) {
+}: useRender.ComponentProps<"div"> & LiquidGlassProps) {
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    surface: "control",
+    solidClassName: "bg-muted",
+  })
+
   return useRender({
     defaultTagName: "div",
     props: mergeProps<"div">(
       {
         className: cn(
-          "flex items-center gap-2 rounded-lg border bg-muted px-2.5 text-sm font-medium [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+          "flex items-center gap-2 rounded-lg border px-2.5 text-sm font-medium [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+          resolvedGlass.className,
           className
         ),
       },
@@ -57,6 +78,7 @@ function ButtonGroupText({
     render,
     state: {
       slot: "button-group-text",
+      glass: resolvedGlass.dataGlass,
     },
   })
 }

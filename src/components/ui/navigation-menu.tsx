@@ -3,12 +3,16 @@ import { cva } from "class-variance-authority"
 import { cn } from "cn"
 import { ChevronDownIcon } from "lucide-react"
 
+import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
+
 function NavigationMenu({
   align = "start",
+  glass = true,
   className,
   children,
   ...props
 }: NavigationMenuPrimitive.Root.Props &
+  LiquidGlassProps &
   Pick<NavigationMenuPrimitive.Positioner.Props, "align">) {
   return (
     <NavigationMenuPrimitive.Root
@@ -20,20 +24,29 @@ function NavigationMenu({
       {...props}
     >
       {children}
-      <NavigationMenuPositioner align={align} />
+      <NavigationMenuPositioner align={align} glass={glass} />
     </NavigationMenuPrimitive.Root>
   )
 }
 
 function NavigationMenuList({
   className,
+  glass,
   ...props
-}: React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.List>) {
+}: React.ComponentPropsWithRef<typeof NavigationMenuPrimitive.List> &
+  LiquidGlassProps) {
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    surface: "bar",
+    glassClassName: "rounded-xl border border-transparent p-1",
+  })
+
   return (
     <NavigationMenuPrimitive.List
       data-slot="navigation-menu-list"
+      data-glass={resolvedGlass.dataGlass}
       className={cn(
         "group flex flex-1 list-none items-center justify-center gap-0",
+        resolvedGlass.className,
         className
       )}
       {...props}
@@ -97,8 +110,14 @@ function NavigationMenuPositioner({
   sideOffset = 8,
   align = "start",
   alignOffset = 0,
+  glass = true,
   ...props
-}: NavigationMenuPrimitive.Positioner.Props) {
+}: NavigationMenuPrimitive.Positioner.Props & LiquidGlassProps) {
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    defaultGlass: true,
+    solidClassName: "bg-popover shadow-md ring-1 ring-foreground/10",
+  })
+
   return (
     <NavigationMenuPrimitive.Portal>
       <NavigationMenuPrimitive.Positioner
@@ -112,7 +131,13 @@ function NavigationMenuPositioner({
         )}
         {...props}
       >
-        <NavigationMenuPrimitive.Popup className="data-[ending-style]:easing-[ease] xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-xl glass text-popover-foreground transition-[opacity,transform,width,height,scale,translate] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] outline-none data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-90 data-starting-style:opacity-0">
+        <NavigationMenuPrimitive.Popup
+          data-glass={resolvedGlass.dataGlass}
+          className={cn(
+            "data-[ending-style]:easing-[ease] xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-xl text-popover-foreground transition-[opacity,transform,width,height,scale,translate] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] outline-none data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-90 data-starting-style:opacity-0",
+            resolvedGlass.className
+          )}
+        >
           <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
         </NavigationMenuPrimitive.Popup>
       </NavigationMenuPrimitive.Positioner>
