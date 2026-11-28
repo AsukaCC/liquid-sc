@@ -38,11 +38,11 @@ Put your overrides after the library import:
 | `--border`, `--input`, `--ring` | Borders, input borders and focus rings. |
 | `--radius` | Base corner radius. The `rounded-*` scale is derived from it. |
 
-## The `glass` prop and global toggle
+## Component-level `glass` prop
 
 <LiquidGlassShowcase />
 
-Floating layers, form controls and surface components share a unified `glass` prop (`boolean | "regular" | "clear" | "thick"`):
+Floating layers, form controls and surface components each ship with built-in defaults and share a unified `glass` prop (`boolean | "regular" | "clear" | "thick"`):
 
 - Floating layers (`DialogContent`, `AlertDialogContent`, `SheetContent`, `DrawerContent`, `PopoverContent`, menus, `SelectContent`, `ComboboxContent`, `HoverCardContent`, `NavigationMenu`, `Toast`, `Button`) enable liquid glass by default. Pass `glass={false}` to switch to an opaque solid surface, or pick a density.
 - Solid surfaces and inputs (`Card`, `TabsList`, `Badge`, `TooltipContent`, `Alert`, `Input`, `Textarea`, `Table`, `Accordion`, `Sidebar`, `Switch`, `Slider`, etc.) stay solid by default. Pass `glass` or `"clear" | "regular" | "thick"` to opt in.
@@ -52,21 +52,6 @@ Floating layers, form controls and surface components share a unified `glass` pr
 <Card glass="clear">Clear liquid glass card</Card>
 <Input glass placeholder="Search…" />
 <DialogContent glass={false}>Opaque solid dialog</DialogContent>
-```
-
-To toggle or override liquid glass globally (including portals), wrap your app in `LiquidGlassProvider` or set `data-liquid-glass="off" | "regular" | "clear" | "thick"` on `<html>`:
-
-```tsx
-import {
-  LiquidGlassProvider,
-  useLiquidGlass,
-} from "@asukacc/liquid-sc/liquid-glass"
-
-export function App({ children }: { children: React.ReactNode }) {
-  return (
-    <LiquidGlassProvider defaultMode="auto">{children}</LiquidGlassProvider>
-  )
-}
 ```
 
 ## Glass variables
@@ -115,4 +100,4 @@ The same material is available as Tailwind utilities for your own layers:
 
 ## Fallbacks
 
-The translucent utilities (`glass`, `glass-control`, `glass-input` and `glass-bar`) automatically fall back to an opaque `--popover` or `--background` color when the browser does not support `backdrop-filter`, when Reduce Transparency (`prefers-reduced-transparency: reduce`) is active, or when `data-liquid-glass="off"` is set. Interactive press animations also respect `prefers-reduced-motion: reduce`.
+The translucent utilities (`glass`, `glass-control`, `glass-input` and `glass-bar`) automatically fall back to an opaque `--popover` or `--background` color when the browser does not support `backdrop-filter` or when Reduce Transparency (`prefers-reduced-transparency: reduce`) is active. Interactive press animations also respect `prefers-reduced-motion: reduce`.

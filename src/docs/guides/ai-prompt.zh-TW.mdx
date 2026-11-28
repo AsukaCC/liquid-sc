@@ -12,8 +12,7 @@ description: 給 Cursor、Claude Code、Codex、Antigravity 等 AI 助手使用�
 
 - 一律從 `@asukacc/liquid-sc/<slug>`（或 `@asukacc/liquid-sc`）匯入元件，並確保全域 CSS 已引入 `@import "@asukacc/liquid-sc/styles.css";`。
 - 底層為 `@base-ui/react`（非 Radix UI）：自訂觸發器請使用 `render={<Button />}`，切勿使用 `asChild`。
-- 通用液態玻璃屬性：`glass?: boolean | "regular" | "clear" | "thick"`。懸浮層預設開啟（`glass={false}` 退回實底），卡片／輸入框／表格等預設實底（傳 `glass` 或 `"clear" | "regular" | "thick"` 按需開啟）。
-- 全域液態玻璃：`LiquidGlassProvider`（`@asukacc/liquid-sc/liquid-glass`）。
+- 通用液態玻璃屬性：`glass?: boolean | "regular" | "clear" | "thick"`。懸浮層預設開啟（`glass={false}` 退回實底），卡片／輸入框／表格等預設實底（傳 `glass` 或 `"clear" | "regular" | "thick"` 按需開啟）；僅於元件層級控制，不設全域開關。
 - 全域多語系與通知國際化：`LiquidLocaleProvider`（`@asukacc/liquid-sc/locale`，預設 `defaultLocale="auto"` 依瀏覽器語言自動選擇，支援 9 語系與 RTL，同步 `Toast`、`Dialog`、`Pagination`、`Sidebar` 等內建文案）。
 - 僅使用語意顏色 Token 與 `--glass-*` 變數，確保淺色與 `.dark` 深色模式清晰可讀。
 ```

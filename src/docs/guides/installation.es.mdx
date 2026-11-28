@@ -28,13 +28,12 @@ export default function App() {
 }
 ```
 
-## Configurar Providers (Idioma / Liquid Glass / Tooltip)
+## Configurar Providers (Idioma / Tooltip)
 
 `LiquidLocaleProvider` detecta el idioma del navegador automáticamente con `defaultLocale="auto"` y sincroniza los 9 idiomas junto con notificaciones (`Toast`) y diálogos:
 
 ```tsx title="src/main.tsx"
 import { createRoot } from "react-dom/client"
-import { LiquidGlassProvider } from "@asukacc/liquid-sc/liquid-glass"
 import { LiquidLocaleProvider } from "@asukacc/liquid-sc/locale"
 import { TooltipProvider } from "@asukacc/liquid-sc/tooltip"
 
@@ -43,11 +42,9 @@ import "./index.css"
 
 createRoot(document.getElementById("root")!).render(
   <LiquidLocaleProvider defaultLocale="auto" syncDocument>
-    <LiquidGlassProvider defaultMode="auto">
-      <TooltipProvider>
-        <App />
-      </TooltipProvider>
-    </LiquidGlassProvider>
+    <TooltipProvider>
+      <App />
+    </TooltipProvider>
   </LiquidLocaleProvider>
 )
 ```

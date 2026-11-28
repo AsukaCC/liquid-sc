@@ -16,10 +16,6 @@ import {
 import { Toaster } from "sonner"
 
 import { useTheme } from "@/components/theme-provider.tsx"
-import {
-  LiquidGlassProvider,
-  useLiquidGlass,
-} from "@/components/ui/liquid-glass.tsx"
 import { appPath, isAppPathname, withBase } from "@/docs/base.ts"
 import { localizedComponentName } from "@/docs/component-names.ts"
 import {
@@ -36,7 +32,6 @@ import { useLocalizedPortals } from "@/docs/localize-code.ts"
 import { loadDoc, Mdx, rewriteHref } from "@/docs/mdx.tsx"
 import { componentImport, hasComponentSource } from "@/docs/preview.tsx"
 import { components } from "@/docs/registry.ts"
-import type { LiquidGlassMode } from "@/lib/liquid-glass.ts"
 import { cn } from "cn"
 
 const guides = [
@@ -66,11 +61,9 @@ const externalLinks = [
 
 export function DocsSite() {
   return (
-    <LiquidGlassProvider storageKey="liquid-glass-mode">
-      <LocaleProvider>
-        <DocsFrame />
-      </LocaleProvider>
-    </LiquidGlassProvider>
+    <LocaleProvider>
+      <DocsFrame />
+    </LocaleProvider>
   )
 }
 
@@ -81,7 +74,6 @@ function DocsFrame() {
   })
   const [open, setOpen] = useState(false)
   const { theme, setTheme } = useTheme()
-  const { mode, setMode } = useLiquidGlass()
   const { locale, dir, setLocale, t } = useLocale()
 
   useLocalizedPortals(locale)
@@ -214,23 +206,6 @@ function DocsFrame() {
               ))}
             </nav>
 
-            <div className="hidden h-8 items-center gap-1.5 rounded-lg border bg-background/80 px-2 text-xs transition-colors hover:border-border/80 sm:inline-flex">
-              <SparklesIcon className="size-3.5 shrink-0 text-primary" />
-              <select
-                value={mode}
-                aria-label={t("Liquid Glass")}
-                className="bg-transparent text-xs font-medium text-foreground outline-none"
-                onChange={(event) => {
-                  setMode(event.target.value as LiquidGlassMode)
-                }}
-              >
-                <option value="auto">{t("Glass: Auto")}</option>
-                <option value="clear">{t("Glass: Clear")}</option>
-                <option value="thick">{t("Glass: Thick")}</option>
-                <option value="off">{t("Glass: Off")}</option>
-              </select>
-            </div>
-
             <div className="inline-flex h-9 min-w-0 items-center gap-1 rounded-lg border bg-background/80 px-2 text-xs transition-colors hover:border-border/80 sm:h-8 sm:gap-1.5">
               <GlobeIcon className="size-3.5 shrink-0 text-muted-foreground" />
               <select
@@ -290,7 +265,6 @@ function Sidebar({
   onClose: () => void
 }) {
   const { locale, t } = useLocale()
-  const { mode, setMode } = useLiquidGlass()
   const [query, setQuery] = useState("")
   const searchRef = useRef<HTMLInputElement>(null)
 
@@ -387,37 +361,6 @@ function Sidebar({
             >
               <XIcon className="size-4" />
             </button>
-          </div>
-        </div>
-
-        <div className="border-b px-4 py-2.5 sm:hidden">
-          <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
-            <SparklesIcon className="size-3 text-primary" />
-            <span>{t("Liquid Glass")}</span>
-          </div>
-          <div className="grid grid-cols-2 gap-1 rounded-lg border bg-background/70 p-1 text-xs">
-            {(
-              [
-                ["auto", "Glass: Auto"],
-                ["clear", "Glass: Clear"],
-                ["thick", "Glass: Thick"],
-                ["off", "Glass: Off"],
-              ] as const
-            ).map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                onClick={() => setMode(value)}
-                className={cn(
-                  "rounded-md px-2 py-1.5 text-center text-xs font-medium liquid-press",
-                  mode === value
-                    ? "bg-primary text-primary-foreground shadow-2xs"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                {t(label)}
-              </button>
-            ))}
           </div>
         </div>
 

@@ -22,7 +22,6 @@ AI ツールに直接渡せる静的インデックス [`/llms.txt`](/llms.txt) 
   `@import "@asukacc/liquid-sc/styles.css";`
 - コンポーネントは `@asukacc/liquid-sc/<slug>`（またはルート `@asukacc/liquid-sc`）からインポートし、`@/components/ui/*` は使わないこと。
 - ユーティリティは `@asukacc/liquid-sc/utils`（`cn`、`resolveLiquidGlass`、`liquidGlassClassName`）からインポートすること。
-- グローバル切替 Provider は `@asukacc/liquid-sc/liquid-glass`（`LiquidGlassProvider`、`useLiquidGlass`）からインポートすること。
 - 内蔵多言語 Provider は `@asukacc/liquid-sc/locale`（`LiquidLocaleProvider`、`useLiquidLocale`、`defaultLocale="auto"` ブラウザ自動検出・9 言語・RTL・`messages` 上書き対応）からインポートし、`Toast`、`Alert`、`Dialog`、`Pagination`、`CommandDialog`、`Sidebar`、`Calendar` などの内部文言を統一管理すること。
 - `Tooltip` や `Sidebar` を使う場合はアプリルートを `TooltipProvider` で囲むこと。
 
@@ -43,9 +42,7 @@ AI ツールに直接渡せる静的インデックス [`/llms.txt`](/llms.txt) 
 ### 既定の挙動
 - 既定で有効（`glass={true}`）：`Button`、`DialogContent`、`AlertDialogContent`、`SheetContent`、`DrawerContent`、`PopoverContent`、`DropdownMenuContent`、`ContextMenuContent`、`MenubarContent`、`SelectContent`、`ComboboxContent`、`HoverCardContent`、`NavigationMenu`、`Toast`、`CommandDialog`。
 - 既定で不透明（`glass` 指定で有効化）：`Card`、`TabsList`、`Badge`、`TooltipContent`、`Alert`、`Toggle`、`ToggleGroup`、`Switch`、`Slider`、`Command`、`Sidebar`、`Input`、`Textarea`、`InputGroup`、`InputOTPSlot`、`NativeSelect`、`SelectTrigger`、`ButtonGroup`、`Accordion`、`Table`、`Calendar`、`Checkbox`、`RadioGroupItem`、`Progress`、`CodeBlock`、`Empty`、`Item`、`Kbd`、`BubbleContent`、`Attachment`、`PaginationContent`、`BreadcrumbList`、`AvatarFallback`。
-
-### グローバル切替
-- アプリルートを `<LiquidGlassProvider defaultMode="auto" storageKey="liquid-glass">` で囲み、`useLiquidGlass()` で `"auto" | "off" | "regular" | "clear" | "thick"` を一括切替できます（`<html>` に適用され Portal にも反映）。
+- リキッドグラスはコンポーネント既定値と `glass` プロパティのみで制御し、グローバル設定は行いません。
 
 ## 4. デザインとアクセシビリティ
 - 色はセマンティックトークン（`bg-background`、`text-foreground`、`border-border`、`bg-primary` など）と `--glass-*` 変数のみを使用すること。
@@ -59,7 +56,7 @@ AI ツールに直接渡せる静的インデックス [`/llms.txt`](/llms.txt) 
 
 ```markdown title="prompt-dashboard.md"
 `@asukacc/liquid-sc` を使って Apple macOS 風の設定・コントロールセンター画面を作成してください：
-- 上部固定バーは `glass-bar` を使い、テーマ切替と `useLiquidGlass()` のモード切替を配置する。
+- 上部固定バーは `glass-bar` を使い、テーマ切替と言語切替を配置する。
 - サイドナビゲーションには `<Sidebar glass="thick">` を使用する。
 - メインカードは `<Card glass="clear">` とし、内部に `<TabsList glass>`、`<Input glass>`、`<Switch glass>`、`<Slider glass>` を組み合わせる。
 - ダイアログは `<DialogTrigger render={<Button variant="outline" />}>`（Base UI の `render` 記法、`asChild` 不使用）で実装する。
@@ -82,7 +79,7 @@ AI ツールに直接渡せる静的インデックス [`/llms.txt`](/llms.txt) 
 `@asukacc/liquid-sc/utils` の `resolveLiquidGlass` と `LiquidGlassProps` を使って、カスタムのフローティングツールバーを作成してください：
 - `glass?: boolean | "regular" | "clear" | "thick"` を受け取り、既定値は `glass = true`、`surface: "bar"` にする。
 - ルート要素に `data-glass={resolved.dataGlass}` を付け、`cn()` で `resolved.className` と `className` を合成する。
-- `data-liquid-glass="off"` と `prefers-reduced-transparency: reduce` 時に不透明へフォールバックすることを確認する。
+- `backdrop-filter` 非対応環境と `prefers-reduced-transparency: reduce` 時に不透明へフォールバックすることを確認する。
 ```
 
 ## コンポーネント一覧（AI 参照用）
@@ -91,7 +88,7 @@ AI ツールに直接渡せる静的インデックス [`/llms.txt`](/llms.txt) 
 | --- | --- |
 | オーバーレイ・メニュー | `dialog`、`alert-dialog`、`sheet`、`drawer`、`popover`、`dropdown-menu`、`context-menu`、`menubar`、`hover-card`、`navigation-menu`、`tooltip`、`command`、`toast` |
 | フォーム・操作 | `button`、`button-group`、`input`、`input-group`、`input-otp`、`textarea`、`select`、`native-select`、`combobox`、`checkbox`、`radio-group`、`switch`、`slider`、`toggle`、`toggle-group`、`calendar`、`field`、`label` |
-| レイアウト・表示 | `card`、`tabs`、`accordion`、`alert`、`badge`、`avatar`、`table`、`code-block`、`empty`、`item`、`kbd`、`progress`、`breadcrumb`、`pagination`、`sidebar`、`aspect-ratio`、`carousel`、`chart`、`collapsible`、`resizable`、`scroll-area`、`separator`、`skeleton`、`spinner`、`direction`、`liquid-glass` |
+| レイアウト・表示 | `card`、`tabs`、`accordion`、`alert`、`badge`、`avatar`、`table`、`code-block`、`empty`、`item`、`kbd`、`progress`、`breadcrumb`、`pagination`、`sidebar`、`aspect-ratio`、`carousel`、`chart`、`collapsible`、`resizable`、`scroll-area`、`separator`、`skeleton`、`spinner`、`direction`、`locale` |
 | AI・チャット | `bubble`、`message`、`message-scroller`、`attachment`、`marker`、`questionnaire`、`trace` |
 
 > ヒント：各コンポーネントページの上部にも「AI プロンプトをコピー」ボタンがあり、そのコンポーネント専用の簡潔なプロンプトを 1 クリックでコピーできます。

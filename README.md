@@ -38,19 +38,16 @@ import { cn } from "@asukacc/liquid-sc/utils"
 import { Button, Dialog } from "@asukacc/liquid-sc"
 ```
 
-用到 `Tooltip`、全局液态玻璃开关或组件内置多语言时，可以在应用根部包裹对应的 Provider：
+用到 `Tooltip` 或组件内置多语言时，可以在应用根部包裹对应的 Provider：
 
 ```tsx
-import { LiquidGlassProvider } from "@asukacc/liquid-sc/liquid-glass"
 import { LiquidLocaleProvider } from "@asukacc/liquid-sc/locale"
 import { TooltipProvider } from "@asukacc/liquid-sc/tooltip"
 
 export function App({ children }: { children: React.ReactNode }) {
   return (
     <LiquidLocaleProvider defaultLocale="auto" syncDocument>
-      <LiquidGlassProvider defaultMode="auto">
-        <TooltipProvider>{children}</TooltipProvider>
-      </LiquidGlassProvider>
+      <TooltipProvider>{children}</TooltipProvider>
     </LiquidLocaleProvider>
   )
 }
@@ -86,25 +83,6 @@ import { Input } from "@asukacc/liquid-sc/input"
 <DialogContent glass={false}>退回纯实底弹窗</DialogContent>
 ```
 
-### 全局开关（`LiquidGlassProvider` / `data-liquid-glass`）
-
-在应用根部包裹 `LiquidGlassProvider`（默认作用到 `<html>`，可穿透 Portal 影响弹窗与菜单），或直接设置 `data-liquid-glass="off" | "regular" | "clear" | "thick"`：
-
-```tsx
-import {
-  LiquidGlassProvider,
-  useLiquidGlass,
-} from "@asukacc/liquid-sc/liquid-glass"
-
-export function App({ children }: { children: React.ReactNode }) {
-  return (
-    <LiquidGlassProvider defaultMode="auto" storageKey="liquid-glass">
-      {children}
-    </LiquidGlassProvider>
-  )
-}
-```
-
 ### 工具类与 CSS 变量
 
 | 工具类 | 用在 |
@@ -126,7 +104,7 @@ export function App({ children }: { children: React.ReactNode }) {
 }
 ```
 
-浏览器不支持 `backdrop-filter`、系统开启“减少透明度”（`prefers-reduced-transparency: reduce`）或全局设置 `data-liquid-glass="off"` 时，所有玻璃层会自动退回为不透明实底。
+浏览器不支持 `backdrop-filter` 或系统开启“减少透明度”（`prefers-reduced-transparency: reduce`）时，所有玻璃层会自动退回为不透明实底。
 
 ## AI 辅助开发提示词
 

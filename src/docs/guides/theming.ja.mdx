@@ -38,11 +38,11 @@ description: CSS 変数で色、角丸、リキッドグラスの素材をカス
 | `--border`、`--input`、`--ring` | 枠線、入力欄の枠線、フォーカスリング。 |
 | `--radius` | 基本の角丸。`rounded-*` の段階はここから計算されます。 |
 
-## 共通の `glass` プロパティとグローバル切替
+## コンポーネント単位の共通 `glass` プロパティ
 
 <LiquidGlassShowcase />
 
-浮遊レイヤー、フォームコントロール、サーフェス系コンポーネントはすべて共通の `glass` プロパティ（`boolean | "regular" | "clear" | "thick"`）に対応しています。
+浮遊レイヤー、フォームコントロール、サーフェス系コンポーネントはそれぞれ既定のガラス設定を持ち、共通の `glass` プロパティ（`boolean | "regular" | "clear" | "thick"`）で個別に制御できます。
 
 - 浮遊レイヤー（`DialogContent`、`AlertDialogContent`、`SheetContent`、`DrawerContent`、`PopoverContent`、各種メニュー、`SelectContent`、`ComboboxContent`、`HoverCardContent`、`NavigationMenu`、`Toast`、`Button`）は既定で有効です。`glass={false}` で不透明なサーフェスに戻せます。
 - 通常は不透明なコンポーネント（`Card`、`TabsList`、`Badge`、`TooltipContent`、`Alert`、`Input`、`Textarea`、`Table`、`Accordion`、`Sidebar`、`Switch`、`Slider` など）は、`glass` または `"clear" | "regular" | "thick"` を渡すことで有効化できます。
@@ -52,21 +52,6 @@ description: CSS 変数で色、角丸、リキッドグラスの素材をカス
 <Card glass="clear">クリアなリキッドグラスカード</Card>
 <Input glass placeholder="検索…" />
 <DialogContent glass={false}>不透明なダイアログ</DialogContent>
-```
-
-アプリ全体（Portal を含む）で一括切替するには `LiquidGlassProvider` を使うか、`<html>` に `data-liquid-glass="off" | "regular" | "clear" | "thick"` を指定します。
-
-```tsx
-import {
-  LiquidGlassProvider,
-  useLiquidGlass,
-} from "@asukacc/liquid-sc/liquid-glass"
-
-export function App({ children }: { children: React.ReactNode }) {
-  return (
-    <LiquidGlassProvider defaultMode="auto">{children}</LiquidGlassProvider>
-  )
-}
 ```
 
 ## ガラスの変数
@@ -115,4 +100,4 @@ export function App({ children }: { children: React.ReactNode }) {
 
 ## フォールバック
 
-半透明のユーティリティ（`glass`、`glass-control`、`glass-input`、`glass-bar`）は、ブラウザが `backdrop-filter` に対応していない場合、「透明度を下げる」（`prefers-reduced-transparency: reduce`）が有効な場合、または `data-liquid-glass="off"` が指定されている場合、自動的に不透明な `--popover` または `--background` の色に戻ります。インタラクションのマイクロアニメーションも `prefers-reduced-motion: reduce` を尊重します。
+半透明のユーティリティ（`glass`、`glass-control`、`glass-input`、`glass-bar`）は、ブラウザが `backdrop-filter` に対応していない場合や「透明度を下げる」（`prefers-reduced-transparency: reduce`）が有効な場合、自動的に不透明な `--popover` または `--background` の色に戻ります。インタラクションのマイクロアニメーションも `prefers-reduced-motion: reduce` を尊重します。

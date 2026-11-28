@@ -14,10 +14,8 @@ import {
   CopyIcon,
   EyeIcon,
   ImageIcon,
-  SparklesIcon,
 } from "lucide-react"
 
-import { LiquidGlassProvider } from "@/components/ui/liquid-glass.tsx"
 import { useLocale } from "@/docs/locale.tsx"
 import {
   localizeCode,
@@ -26,7 +24,6 @@ import {
 } from "@/docs/localize-code.ts"
 import { packageName, toPackageImports } from "@/docs/parse.ts"
 import { highlightCode } from "@/lib/highlighter.tsx"
-import type { LiquidGlassMode } from "@/lib/liquid-glass.ts"
 import { cn } from "cn"
 
 const exampleLoaders = import.meta.glob("./examples/*.tsx") as Record<
@@ -95,7 +92,6 @@ export function ComponentPreview({
   )
   const [tab, setTab] = useState<"preview" | "code">("preview")
   const [wallpaper, setWallpaper] = useState(false)
-  const [localGlass, setLocalGlass] = useState<LiquidGlassMode>("auto")
   const [copied, setCopied] = useState(false)
   const previewRef = useRef<HTMLDivElement>(null)
   const { locale, t } = useLocale()
@@ -162,38 +158,20 @@ export function ComponentPreview({
 
         <div className="ms-auto flex flex-wrap items-center gap-1.5">
           {tab === "preview" ? (
-            <>
-              <button
-                type="button"
-                onClick={() => setWallpaper((value) => !value)}
-                title={t("Toggle wallpaper backdrop")}
-                className={cn(
-                  "inline-flex h-8 items-center gap-1.5 rounded-lg border px-2 text-xs font-medium liquid-press sm:h-7",
-                  wallpaper
-                    ? "border-primary/40 bg-primary/10 text-primary"
-                    : "bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
-                )}
-              >
-                <ImageIcon className="size-3.5" />
-                <span className="hidden sm:inline">{t("Wallpaper")}</span>
-              </button>
-              <div className="inline-flex h-8 items-center gap-1 rounded-lg border bg-background px-1.5 text-xs text-muted-foreground transition-colors sm:h-7">
-                <SparklesIcon className="size-3 shrink-0 text-primary" />
-                <select
-                  value={localGlass}
-                  aria-label={t("Preview glass mode")}
-                  onChange={(event) =>
-                    setLocalGlass(event.target.value as LiquidGlassMode)
-                  }
-                  className="max-w-[6.5rem] truncate bg-transparent text-xs font-medium text-foreground outline-none sm:max-w-none"
-                >
-                  <option value="auto">{t("Glass: Auto")}</option>
-                  <option value="clear">{t("Glass: Clear")}</option>
-                  <option value="thick">{t("Glass: Thick")}</option>
-                  <option value="off">{t("Glass: Off")}</option>
-                </select>
-              </div>
-            </>
+            <button
+              type="button"
+              onClick={() => setWallpaper((value) => !value)}
+              title={t("Toggle wallpaper backdrop")}
+              className={cn(
+                "inline-flex h-8 items-center gap-1.5 rounded-lg border px-2 text-xs font-medium liquid-press sm:h-7",
+                wallpaper
+                  ? "border-primary/40 bg-primary/10 text-primary"
+                  : "bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
+              )}
+            >
+              <ImageIcon className="size-3.5" />
+              <span className="hidden sm:inline">{t("Wallpaper")}</span>
+            </button>
           ) : null}
 
           {!hideCode && displaySource ? (
@@ -224,43 +202,41 @@ export function ComponentPreview({
       </div>
 
       {tab === "preview" ? (
-        <LiquidGlassProvider scope="local" mode={localGlass}>
-          <div
-            key="preview"
-            ref={previewRef}
-            dir={direction}
-            className={cn(
-              "flex min-h-48 overflow-x-auto overscroll-x-contain p-4 transition-colors duration-300 liquid-enter sm:min-h-52 sm:p-8",
-              wallpaper ? WALLPAPER_BACKDROP_CLASS : GRID_BACKDROP_CLASS,
-              align === "start"
-                ? "h-auto items-start justify-start"
-                : "items-center justify-center"
-            )}
-          >
-            {missing ? (
-              <p className="max-w-md text-center text-sm text-muted-foreground">
-                {t(
-                  "This example uses extra packages that are not part of the local component library. Open the code tab to read the upstream source."
-                )}
-              </p>
-            ) : Example ? (
-              <ExampleBoundary
-                key={name}
-                fallback={
-                  <p className="max-w-md text-center text-sm text-muted-foreground">
-                    {t("This example could not be rendered.")}
-                  </p>
-                }
-              >
-                <Example />
-              </ExampleBoundary>
-            ) : (
-              <p className="text-sm text-muted-foreground">
-                {t("Loading preview…")}
-              </p>
-            )}
-          </div>
-        </LiquidGlassProvider>
+        <div
+          key="preview"
+          ref={previewRef}
+          dir={direction}
+          className={cn(
+            "flex min-h-48 overflow-x-auto overscroll-x-contain p-4 transition-colors duration-300 liquid-enter sm:min-h-52 sm:p-8",
+            wallpaper ? WALLPAPER_BACKDROP_CLASS : GRID_BACKDROP_CLASS,
+            align === "start"
+              ? "h-auto items-start justify-start"
+              : "items-center justify-center"
+          )}
+        >
+          {missing ? (
+            <p className="max-w-md text-center text-sm text-muted-foreground">
+              {t(
+                "This example uses extra packages that are not part of the local component library. Open the code tab to read the upstream source."
+              )}
+            </p>
+          ) : Example ? (
+            <ExampleBoundary
+              key={name}
+              fallback={
+                <p className="max-w-md text-center text-sm text-muted-foreground">
+                  {t("This example could not be rendered.")}
+                </p>
+              }
+            >
+              <Example />
+            </ExampleBoundary>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              {t("Loading preview…")}
+            </p>
+          )}
+        </div>
       ) : (
         <div key="code" className="liquid-enter">
           <CodeBlock

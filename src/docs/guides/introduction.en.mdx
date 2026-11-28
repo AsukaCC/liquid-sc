@@ -10,7 +10,7 @@ description: shadcn/ui components on Base UI, packaged for npm, with a restraine
 ## What is different from shadcn/ui
 
 - **Installed from npm:** run `npm install @asukacc/liquid-sc` and import from `@asukacc/liquid-sc/button`. Fixes and new components arrive with a version bump.
-- **Toggleable Apple Liquid Glass:** floating layers enable liquid glass by default while cards, inputs and tables stay solid; every surface component accepts a unified `glass?: boolean | "regular" | "clear" | "thick"` prop plus global switching via `LiquidGlassProvider`.
+- **Toggleable Apple Liquid Glass:** floating layers enable liquid glass by default while cards, inputs and tables stay solid; every surface component accepts a unified `glass?: boolean | "regular" | "clear" | "thick"` prop to override its default.
 - **Apple-style details:** a system blue accent, `0.75rem` corners, curved Fresnel specular rims, the system font stack and soft layered shadows.
 - **Same API:** props, variants and composition match the shadcn/ui Base UI documentation, so existing examples work unchanged.
 - **Accessible fallbacks:** glass layers turn opaque when the browser has no `backdrop-filter` support or when the user turns on Reduce Transparency.

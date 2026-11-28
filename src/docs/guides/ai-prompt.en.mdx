@@ -22,7 +22,6 @@ This project uses `@asukacc/liquid-sc` (React 19 + Tailwind CSS v4 + Base UI). F
   `@import "@asukacc/liquid-sc/styles.css";`
 - Always import components from `@asukacc/liquid-sc/<component-slug>` (or root `@asukacc/liquid-sc`), never `@/components/ui/*`.
 - Import utilities from `@asukacc/liquid-sc/utils` (`cn`, `resolveLiquidGlass`, `liquidGlassClassName`).
-- Import global glass provider from `@asukacc/liquid-sc/liquid-glass` (`LiquidGlassProvider`, `useLiquidGlass`).
 - Import built-in component i18n provider from `@asukacc/liquid-sc/locale` (`LiquidLocaleProvider`, `useLiquidLocale`; supports `defaultLocale="auto"` browser detection across 9 locales with automatic RTL and `messages` overrides for `Toast`, `Alert`, `Dialog`, `Pagination`, `CommandDialog`, `Sidebar`, `Calendar`, `CodeBlockCopyButton`, etc.).
 - Ensure `TooltipProvider` wraps the app root when using `Tooltip` or `Sidebar`.
 
@@ -43,9 +42,7 @@ All floating layers, form controls and surface components accept:
 ### Default Behavior
 - Default ON (`glass={true}`): `Button`, `DialogContent`, `AlertDialogContent`, `SheetContent`, `DrawerContent`, `PopoverContent`, `DropdownMenuContent`, `ContextMenuContent`, `MenubarContent`, `SelectContent`, `ComboboxContent`, `HoverCardContent`, `NavigationMenu`, `Toast`, `CommandDialog`.
 - Default OFF (opt-in via `glass`): `Card`, `TabsList`, `Badge`, `TooltipContent`, `Alert`, `Toggle`, `ToggleGroup`, `Switch`, `Slider`, `Command`, `Sidebar`, `Input`, `Textarea`, `InputGroup`, `InputOTPSlot`, `NativeSelect`, `SelectTrigger`, `ButtonGroup`, `Accordion`, `Table`, `Calendar`, `Checkbox`, `RadioGroupItem`, `Progress`, `CodeBlock`, `Empty`, `Item`, `Kbd`, `BubbleContent`, `Attachment`, `PaginationContent`, `BreadcrumbList`, `AvatarFallback`.
-
-### Global Switch
-- Wrap the app root in `<LiquidGlassProvider defaultMode="auto" storageKey="liquid-glass">` and call `useLiquidGlass()` to switch between `"auto" | "off" | "regular" | "clear" | "thick"` (applied to `<html>` so portals inherit it).
+- Liquid glass is controlled strictly per component via built-in defaults and the `glass` prop (no global provider).
 
 ## 4. Visual & Accessibility Constraints
 - Use semantic Tailwind color tokens (`bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-primary`) and `--glass-*` variables only. Never hardcode colors.
@@ -59,7 +56,7 @@ All floating layers, form controls and surface components accept:
 
 ```markdown title="prompt-dashboard.md"
 Build an Apple macOS-inspired settings & control center page using `@asukacc/liquid-sc`:
-- Sticky header using the `glass-bar` utility with theme toggle and a `useLiquidGlass()` mode selector.
+- Sticky header using the `glass-bar` utility with theme toggle and language switcher.
 - Navigation using `<Sidebar glass="thick">`.
 - Main panels using `<Card glass="clear">` containing `<TabsList glass>`, `<Input glass>`, `<Switch glass>`, and `<Slider glass>`.
 - Dialog actions using `<Dialog>` with `<DialogTrigger render={<Button variant="outline" />}>` (Base UI `render` prop, never `asChild`).
@@ -82,7 +79,7 @@ Migrate this file from Radix-based shadcn/ui to `@asukacc/liquid-sc`:
 Create a custom floating toolbar component using `resolveLiquidGlass` and `LiquidGlassProps` from `@asukacc/liquid-sc/utils`:
 - Accept `glass?: boolean | "regular" | "clear" | "thick"` defaulting to `glass = true` and `surface: "bar"`.
 - Apply `data-glass={resolved.dataGlass}` and merge `resolved.className` with `className` via `cn()`.
-- Ensure graceful opaque fallbacks under `data-liquid-glass="off"` and `prefers-reduced-transparency: reduce`.
+- Ensure graceful opaque fallbacks when `backdrop-filter` is unsupported or `prefers-reduced-transparency: reduce` is enabled.
 ```
 
 ## Component entry index (for AI lookup)
@@ -91,7 +88,7 @@ Create a custom floating toolbar component using `resolveLiquidGlass` and `Liqui
 | --- | --- |
 | Overlays & Menus | `dialog`, `alert-dialog`, `sheet`, `drawer`, `popover`, `dropdown-menu`, `context-menu`, `menubar`, `hover-card`, `navigation-menu`, `tooltip`, `command`, `toast` |
 | Forms & Controls | `button`, `button-group`, `input`, `input-group`, `input-otp`, `textarea`, `select`, `native-select`, `combobox`, `checkbox`, `radio-group`, `switch`, `slider`, `toggle`, `toggle-group`, `calendar`, `field`, `label` |
-| Layout & Display | `card`, `tabs`, `accordion`, `alert`, `badge`, `avatar`, `table`, `code-block`, `empty`, `item`, `kbd`, `progress`, `breadcrumb`, `pagination`, `sidebar`, `aspect-ratio`, `carousel`, `chart`, `collapsible`, `resizable`, `scroll-area`, `separator`, `skeleton`, `spinner`, `direction`, `liquid-glass` |
+| Layout & Display | `card`, `tabs`, `accordion`, `alert`, `badge`, `avatar`, `table`, `code-block`, `empty`, `item`, `kbd`, `progress`, `breadcrumb`, `pagination`, `sidebar`, `aspect-ratio`, `carousel`, `chart`, `collapsible`, `resizable`, `scroll-area`, `separator`, `skeleton`, `spinner`, `direction`, `locale` |
 | AI & Chat | `bubble`, `message`, `message-scroller`, `attachment`, `marker`, `questionnaire`, `trace` |
 
 > Tip: Every component page also includes a "Copy AI Prompt" button in its header to copy a compact prompt tailored specifically for that component.

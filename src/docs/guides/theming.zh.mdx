@@ -38,11 +38,11 @@ description: 用 CSS 变量自定义颜色、圆角和液态玻璃材质。
 | `--border`、`--input`、`--ring` | 边框、输入框边框和焦点环。 |
 | `--radius` | 基础圆角，`rounded-*` 系列由它推算。 |
 
-## 通用 `glass` 属性与全局开关
+## 组件级通用 `glass` 属性
 
 <LiquidGlassShowcase />
 
-所有悬浮层、表单与表面组件都支持统一的 `glass` 属性（`boolean | "regular" | "clear" | "thick"`）：
+所有悬浮层、表单与表面组件都内置默认玻璃策略，并支持统一的 `glass` 属性（`boolean | "regular" | "clear" | "thick"`）：
 
 - 悬浮层组件（`DialogContent`、`AlertDialogContent`、`SheetContent`、`DrawerContent`、`PopoverContent`、各类菜单、`SelectContent`、`ComboboxContent`、`HoverCardContent`、`NavigationMenu`、`Toast`、`Button`）默认开启，传入 `glass={false}` 可关闭并退回实底。
 - 实底组件（`Card`、`TabsList`、`Badge`、`TooltipContent`、`Alert`、`Input`、`Textarea`、`Table`、`Accordion`、`Sidebar`、`Switch`、`Slider` 等）默认实底，传入 `glass` 或指定 `"clear" | "regular" | "thick"` 按需开启。
@@ -52,21 +52,6 @@ description: 用 CSS 变量自定义颜色、圆角和液态玻璃材质。
 <Card glass="clear">高通透液态玻璃卡片</Card>
 <Input glass placeholder="搜索…" />
 <DialogContent glass={false}>纯实底对话框</DialogContent>
-```
-
-如需一键控制全局液态玻璃开关，可以使用 `LiquidGlassProvider`（默认作用到 `<html>`，可穿透 Portal 生效）或直接设置 `data-liquid-glass="off" | "regular" | "clear" | "thick"`：
-
-```tsx
-import {
-  LiquidGlassProvider,
-  useLiquidGlass,
-} from "@asukacc/liquid-sc/liquid-glass"
-
-export function App({ children }: { children: React.ReactNode }) {
-  return (
-    <LiquidGlassProvider defaultMode="auto">{children}</LiquidGlassProvider>
-  )
-}
 ```
 
 ## 玻璃变量
@@ -115,4 +100,4 @@ export function App({ children }: { children: React.ReactNode }) {
 
 ## 退回
 
-半透明的工具类（`glass`、`glass-control`、`glass-input` 和 `glass-bar`）在浏览器不支持 `backdrop-filter`、用户开启“减少透明度”（`prefers-reduced-transparency: reduce`）或设置 `data-liquid-glass="off"` 时，会自动退回为不透明的 `--popover` 或 `--background` 颜色。交互微弹性动画也会尊重 `prefers-reduced-motion: reduce`。
+半透明的工具类（`glass`、`glass-control`、`glass-input` 和 `glass-bar`）在浏览器不支持 `backdrop-filter` 或用户开启“减少透明度”（`prefers-reduced-transparency: reduce`）时，会自动退回为不透明的 `--popover` 或 `--background` 颜色。交互微弹性动画也会尊重 `prefers-reduced-motion: reduce`。

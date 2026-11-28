@@ -184,21 +184,6 @@
 }
 
 /*
- * Global Liquid Glass density overrides via [data-liquid-glass].
- * Inherited by all glass descendants unless overridden by an explicit variant class.
- */
-[data-liquid-glass="clear"] {
-    --glass-fill: var(--glass-fill-clear);
-    --glass-blur: var(--glass-blur-clear);
-    --glass-saturate: var(--glass-saturate-clear);
-}
-
-[data-liquid-glass="thick"] {
-    --glass-fill: var(--glass-fill-strong);
-    --glass-blur: var(--glass-blur-thick);
-}
-
-/*
  * Apple Liquid Glass materials.
  * Every surface starts from an opaque fallback and upgrades to multi-layered
  * backdrop filtration, Fresnel specular rim highlights, and caustic depth
@@ -436,52 +421,6 @@
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
     }
-}
-
-/*
- * Global kill-switch: setting data-liquid-glass="off" on <html> or any
- * container disables liquid glass across all descendants and restores crisp
- * opaque surfaces.
- */
-[data-liquid-glass="off"] .glass {
-    background-color: var(--popover);
-    background-image: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    --tw-inset-shadow: 0 0 #0000;
-    --tw-ring-shadow: 0 0 0 1px var(--border);
-}
-
-[data-liquid-glass="off"] .glass-control {
-    background-color: var(--background);
-    background-image: none;
-    border-color: var(--border);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    --tw-inset-shadow: 0 0 #0000;
-    --tw-shadow: 0 0 #0000;
-}
-
-[data-liquid-glass="off"] .glass-sheen {
-    background-image: none;
-    --tw-inset-shadow: 0 0 #0000;
-}
-
-[data-liquid-glass="off"] .glass-input {
-    background-color: var(--background);
-    background-image: none;
-    border-color: var(--input);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    --tw-inset-shadow: 0 0 #0000;
-}
-
-[data-liquid-glass="off"] .glass-bar {
-    background-color: var(--background);
-    background-image: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    --tw-inset-shadow: 0 0 #0000;
 }
 
 /*

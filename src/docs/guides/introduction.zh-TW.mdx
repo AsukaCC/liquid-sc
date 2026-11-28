@@ -10,7 +10,7 @@ description: 基於 Base UI 的 shadcn/ui 元件，打包成 npm 套件，並內
 ## 與 shadcn/ui 的差異
 
 - **從 npm 安裝：** 執行 `npm install @asukacc/liquid-sc`，直接從 `@asukacc/liquid-sc/button` 匯入。
-- **可控的蘋果液態玻璃：** 懸浮層預設開啟，卡片、輸入框與表格預設實底，全部支援統一的 `glass?: boolean | "regular" | "clear" | "thick"` 屬性與 `LiquidGlassProvider` 全域開關。
+- **可控的蘋果液態玻璃：** 懸浮層預設開啟，卡片、輸入框與表格預設實底，全部支援元件級統一的 `glass?: boolean | "regular" | "clear" | "thick"` 屬性按需切換。
 - **內建多語系與 RTL：** 透過 `LiquidLocaleProvider` 自動偵測瀏覽器偏好語言，支援 9 種語系與阿拉伯文 RTL，並同步 `Dialog`、`Pagination`、`Toast`、`Sidebar`、`Calendar` 等元件內建文案。
 - **無障礙退回：** 不支援 `backdrop-filter` 或開啟「減少透明度」時，自動退回純實底。
 

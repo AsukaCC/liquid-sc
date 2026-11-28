@@ -15,11 +15,11 @@ Todos los colores usan variables CSS semánticas definidas en `:root` (claro) y 
 }
 ```
 
-## Propiedad unificada `glass` y control global
+## Propiedad `glass` por componente
 
 <LiquidGlassShowcase />
 
-Todos los componentes flotantes, de formulario y de superficie admiten `glass?: boolean | "regular" | "clear" | "thick"`:
+Cada componente flotante, de formulario y de superficie tiene un valor integrado por defecto y admite `glass?: boolean | "regular" | "clear" | "thick"`:
 
 ```tsx
 <Card glass>Tarjeta Liquid Glass</Card>
@@ -27,8 +27,6 @@ Todos los componentes flotantes, de formulario y de superficie admiten `glass?: 
 <Input glass placeholder="Buscar…" />
 <DialogContent glass={false}>Diálogo sólido</DialogContent>
 ```
-
-Usa `LiquidGlassProvider` o `<html data-liquid-glass="off | clear | thick | regular">` para controlar el modo globalmente, incluidos los portales.
 
 ```tsx
 <div className="glass glass-clear rounded-2xl p-4">Panel flotante</div>

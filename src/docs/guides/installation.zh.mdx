@@ -62,11 +62,10 @@ import { useIsMobile } from "@asukacc/liquid-sc/hooks/use-mobile"
 
 ## Provider
 
-用到 `Tooltip` / `Sidebar`、全局液态玻璃开关或组件内置多语言时，在应用根部包裹对应的 Provider：
+用到 `Tooltip` / `Sidebar` 或组件内置多语言时，在应用根部包裹对应的 Provider：
 
 ```tsx title="src/main.tsx"
 import { createRoot } from "react-dom/client"
-import { LiquidGlassProvider } from "@asukacc/liquid-sc/liquid-glass"
 import { LiquidLocaleProvider } from "@asukacc/liquid-sc/locale"
 import { TooltipProvider } from "@asukacc/liquid-sc/tooltip"
 
@@ -75,11 +74,9 @@ import "./index.css"
 
 createRoot(document.getElementById("root")!).render(
   <LiquidLocaleProvider defaultLocale="auto" syncDocument>
-    <LiquidGlassProvider defaultMode="auto">
-      <TooltipProvider>
-        <App />
-      </TooltipProvider>
-    </LiquidGlassProvider>
+    <TooltipProvider>
+      <App />
+    </TooltipProvider>
   </LiquidLocaleProvider>
 )
 ```

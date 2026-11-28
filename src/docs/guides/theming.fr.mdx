@@ -15,11 +15,11 @@ Toutes les couleurs utilisent des variables CSS sémantiques définies dans `:ro
 }
 ```
 
-## Prop unifiée `glass` et contrôle global
+## Prop `glass` par composant
 
 <LiquidGlassShowcase />
 
-Tous les composants flottants, de formulaire et de surface prennent en charge `glass?: boolean | "regular" | "clear" | "thick"` :
+Chaque composant flottant, de formulaire et de surface possède sa valeur par défaut intégrée et prend en charge `glass?: boolean | "regular" | "clear" | "thick"` :
 
 ```tsx
 <Card glass>Carte Liquid Glass</Card>
@@ -27,8 +27,6 @@ Tous les composants flottants, de formulaire et de surface prennent en charge `g
 <Input glass placeholder="Rechercher…" />
 <DialogContent glass={false}>Boîte de dialogue opaque</DialogContent>
 ```
-
-Utilisez `LiquidGlassProvider` ou `<html data-liquid-glass="off | clear | thick | regular">` pour piloter l'effet globalement, portails inclus.
 
 ```tsx
 <div className="glass glass-clear rounded-2xl p-4">Panneau flottant</div>

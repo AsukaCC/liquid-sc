@@ -15,11 +15,11 @@ description: 使用 CSS 變數與通用 glass 屬性自訂色彩、圓角與蘋�
 }
 ```
 
-## 通用 `glass` 屬性與全域開關
+## 元件級通用 `glass` 屬性
 
 <LiquidGlassShowcase />
 
-所有懸浮層、表單與表面元件皆支援 `glass?: boolean | "regular" | "clear" | "thick"`：
+所有懸浮層、表單與表面元件皆內建預設玻璃策略，並支援 `glass?: boolean | "regular" | "clear" | "thick"`：
 
 ```tsx
 <Card glass>液態玻璃卡片</Card>
@@ -27,8 +27,6 @@ description: 使用 CSS 變數與通用 glass 屬性自訂色彩、圓角與蘋�
 <Input glass placeholder="搜尋…" />
 <DialogContent glass={false}>純實底對話框</DialogContent>
 ```
-
-透過 `LiquidGlassProvider` 或 `<html data-liquid-glass="off | clear | thick | regular">` 即可一鍵切換全域效果（穿透 Portal）。
 
 ## 玻璃工具類
 

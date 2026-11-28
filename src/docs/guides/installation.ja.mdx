@@ -62,11 +62,10 @@ import { useIsMobile } from "@asukacc/liquid-sc/hooks/use-mobile"
 
 ## Provider
 
-コンポーネント内蔵の 9 言語対応（`defaultLocale="auto"` によるブラウザ言語自動検出と RTL 対応）、グローバルのリキッドグラス切替、および `Tooltip` / `Sidebar` を使う場合は、アプリのルートを各 Provider で囲みます。
+コンポーネント内蔵の 9 言語対応（`defaultLocale="auto"` によるブラウザ言語自動検出と RTL 対応）および `Tooltip` / `Sidebar` を使う場合は、アプリのルートを各 Provider で囲みます。
 
 ```tsx title="src/main.tsx"
 import { createRoot } from "react-dom/client"
-import { LiquidGlassProvider } from "@asukacc/liquid-sc/liquid-glass"
 import { LiquidLocaleProvider } from "@asukacc/liquid-sc/locale"
 import { TooltipProvider } from "@asukacc/liquid-sc/tooltip"
 
@@ -75,11 +74,9 @@ import "./index.css"
 
 createRoot(document.getElementById("root")!).render(
   <LiquidLocaleProvider defaultLocale="auto" syncDocument>
-    <LiquidGlassProvider defaultMode="auto">
-      <TooltipProvider>
-        <App />
-      </TooltipProvider>
-    </LiquidGlassProvider>
+    <TooltipProvider>
+      <App />
+    </TooltipProvider>
   </LiquidLocaleProvider>
 )
 ```

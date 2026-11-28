@@ -396,8 +396,8 @@ export function buildComponentAiPrompt(
           ? "- 此元件為結構／輔助元件，可與支援 `glass` 屬性的容器元件組合使用。"
           : "- 该组件为结构/辅助组件，可与支持 `glass` 属性的容器组件组合使用。",
       isTW
-        ? `- 全域 Provider：可用 \`LiquidGlassProvider\`（\`${packageName}/liquid-glass\`）控制全域玻璃，用 \`LiquidLocaleProvider\`（\`${packageName}/locale\`，支援瀏覽器自動偵測 9 種語言與 RTL）同步元件與通知多語系。`
-        : `- 全局开关：可用 \`LiquidGlassProvider\`（来自 \`${packageName}/liquid-glass\`）控制全局液态玻璃；可用 \`LiquidLocaleProvider\`（来自 \`${packageName}/locale\`，默认按浏览器语言自动匹配 9 种语言与 RTL）统一同步组件及通知内置多语言。`,
+        ? `- 多語系 Provider：可用 \`LiquidLocaleProvider\`（\`${packageName}/locale\`，支援瀏覽器自動偵測 9 種語言與 RTL）同步元件與通知多語系。`
+        : `- 多语言 Provider：可用 \`LiquidLocaleProvider\`（来自 \`${packageName}/locale\`，默认按浏览器语言自动匹配 9 种语言与 RTL）统一同步组件及通知内置多语言。`,
     ].join("\n")
   }
 
@@ -411,7 +411,7 @@ export function buildComponentAiPrompt(
       glass
         ? `- リキッドグラス属性：\`${targets}\` は \`glass?: boolean | "regular" | "clear" | "thick"\` に対応しています（既定：${glass.defaultGlass ? `有効 "${glass.defaultVariant}"、\`glass={false}\` で不透明に戻せます` : '無効、`glass` または `glass="clear" | "regular" | "thick"` で有効化できます'}）。`
         : "- このコンポーネントは構造・補助用です。`glass` 対応コンポーネントと組み合わせて使用してください。",
-      `- グローバル切替：\`${packageName}/liquid-glass\` の \`LiquidGlassProvider\` と \`${packageName}/locale\` の \`LiquidLocaleProvider\` でガラス効果と内蔵多言語を一括制御できます。`,
+      `- 多言語 Provider：\`${packageName}/locale\` の \`LiquidLocaleProvider\` で内蔵多言語と RTL を一括制御できます。`,
     ].join("\n")
   }
 
@@ -424,6 +424,6 @@ export function buildComponentAiPrompt(
     glass
       ? `- Liquid Glass prop: \`${targets}\` accept \`glass?: boolean | "regular" | "clear" | "thick"\` (default: ${glass.defaultGlass ? `enabled as "${glass.defaultVariant}"; pass \`glass={false}\` for solid fallback` : 'disabled; pass `glass` or `glass="clear" | "regular" | "thick"` to opt in'}).`
       : "- This is a structural/helper component; compose it with glass-capable surfaces as needed.",
-    `- Global providers: wrap root in \`LiquidGlassProvider\` (\`${packageName}/liquid-glass\`) for global glass toggling and \`LiquidLocaleProvider\` (\`${packageName}/locale\`) for built-in multi-language component labels.`,
+    `- Locale provider: wrap root in \`LiquidLocaleProvider\` (\`${packageName}/locale\`) for built-in 9-language labels and RTL.`,
   ].join("\n")
 }

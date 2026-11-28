@@ -4,8 +4,6 @@ export type LiquidGlassVariant = "regular" | "clear" | "thick"
 
 export type LiquidGlassProp = boolean | LiquidGlassVariant
 
-export type LiquidGlassMode = "auto" | "off" | LiquidGlassVariant
-
 export type LiquidGlassSurface =
   | "surface"
   | "control"

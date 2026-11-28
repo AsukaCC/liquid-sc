@@ -1767,7 +1767,6 @@ export function LiquidGlassShowcase() {
 import { Button } from "${packageName}/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "${packageName}/card"
 import { Input } from "${packageName}/input"
-import { LiquidGlassProvider } from "${packageName}/liquid-glass"
 import { LiquidLocaleProvider } from "${packageName}/locale"
 import { Slider } from "${packageName}/slider"
 import { Switch } from "${packageName}/switch"
@@ -1776,32 +1775,30 @@ import { Tabs, TabsList, TabsTrigger } from "${packageName}/tabs"
 export function ControlCenterDemo() {
   return (
     <LiquidLocaleProvider locale="${locale}">
-      <LiquidGlassProvider defaultMode="auto">
-        <Card${attr} className="w-full max-w-md">
-          <CardHeader>
-            <CardTitle>${copy.controlCenter}</CardTitle>
-            <CardDescription>${copy.subtitle}</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-4">
-            <Tabs defaultValue="one">
-              <TabsList${attr} className="w-full">
-                <TabsTrigger value="one">${copy.tabOne}</TabsTrigger>
-                <TabsTrigger value="two">${copy.tabTwo}</TabsTrigger>
-              </TabsList>
-            </Tabs>
-            <Input${attr} placeholder="${copy.search}" />
-            <div className="flex items-center justify-between">
-              <span>${copy.wifi}</span>
-              <Switch${attr} defaultChecked />
-            </div>
-            <Slider${attr} defaultValue={[76]} />
-            <div className="flex items-center justify-between">
-              <Badge${attr} variant="secondary">${localizedDensityLabel(glass, copy)}</Badge>
-              <Button${attr} size="sm">${copy.action}</Button>
-            </div>
-          </CardContent>
-        </Card>
-      </LiquidGlassProvider>
+      <Card${attr} className="w-full max-w-md">
+        <CardHeader>
+          <CardTitle>${copy.controlCenter}</CardTitle>
+          <CardDescription>${copy.subtitle}</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-4">
+          <Tabs defaultValue="one">
+            <TabsList${attr} className="w-full">
+              <TabsTrigger value="one">${copy.tabOne}</TabsTrigger>
+              <TabsTrigger value="two">${copy.tabTwo}</TabsTrigger>
+            </TabsList>
+          </Tabs>
+          <Input${attr} placeholder="${copy.search}" />
+          <div className="flex items-center justify-between">
+            <span>${copy.wifi}</span>
+            <Switch${attr} defaultChecked />
+          </div>
+          <Slider${attr} defaultValue={[76]} />
+          <div className="flex items-center justify-between">
+            <Badge${attr} variant="secondary">${localizedDensityLabel(glass, copy)}</Badge>
+            <Button${attr} size="sm">${copy.action}</Button>
+          </div>
+        </CardContent>
+      </Card>
     </LiquidLocaleProvider>
   )
 }`

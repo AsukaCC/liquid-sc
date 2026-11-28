@@ -10,7 +10,7 @@ description: 基于 Base UI 的 shadcn/ui 组件，打包成 npm 库，并加上
 ## 和 shadcn/ui 的区别
 
 - **从 npm 安装：** 运行 `npm install @asukacc/liquid-sc`，再从 `@asukacc/liquid-sc/button` 导入。修复和新组件随版本更新发布。
-- **可控的苹果液态玻璃：** 悬浮层默认开启液态玻璃，卡片、输入框、表格等实底组件默认保持实底，且统一支持 `glass?: boolean | "regular" | "clear" | "thick"` 属性与 `LiquidGlassProvider` 全局开关。
+- **可控的苹果液态玻璃：** 悬浮层组件默认内置开启液态玻璃，卡片、输入框、表格等实底组件默认保持实底，且统一支持组件级 `glass?: boolean | "regular" | "clear" | "thick"` 属性按需切换。
 - **苹果风格的细节：** 系统蓝强调色、`0.75rem` 圆角、曲面菲涅尔高光边、系统字体和柔和的层叠阴影。
 - **API 不变：** 属性、变体和组合方式与 shadcn/ui 的 Base UI 文档一致，现有示例可以直接使用。
 - **无障碍退回：** 浏览器不支持 `backdrop-filter`，或用户开启“减少透明度”时，玻璃层会变成不透明。

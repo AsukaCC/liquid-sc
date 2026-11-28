@@ -12,8 +12,7 @@ description: قواعد وقوالب أوامر لمساعدي البرمجة م
 
 - استورد المكونات دائمًا من `@asukacc/liquid-sc/<slug>` (أو `@asukacc/liquid-sc`) وأضف `@import "@asukacc/liquid-sc/styles.css";` في ملف CSS العام.
 - مبني على `@base-ui/react` (وليس Radix UI). استخدم `render={<Button />}` بدلاً من `asChild` لتخصيص المشغلات.
-- خاصية الزجاج السائل الموحدة: `glass?: boolean | "regular" | "clear" | "thick"`. الطبقات العائمة مفعّلة افتراضيًا (`glass={false}` للتعطيل)، بينما البطاقات والحقول والجداول معتمة افتراضيًا (مرّر `glass` للتفعيل).
-- التحكم العام بالزجاج: `LiquidGlassProvider` من `@asukacc/liquid-sc/liquid-glass`.
+- خاصية الزجاج السائل الموحدة (على مستوى المكون): `glass?: boolean | "regular" | "clear" | "thick"`. الطبقات العائمة مفعّلة افتراضيًا (`glass={false}` للتعطيل)، بينما البطاقات والحقول والجداول معتمة افتراضيًا (مرّر `glass` للتفعيل) دون مفتاح عام.
 - التدويل العام والإشعارات: `LiquidLocaleProvider` من `@asukacc/liquid-sc/locale` (`defaultLocale="auto"` يكتشف تلقائيًا 9 لغات مع دعم RTL ونصوص `Toast`/`Dialog`/`Pagination`).
 - استخدم متغيرات الألوان الدلالية ومتغيرات `--glass-*` فقط.
 ```

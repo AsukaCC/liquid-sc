@@ -10,7 +10,7 @@ description: Composants shadcn/ui basés sur Base UI distribués en paquet npm a
 ## Points forts
 
 - **Prêt pour npm :** lancez `npm install @asukacc/liquid-sc` puis importez depuis `@asukacc/liquid-sc/button`.
-- **Apple Liquid Glass commutable :** activé par défaut sur les couches flottantes, tandis que cartes, champs et tableaux restent opaques ; tous les composants de surface acceptent `glass?: boolean | "regular" | "clear" | "thick"` et le contrôle global `LiquidGlassProvider`.
+- **Apple Liquid Glass commutable :** activé par défaut sur les couches flottantes, tandis que cartes, champs et tableaux restent opaques ; chaque composant de surface accepte la prop `glass?: boolean | "regular" | "clear" | "thick"`.
 - **Détection automatique et 9 langues :** `LiquidLocaleProvider` détecte `navigator.languages` automatiquement et synchronise les libellés intégrés et le RTL dans `Toast`, `Dialog`, `Pagination`, `Sidebar`, `Calendar`, etc.
 - **Repli accessible :** bascule automatiquement vers un fond opaque sans `backdrop-filter` ou lorsque la transparence réduite est activée.
 

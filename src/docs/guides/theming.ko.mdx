@@ -15,11 +15,11 @@ description: CSS 변수와 공통 glass 속성으로 색상, 모서리, Apple �
 }
 ```
 
-## 공통 `glass` 속성 및 전역 전환
+## 컴포넌트 단위 공통 `glass` 속성
 
 <LiquidGlassShowcase />
 
-모든 오버레이·폼·서피스 컴포넌트는 `glass?: boolean | "regular" | "clear" | "thick"` 속성을 지원합니다:
+모든 오버레이·폼·서피스 컴포넌트는 기본 글래스 설정을 내장하며 `glass?: boolean | "regular" | "clear" | "thick"` 속성을 지원합니다:
 
 ```tsx
 <Card glass>리퀴드 글래스 카드</Card>
@@ -27,8 +27,6 @@ description: CSS 변수와 공통 glass 속성으로 색상, 모서리, Apple �
 <Input glass placeholder="검색…" />
 <DialogContent glass={false}>불투명 대화상자</DialogContent>
 ```
-
-`LiquidGlassProvider` 또는 `<html data-liquid-glass="off | clear | thick | regular">`로 포털을 포함해 전역으로 제어할 수 있습니다.
 
 ```tsx
 <div className="glass glass-clear rounded-2xl p-4">플로팅 패널</div>

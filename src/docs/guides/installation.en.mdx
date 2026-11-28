@@ -62,11 +62,10 @@ import { useIsMobile } from "@asukacc/liquid-sc/hooks/use-mobile"
 
 ## Providers
 
-Wrap your app once with `LiquidLocaleProvider` (9 built-in locales with `"auto"` browser detection and RTL), `LiquidGlassProvider` (global glass switch), and `TooltipProvider` (required for `Tooltip` and `Sidebar`):
+Wrap your app once with `LiquidLocaleProvider` (9 built-in locales with `"auto"` browser detection and RTL) and `TooltipProvider` (required for `Tooltip` and `Sidebar`):
 
 ```tsx title="src/main.tsx"
 import { createRoot } from "react-dom/client"
-import { LiquidGlassProvider } from "@asukacc/liquid-sc/liquid-glass"
 import { LiquidLocaleProvider } from "@asukacc/liquid-sc/locale"
 import { TooltipProvider } from "@asukacc/liquid-sc/tooltip"
 
@@ -75,11 +74,9 @@ import "./index.css"
 
 createRoot(document.getElementById("root")!).render(
   <LiquidLocaleProvider defaultLocale="auto" syncDocument>
-    <LiquidGlassProvider defaultMode="auto">
-      <TooltipProvider>
-        <App />
-      </TooltipProvider>
-    </LiquidGlassProvider>
+    <TooltipProvider>
+      <App />
+    </TooltipProvider>
   </LiquidLocaleProvider>
 )
 ```

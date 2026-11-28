@@ -22,7 +22,6 @@ description: 面向 Cursor、Claude Code、Codex、Antigravity 等 AI 编码助�
   `@import "@asukacc/liquid-sc/styles.css";`
 - 组件一律从独立入口导入：`@asukacc/liquid-sc/<组件slug>`（或包根 `@asukacc/liquid-sc`），不要假设存在本地 `@/components/ui/*`。
 - 工具函数从 `@asukacc/liquid-sc/utils` 导入（`cn`、`resolveLiquidGlass`、`liquidGlassClassName`）。
-- 全局液态玻璃 Provider 从 `@asukacc/liquid-sc/liquid-glass` 导入（`LiquidGlassProvider`、`useLiquidGlass`）。
 - 组件内置多语言 Provider 从 `@asukacc/liquid-sc/locale` 导入（`LiquidLocaleProvider`、`useLiquidLocale`，支持 `defaultLocale="auto"` 浏览器自动检测 9 种语言、RTL 与 `messages` 覆盖，自动同步 `Toast`、`Alert`、`Dialog`、`Pagination`、`CommandDialog`、`Sidebar`、`Calendar`、`CodeBlockCopyButton` 等组件内置文案）。
 - 涉及 `Tooltip` 或 `Sidebar` 时，确认应用根部已包裹 `TooltipProvider`。
 
@@ -43,9 +42,7 @@ description: 面向 Cursor、Claude Code、Codex、Antigravity 等 AI 编码助�
 ### 默认行为
 - 默认开启（`glass={true}`）：`Button`、`DialogContent`、`AlertDialogContent`、`SheetContent`、`DrawerContent`、`PopoverContent`、`DropdownMenuContent`、`ContextMenuContent`、`MenubarContent`、`SelectContent`、`ComboboxContent`、`HoverCardContent`、`NavigationMenu`、`Toast`、`CommandDialog`。
 - 默认实底（按需传入 `glass` 开启）：`Card`、`TabsList`、`Badge`、`TooltipContent`、`Alert`、`Toggle`、`ToggleGroup`、`Switch`、`Slider`、`Command`、`Sidebar`、`Input`、`Textarea`、`InputGroup`、`InputOTPSlot`、`NativeSelect`、`SelectTrigger`、`ButtonGroup`、`Accordion`、`Table`、`Calendar`、`Checkbox`、`RadioGroupItem`、`Progress`、`CodeBlock`、`Empty`、`Item`、`Kbd`、`BubbleContent`、`Attachment`、`PaginationContent`、`BreadcrumbList`、`AvatarFallback`。
-
-### 全局开关
-- 在应用根部包裹 `<LiquidGlassProvider defaultMode="auto" storageKey="liquid-glass">`，通过 `useLiquidGlass()` 动态切换 `"auto" | "off" | "regular" | "clear" | "thick"`（默认作用于 `<html>`，可穿透 Portal）。
+- 液态玻璃仅通过组件内部默认与 `glass` 属性控制，不设全局开关。
 
 ## 4. 视觉与无障碍约束
 - 只使用语义颜色 Token（`bg-background`、`text-foreground`、`text-muted-foreground`、`border-border`、`bg-primary` 等）与 `--glass-*` 变量，不要写死亮/暗色值。
@@ -59,7 +56,7 @@ description: 面向 Cursor、Claude Code、Codex、Antigravity 等 AI 编码助�
 
 ```markdown title="prompt-dashboard.md"
 请使用 `@asukacc/liquid-sc` 构建一个苹果 macOS 风格的设置与控制面板页面：
-- 顶部吸顶栏使用 `glass-bar` 工具类，右侧放主题切换与 `useLiquidGlass()` 液态玻璃模式开关。
+- 顶部吸顶栏使用 `glass-bar` 工具类，右侧放主题切换与语言切换。
 - 左侧导航使用 `<Sidebar glass="thick">`。
 - 主区域卡片使用 `<Card glass="clear">`，内部搭配 `<TabsList glass>`、`<Input glass>`、`<Switch glass>` 与 `<Slider glass>`。
 - 弹窗操作使用 `<Dialog>` 与 `<DialogTrigger render={<Button variant="outline" />}>`，严格遵守 Base UI 的 `render` 写法（不使用 `asChild`）。
@@ -82,7 +79,7 @@ description: 面向 Cursor、Claude Code、Codex、Antigravity 等 AI 编码助�
 请基于 `@asukacc/liquid-sc/utils` 中的 `resolveLiquidGlass` 和 `LiquidGlassProps` 封装一个自定义浮动工具栏组件：
 - 接收 `glass?: boolean | "regular" | "clear" | "thick"`，默认 `glass = true`、`surface: "bar"`。
 - 在根元素上设置 `data-glass={resolved.dataGlass}` 并用 `cn()` 合并 `resolved.className` 与外部 `className`。
-- 同时确保在 `data-liquid-glass="off"` 与 `prefers-reduced-transparency: reduce` 时自然退回实底。
+- 同时确保在不支持 `backdrop-filter` 与 `prefers-reduced-transparency: reduce` 时自然退回实底。
 ```
 
 ## 组件导入速查表（供 AI 检索）
@@ -91,7 +88,7 @@ description: 面向 Cursor、Claude Code、Codex、Antigravity 等 AI 编码助�
 | --- | --- |
 | 悬浮层与菜单 | `dialog`、`alert-dialog`、`sheet`、`drawer`、`popover`、`dropdown-menu`、`context-menu`、`menubar`、`hover-card`、`navigation-menu`、`tooltip`、`command`、`toast` |
 | 表单与交互控件 | `button`、`button-group`、`input`、`input-group`、`input-otp`、`textarea`、`select`、`native-select`、`combobox`、`checkbox`、`radio-group`、`switch`、`slider`、`toggle`、`toggle-group`、`calendar`、`field`、`label` |
-| 布局与展示 | `card`、`tabs`、`accordion`、`alert`、`badge`、`avatar`、`table`、`code-block`、`empty`、`item`、`kbd`、`progress`、`breadcrumb`、`pagination`、`sidebar`、`aspect-ratio`、`carousel`、`chart`、`collapsible`、`resizable`、`scroll-area`、`separator`、`skeleton`、`spinner`、`direction`、`liquid-glass` |
+| 布局与展示 | `card`、`tabs`、`accordion`、`alert`、`badge`、`avatar`、`table`、`code-block`、`empty`、`item`、`kbd`、`progress`、`breadcrumb`、`pagination`、`sidebar`、`aspect-ratio`、`carousel`、`chart`、`collapsible`、`resizable`、`scroll-area`、`separator`、`skeleton`、`spinner`、`direction`、`locale` |
 | AI 与对话 | `bubble`、`message`、`message-scroller`、`attachment`、`marker`、`questionnaire`、`trace` |
 
 > 提示：每个组件文档页顶部也提供了「复制 AI 提示词」按钮，可一键复制针对单个组件的精简上下文。

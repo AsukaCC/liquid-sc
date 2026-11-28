@@ -12,8 +12,7 @@ Collez ces règles dans `AGENTS.md`, `CLAUDE.md` ou `.cursor/rules` afin que les
 
 - Importez toujours les composants depuis `@asukacc/liquid-sc/<slug>` (ou `@asukacc/liquid-sc`) et incluez `@import "@asukacc/liquid-sc/styles.css";` dans le CSS global.
 - Basé sur `@base-ui/react` (PAS Radix UI). Utilisez `render={<Button />}` à la place de `asChild` pour personnaliser un déclencheur.
-- Prop unifiée Liquid Glass : `glass?: boolean | "regular" | "clear" | "thick"`. Activée par défaut sur les couches flottantes (`glass={false}` pour désactiver) ; cartes, champs et tableaux sont opaques par défaut (passez `glass` pour activer).
-- Contrôle global du verre : `LiquidGlassProvider` depuis `@asukacc/liquid-sc/liquid-glass`.
+- Prop unifiée Liquid Glass (au niveau du composant) : `glass?: boolean | "regular" | "clear" | "thick"`. Activée par défaut sur les couches flottantes (`glass={false}` pour désactiver) ; cartes, champs et tableaux sont opaques par défaut (passez `glass` pour activer). Aucun interrupteur global.
 - Internationalisation globale et notifications : `LiquidLocaleProvider` depuis `@asukacc/liquid-sc/locale` (`defaultLocale="auto"` détecte automatiquement la langue du navigateur parmi 9 langues, gère le RTL et synchronise `Toast`/`Dialog`/`Pagination`).
 - Utilisez uniquement les tokens de couleur sémantiques et les variables `--glass-*`.
 ```
