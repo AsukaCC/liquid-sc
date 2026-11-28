@@ -61,7 +61,7 @@ export function App({ children }: { children: React.ReactNode }) {
 
 玻璃材质使用 CSS 实现背景模糊、边缘高光与内部光泽。按钮和切换控件会根据指针位置更新高光，`TabsList` 内置跟随选中标签移动的指示器，并从 `@asukacc/liquid-sc/tabs` 导出 `TabsIndicator`。
 
-从 0.1.1 升级到 0.2.0 时，请移除 `LiquidGlassProvider` 和 `useLiquidGlass`，通过各组件的 `glass` 属性控制材质。自定义控件可以从 `@asukacc/liquid-sc/utils` 导入 `createLiquidPointerHandlers` 来组合指针事件，或使用 `recordLiquidOrigin` 和 `consumeLiquidDialogOffset` 获取相对于视口中心的弹窗动效偏移量。
+0.2.0 通过各组件的 `glass` 属性控制材质。如果项目曾使用开发版的 `LiquidGlassProvider` 或 `useLiquidGlass`，升级时请移除这些引用。自定义控件可以从 `@asukacc/liquid-sc/utils` 导入 `createLiquidPointerHandlers` 来组合指针事件，或使用 `recordLiquidOrigin` 和 `consumeLiquidDialogOffset` 获取相对于视口中心的弹窗动效偏移量。
 
 ### 组件级 `glass` 属性
 
