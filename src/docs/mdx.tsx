@@ -104,7 +104,7 @@ function BlockView({
       )
     case "table":
       return (
-        <div className="overflow-x-auto overscroll-x-contain rounded-xl border">
+        <div className="overflow-x-auto overscroll-x-contain scrollbar-thin rounded-xl border">
           <table className="w-full text-start text-xs sm:text-sm">
             <thead className="border-b bg-muted/40">
               <tr>

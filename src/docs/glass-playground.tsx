@@ -881,7 +881,7 @@ export function LiquidGlassPlayground({ slug }: { slug: string }) {
           >
             <TabsList
               aria-label={t("glass prop")}
-              className="h-8 border bg-background/85 p-0.5 sm:h-7"
+              className="h-8 border border-border/60 bg-muted/75 p-0.5 sm:h-7"
             >
               {GLASS_OPTIONS.map((option) => (
                 <TabsTrigger
@@ -925,7 +925,7 @@ export function LiquidGlassPlayground({ slug }: { slug: string }) {
               if (next === "preview" || next === "code") setTab(next)
             }}
           >
-            <TabsList className="h-8 border bg-background/85 p-0.5 sm:h-7">
+            <TabsList className="h-8 border border-border/60 bg-muted/75 p-0.5 sm:h-7">
               <TabsTrigger
                 value="preview"
                 className="px-2.5 text-xs [&_svg:not([class*='size-'])]:size-3.5"
@@ -1813,7 +1813,7 @@ export function ControlCenterDemo() {
               if (matched) setGlass(matched.value)
             }}
           >
-            <TabsList className="h-8 border bg-background/85 p-0.5 sm:h-7">
+            <TabsList className="h-8 border border-border/60 bg-muted/75 p-0.5 sm:h-7">
               {GLASS_OPTIONS.map((option) => (
                 <TabsTrigger
                   key={String(option.value)}
@@ -1831,7 +1831,7 @@ export function ControlCenterDemo() {
               if (next === "preview" || next === "code") setTab(next)
             }}
           >
-            <TabsList className="h-8 border bg-background/85 p-0.5 sm:h-7">
+            <TabsList className="h-8 border border-border/60 bg-muted/75 p-0.5 sm:h-7">
               <TabsTrigger
                 value="preview"
                 className="px-2.5 text-xs [&_svg:not([class*='size-'])]:size-3.5"

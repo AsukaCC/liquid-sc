@@ -50,7 +50,7 @@ export const WALLPAPER_BACKDROP_CLASS =
   "relative bg-[radial-gradient(circle_at_14%_20%,oklch(0.74_0.18_255/0.55),transparent_46%),radial-gradient(circle_at_84%_18%,oklch(0.78_0.16_325/0.48),transparent_44%),radial-gradient(circle_at_72%_86%,oklch(0.8_0.15_195/0.48),transparent_48%),linear-gradient(135deg,oklch(0.94_0.03_250),oklch(0.96_0.02_300)_52%,oklch(0.93_0.04_210))] dark:bg-[radial-gradient(circle_at_16%_20%,oklch(0.45_0.2_255/0.55),transparent_46%),radial-gradient(circle_at_84%_20%,oklch(0.44_0.19_320/0.48),transparent_44%),radial-gradient(circle_at_70%_84%,oklch(0.42_0.15_200/0.46),transparent_48%),linear-gradient(135deg,oklch(0.16_0.02_255),oklch(0.18_0.025_290)_52%,oklch(0.15_0.02_220))]"
 
 export const GRID_BACKDROP_CLASS =
-  "bg-background bg-[radial-gradient(oklch(0.5_0.01_260/0.16)_1px,transparent_1px)] [background-size:16px_16px]"
+  "bg-background bg-[radial-gradient(oklch(0.5_0.01_260/0.16)_1px,transparent_1px)] [background-size:16px_16px] dark:bg-[radial-gradient(oklch(0.82_0.01_260/0.16)_1px,transparent_1px)]"
 
 type BoundaryProps = { children: ReactNode; fallback: ReactNode }
 type BoundaryState = { error: Error | null }
@@ -148,7 +148,7 @@ export function ComponentPreview({
               if (next === "preview" || next === "code") setTab(next)
             }}
           >
-            <TabsList className="h-8 border bg-background/80 p-0.5 sm:h-7">
+            <TabsList className="h-8 border border-border/60 bg-muted/75 p-0.5 sm:h-7">
               <TabsTrigger
                 value="preview"
                 className="px-2.5 text-xs [&_svg:not([class*='size-'])]:size-3.5"
@@ -404,7 +404,7 @@ export function CodeBlock({
           </button>
         </div>
       ) : null}
-      <pre className="max-h-[26rem] overflow-auto overscroll-x-contain p-3 font-mono text-xs leading-relaxed sm:max-h-[32rem] sm:p-4 sm:text-[13px]">
+      <pre className="max-h-[26rem] overflow-auto overscroll-x-contain scrollbar-thin p-3 font-mono text-xs leading-relaxed text-foreground sm:max-h-[32rem] sm:p-4 sm:text-[13px]">
         <code>
           {lines
             ? lines.map((line, index) => (

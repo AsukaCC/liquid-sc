@@ -218,7 +218,11 @@ function DocsFrame() {
                 }}
               >
                 {localeOptions.map((option) => (
-                  <option key={option.value} value={option.value}>
+                  <option
+                    key={option.value}
+                    value={option.value}
+                    className="bg-popover text-popover-foreground"
+                  >
                     {option.label}
                   </option>
                 ))}
@@ -320,13 +324,13 @@ function Sidebar({
         aria-hidden={!open}
         onClick={onClose}
         className={cn(
-          "fixed inset-0 z-40 bg-black/30 backdrop-blur-xs transition-opacity duration-250 ease-[var(--ease-apple)] md:hidden",
+          "fixed inset-0 z-40 bg-(--overlay-scrim) backdrop-blur-xs transition-opacity duration-250 ease-[var(--ease-apple)] md:hidden",
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         )}
       />
       <aside
         className={cn(
-          "fixed inset-y-0 start-0 z-50 flex h-dvh w-[min(86vw,20rem)] flex-col overflow-hidden border-e glass glass-thick pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] transition-transform duration-300 ease-[var(--ease-apple)] md:sticky md:top-14 md:z-auto md:h-[calc(100svh-3.5rem)] md:w-auto md:translate-x-0 md:bg-background/95 md:bg-none md:pt-0 md:pb-0 md:shadow-none md:backdrop-blur-none",
+          "fixed inset-y-0 start-0 z-50 flex h-dvh w-[min(86vw,20rem)] flex-col overflow-hidden border-e max-md:glass max-md:glass-thick pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] transition-transform duration-300 ease-[var(--ease-apple)] md:sticky md:top-14 md:z-auto md:h-[calc(100svh-3.5rem)] md:w-auto md:translate-x-0 md:bg-sidebar/75 md:pt-0 md:pb-0",
           open
             ? "translate-x-0"
             : "pointer-events-none -translate-x-full rtl:translate-x-full md:pointer-events-auto md:translate-x-0 md:rtl:translate-x-0"
@@ -389,7 +393,7 @@ function Sidebar({
           </div>
         </div>
 
-        <nav className="flex flex-1 flex-col gap-6 overflow-y-auto overscroll-contain px-4 py-5 text-sm">
+        <nav className="flex flex-1 flex-col gap-6 overflow-y-auto overscroll-contain scrollbar-thin px-4 py-5 text-sm">
           {!filtered ? (
             <section className="flex flex-col gap-0.5">
               <p className="px-2 pb-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
@@ -775,7 +779,7 @@ function DocFile({
         ) : null}
       </article>
 
-      <aside className="sticky top-18 hidden h-fit max-h-[calc(100svh-5rem)] overflow-y-auto px-4 py-8 xl:block">
+      <aside className="sticky top-18 hidden h-fit max-h-[calc(100svh-5rem)] overflow-y-auto scrollbar-thin px-4 py-8 xl:block">
         <p className="mb-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
           {t("On This Page")}
         </p>
@@ -885,7 +889,7 @@ function Catalog() {
               }
             }}
           >
-            <TabsList className="h-8 border bg-background p-0.5 text-xs">
+            <TabsList className="h-8 border border-border/60 bg-muted/75 p-0.5 text-xs">
               {(
                 [
                   ["all", "All"],

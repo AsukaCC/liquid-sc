@@ -108,6 +108,8 @@ import { Input } from "@asukacc/liquid-sc/input"
 
 浏览器不支持 `backdrop-filter` 或系统开启“减少透明度”（`prefers-reduced-transparency: reduce`）时，所有玻璃层会自动退回为不透明实底。
 
+`--overlay-scrim` 控制 Dialog、AlertDialog、Sheet 和 Drawer 的遮罩颜色。`--glass-tab-pill-fill`、`--glass-tab-pill-ring` 和 `--glass-tab-pill-shadow` 控制玻璃标签指示器的填充、描边和阴影。`--scrollbar-track`、`--scrollbar-thumb`、`--scrollbar-thumb-hover` 和 `--scrollbar-thumb-active` 控制滚动条颜色。`--glass-control-hover-shadow` 和 `--glass-input-inset` 分别控制玻璃控件的悬停阴影和输入框内阴影。
+
 ## AI 辅助开发提示词
 
 项目为 Cursor、Claude Code、Codex、Antigravity 等 AI 编码助手内置了完整的组件引用规则与提示词：
