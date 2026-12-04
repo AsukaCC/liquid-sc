@@ -59,7 +59,7 @@ function Slider({
             data-slot="slider-thumb"
             key={index}
             className={cn(
-              "relative block size-4 shrink-0 rounded-full ring-ring/50 transition-[color,box-shadow,transform] duration-200 ease-[var(--ease-spring)] select-none after:absolute after:-inset-3 hover:ring-3 motion-safe:hover:scale-110 focus-visible:ring-3 focus-visible:outline-hidden active:ring-3 motion-safe:active:scale-120 disabled:pointer-events-none disabled:opacity-50",
+              "relative block size-4 shrink-0 rounded-full ring-ring/50 transition-[color,background-color,box-shadow,transform] duration-200 ease-[var(--ease-spring)] motion-reduce:transition-none select-none after:absolute after:-inset-3.5 hover:ring-3 motion-safe:hover:scale-110 focus-visible:ring-3 focus-visible:outline-hidden active:ring-3 motion-safe:active:scale-120 active:bg-white/85 supports-backdrop-filter:active:backdrop-blur-xs disabled:pointer-events-none disabled:opacity-50",
               resolvedGlass.enabled
                 ? cn(
                     "size-4.5 border",

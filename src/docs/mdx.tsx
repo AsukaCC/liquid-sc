@@ -90,7 +90,7 @@ function BlockView({
     }
     case "quote":
       return (
-        <blockquote className="border-s-2 ps-4 text-muted-foreground break-words">
+        <blockquote className="rounded-e-xl border-s-2 border-link/45 bg-muted/35 py-2.5 pe-4 ps-4 text-muted-foreground break-words">
           {renderInline(t(block.text))}
         </blockquote>
       )
@@ -104,9 +104,9 @@ function BlockView({
       )
     case "table":
       return (
-        <div className="overflow-x-auto overscroll-x-contain scrollbar-thin rounded-xl border">
+        <div className="overflow-x-auto overscroll-x-contain scrollbar-thin rounded-xl border bg-card/50">
           <table className="w-full text-start text-xs sm:text-sm">
-            <thead className="border-b bg-muted/40">
+            <thead className="border-b bg-muted/45">
               <tr>
                 {block.headers.map((header) => (
                   <th
@@ -122,7 +122,10 @@ function BlockView({
             </thead>
             <tbody>
               {block.rows.map((row) => (
-                <tr key={row.join("|")} className="border-b last:border-0">
+                <tr
+                  key={row.join("|")}
+                  className="border-b transition-colors hover:bg-muted/30 last:border-0"
+                >
                   {row.map((cell, cellIndex) => (
                     <td
                       key={`${cell}-${cellIndex}`}
@@ -182,7 +185,7 @@ function InstallBlock({ name }: { name: string }) {
             if (!Number.isNaN(idx)) setManager(idx)
           }}
         >
-          <TabsList className="h-8 border bg-muted/50 p-0.5 sm:h-7">
+          <TabsList className="h-8 border border-border/60 bg-muted/75 p-0.5 sm:h-7">
             {packageManagers.map(([label], index) => (
               <TabsTrigger
                 key={label}
@@ -217,8 +220,8 @@ function InstallBlock({ name }: { name: string }) {
         )}
       </p>
       {hasComponentSource(name) ? (
-        <details className="group overflow-hidden rounded-xl border">
-          <summary className="cursor-pointer px-4 py-2.5 text-sm font-medium transition-colors select-none hover:bg-muted/40">
+        <details className="group overflow-hidden rounded-xl border bg-card/50">
+          <summary className="cursor-pointer px-4 py-2.5 text-sm font-medium transition-colors outline-none select-none hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset">
             {t("View component source")}
           </summary>
           <div className="border-t p-2.5 liquid-enter sm:p-3">
@@ -282,7 +285,7 @@ function renderInline(text: string, keyPrefix = "t"): ReactNode[] {
         nodes.push(
           <code
             key={`${keyPrefix}-${cursor}`}
-            className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] break-words"
+            className="rounded-md border border-border/60 bg-muted/70 px-1.5 py-0.5 font-mono text-[0.85em] break-words"
           >
             {text.slice(cursor + 1, end)}
           </code>
@@ -338,7 +341,7 @@ function renderInline(text: string, keyPrefix = "t"): ReactNode[] {
         nodes.push(
           <kbd
             key={`${keyPrefix}-${cursor}`}
-            className="rounded border px-1.5 py-0.5 font-mono text-xs"
+            className="rounded-md border border-border/80 bg-muted/60 px-1.5 py-0.5 font-mono text-xs shadow-[0_1px_0_0_var(--border)]"
           >
             {text.slice(cursor + 5, end)}
           </kbd>
@@ -357,7 +360,7 @@ function renderInline(text: string, keyPrefix = "t"): ReactNode[] {
           <a
             key={`${keyPrefix}-${cursor}`}
             href={href}
-            className="underline underline-offset-4"
+            className="rounded-xs text-link underline decoration-link/45 underline-offset-4 transition-colors outline-none hover:decoration-link focus-visible:ring-2 focus-visible:ring-ring/50"
             {...(href.startsWith("http")
               ? { target: "_blank", rel: "noreferrer" }
               : {})}

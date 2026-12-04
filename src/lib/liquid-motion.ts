@@ -127,6 +127,7 @@ export function createLiquidPointerHandlers<T extends HTMLElement>(
       if (enabled) {
         const el = event.currentTarget
         updatePointerCoords(el, event.clientX, event.clientY, 1.8)
+        el.removeAttribute("data-liquid-settle")
         el.setAttribute("data-liquid-pressed", "true")
         toggleAttr(el, "data-liquid-ripple")
       }
@@ -135,8 +136,11 @@ export function createLiquidPointerHandlers<T extends HTMLElement>(
     onPointerUp: (event) => {
       if (enabled) {
         const el = event.currentTarget
+        const wasPressed = el.getAttribute("data-liquid-pressed") === "true"
         el.removeAttribute("data-liquid-pressed")
-        toggleAttr(el, "data-liquid-settle")
+        if (wasPressed) {
+          toggleAttr(el, "data-liquid-settle")
+        }
         if (event.pointerType !== "mouse") {
           resetLiquidPull(el)
         }
@@ -147,6 +151,7 @@ export function createLiquidPointerHandlers<T extends HTMLElement>(
       if (enabled) {
         const el = event.currentTarget
         el.removeAttribute("data-liquid-pressed")
+        el.removeAttribute("data-liquid-settle")
         resetLiquidPull(el)
       }
       handlers.onPointerLeave?.(event)
@@ -155,6 +160,7 @@ export function createLiquidPointerHandlers<T extends HTMLElement>(
       if (enabled) {
         const el = event.currentTarget
         el.removeAttribute("data-liquid-pressed")
+        el.removeAttribute("data-liquid-settle")
         resetLiquidPull(el)
       }
       handlers.onPointerCancel?.(event)
@@ -163,6 +169,7 @@ export function createLiquidPointerHandlers<T extends HTMLElement>(
       if (enabled) {
         const el = event.currentTarget
         el.removeAttribute("data-liquid-pressed")
+        el.removeAttribute("data-liquid-settle")
         resetLiquidPull(el)
       }
       handlers.onBlur?.(event)

@@ -134,7 +134,7 @@ export function ComponentPreview({
   )
 
   return (
-    <div className="overflow-hidden rounded-2xl border bg-background shadow-xs">
+    <div className="overflow-hidden rounded-2xl border bg-background shadow-xs dark:shadow-[inset_0_1px_0_0_oklch(1_0_0/0.05)]">
       <div className="flex flex-wrap items-center gap-2 border-b bg-muted/30 px-2.5 py-2 sm:px-3">
         {hideCode ? (
           <span className="inline-flex items-center gap-1.5 px-1.5 text-xs font-medium text-muted-foreground">
@@ -174,9 +174,9 @@ export function ComponentPreview({
               onClick={() => setWallpaper((value) => !value)}
               title={t("Toggle wallpaper backdrop")}
               className={cn(
-                "inline-flex h-8 items-center gap-1.5 rounded-lg border px-2 text-xs font-medium liquid-press sm:h-7",
+                "inline-flex h-8 items-center gap-1.5 rounded-lg border px-2 text-xs font-medium liquid-press outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:h-7",
                 wallpaper
-                  ? "border-primary/40 bg-primary/10 text-primary"
+                  ? "border-primary/40 bg-primary/10 text-link"
                   : "bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
             >
@@ -194,12 +194,12 @@ export function ComponentPreview({
                   window.setTimeout(() => setCopied(false), 1500)
                 })
               }}
-              className="inline-flex h-8 items-center gap-1 rounded-lg border bg-background px-2 text-xs font-medium text-muted-foreground liquid-press hover:bg-muted hover:text-foreground sm:h-7"
+              className="inline-flex h-8 items-center gap-1 rounded-lg border bg-background px-2 text-xs font-medium text-muted-foreground liquid-press outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:h-7"
             >
               {copied ? (
                 <CheckIcon
                   key="ok"
-                  className="size-3.5 text-primary liquid-pop"
+                  className="size-3.5 text-link liquid-pop"
                 />
               ) : (
                 <CopyIcon className="size-3.5" />
@@ -387,7 +387,7 @@ export function CodeBlock({
           </span>
           <button
             type="button"
-            className="ms-auto inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 font-medium liquid-press hover:bg-background hover:text-foreground sm:py-0.5"
+            className="ms-auto inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 font-medium liquid-press outline-none hover:bg-background hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 sm:py-0.5"
             onClick={() => {
               void navigator.clipboard.writeText(displayCode).then(() => {
                 setCopied(true)
@@ -396,7 +396,7 @@ export function CodeBlock({
             }}
           >
             {copied ? (
-              <CheckIcon key="ok" className="size-3.5 text-primary liquid-pop" />
+              <CheckIcon key="ok" className="size-3.5 text-link liquid-pop" />
             ) : (
               <CopyIcon className="size-3.5" />
             )}

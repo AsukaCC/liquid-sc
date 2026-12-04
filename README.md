@@ -96,6 +96,7 @@ import { Input } from "@asukacc/liquid-sc/input"
 | `glass-sheen` | `default`、`secondary` 按钮及强调色控件的顶部镜面高光 |
 | `glass-input` | 输入框、文本域、选择器等表单输入控件 |
 | `glass-bar` | 吸顶导航栏、菜单栏、侧边栏、分页条 |
+| `glass-bar-edge` | 吸顶导航栏底部的柔和滚动边缘过渡（Scroll Edge Effect） |
 
 颜色和光学强度来自 `--glass-*` 变量（`--glass-fill`、`--glass-fill-clear`、`--glass-fill-strong`、`--glass-blur`、`--glass-saturate`、`--glass-brightness`、`--glass-highlight`、`--glass-rim-side`、`--glass-edge`、`--glass-shadow` 等）。在自己的 CSS 里覆盖即可调整：
 
@@ -106,9 +107,9 @@ import { Input } from "@asukacc/liquid-sc/input"
 }
 ```
 
-浏览器不支持 `backdrop-filter` 或系统开启“减少透明度”（`prefers-reduced-transparency: reduce`）时，所有玻璃层会自动退回为不透明实底。
+浏览器不支持 `backdrop-filter`，或系统开启“减少透明度”（`prefers-reduced-transparency: reduce`）或“增强对比度”（`prefers-contrast: more`）时，所有玻璃层会自动退回为高对比度不透明实底；同时在玻璃容器内部嵌套控件时会自动抑制重复的 `backdrop-filter` 叠层。
 
-`--overlay-scrim` 控制 Dialog、AlertDialog、Sheet 和 Drawer 的遮罩颜色。`--glass-tab-pill-fill`、`--glass-tab-pill-ring` 和 `--glass-tab-pill-shadow` 控制玻璃标签指示器的填充、描边和阴影。`--scrollbar-track`、`--scrollbar-thumb`、`--scrollbar-thumb-hover` 和 `--scrollbar-thumb-active` 控制滚动条颜色。`--glass-control-hover-shadow` 和 `--glass-input-inset` 分别控制玻璃控件的悬停阴影和输入框内阴影。
+`--link` 提供适配亮色与暗色模式的高对比度链接与强调文字颜色；`--overlay-scrim` 控制 Dialog、AlertDialog、Sheet 和 Drawer 的遮罩颜色。`--glass-tab-pill-fill`、`--glass-tab-pill-ring` 和 `--glass-tab-pill-shadow` 控制玻璃标签指示器的填充、描边和阴影。`--scrollbar-track`、`--scrollbar-thumb`、`--scrollbar-thumb-hover` 和 `--scrollbar-thumb-active` 控制滚动条颜色。`--glass-control-hover-shadow`、`--glass-nested-control-fill`、`--glass-nested-input-fill` 和 `--glass-input-inset` 分别控制玻璃控件的悬停阴影、嵌套玻璃内部填充与输入框内阴影。
 
 ## AI 辅助开发提示词
 

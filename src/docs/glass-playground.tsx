@@ -850,11 +850,11 @@ export function LiquidGlassPlayground({ slug }: { slug: string }) {
   return (
     <section
       id="liquid-glass-prop"
-      className="scroll-mt-24 overflow-hidden rounded-2xl border bg-background shadow-xs"
+      className="scroll-mt-24 overflow-hidden rounded-2xl border bg-background shadow-xs dark:shadow-[inset_0_1px_0_0_oklch(1_0_0/0.05)]"
     >
       <div className="flex flex-col gap-3 border-b bg-muted/30 px-3 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:px-4">
         <div className="flex items-center gap-2">
-          <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+          <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/12 text-link">
             <SparklesIcon className="size-4" />
           </span>
           <div className="min-w-0">
@@ -989,7 +989,7 @@ export function LiquidGlassPlayground({ slug }: { slug: string }) {
           onClick={() =>
             setTab((cur) => (cur === "preview" ? "code" : "preview"))
           }
-          className="font-medium text-primary liquid-press hover:underline"
+          className="rounded-xs font-medium text-link liquid-press outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/50"
         >
           {tab === "preview" ? t("View code") : t("Back to preview")}
         </button>
@@ -1014,11 +1014,12 @@ function BackdropButton({
       type="button"
       title={title}
       aria-label={title}
+      aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "inline-flex size-7 items-center justify-center rounded-md liquid-press sm:size-6",
+        "inline-flex size-7 items-center justify-center rounded-md liquid-press outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:size-6",
         active
-          ? "bg-muted text-foreground shadow-2xs"
+          ? "bg-primary/12 text-link shadow-2xs"
           : "text-muted-foreground hover:text-foreground"
       )}
     >
@@ -1037,6 +1038,7 @@ function DemoRenderer({
   copy: CopyPack
 }) {
   const [date, setDate] = useState<Date | undefined>(() => new Date())
+  const [page, setPage] = useState(1)
   const [toastManager] = useState(() => createToastManager())
 
   switch (slug) {
@@ -1652,20 +1654,39 @@ function DemoRenderer({
         <Pagination>
           <PaginationContent glass={glass}>
             <PaginationItem>
-              <PaginationPrevious href="#liquid-glass-prop" glass={glass} />
+              <PaginationPrevious
+                href="#liquid-glass-prop"
+                glass={glass}
+                onClick={(event) => {
+                  event.preventDefault()
+                  setPage((current) => Math.max(1, current - 1))
+                }}
+              />
             </PaginationItem>
+            {[1, 2, 3].map((num) => (
+              <PaginationItem key={num}>
+                <PaginationLink
+                  href="#liquid-glass-prop"
+                  isActive={page === num}
+                  glass={glass}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    setPage(num)
+                  }}
+                >
+                  {num}
+                </PaginationLink>
+              </PaginationItem>
+            ))}
             <PaginationItem>
-              <PaginationLink href="#liquid-glass-prop" isActive glass={glass}>
-                1
-              </PaginationLink>
-            </PaginationItem>
-            <PaginationItem>
-              <PaginationLink href="#liquid-glass-prop" glass={glass}>
-                2
-              </PaginationLink>
-            </PaginationItem>
-            <PaginationItem>
-              <PaginationNext href="#liquid-glass-prop" glass={glass} />
+              <PaginationNext
+                href="#liquid-glass-prop"
+                glass={glass}
+                onClick={(event) => {
+                  event.preventDefault()
+                  setPage((current) => Math.min(3, current + 1))
+                }}
+              />
             </PaginationItem>
           </PaginationContent>
         </Pagination>
@@ -1800,7 +1821,7 @@ export function ControlCenterDemo() {
     <div className="overflow-hidden rounded-2xl border bg-background shadow-sm">
       <div className="flex flex-col gap-2.5 border-b bg-muted/30 px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:px-4">
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold">
-          <SparklesIcon className="size-3.5 shrink-0 text-primary" />
+          <SparklesIcon className="size-3.5 shrink-0 text-link" />
           {t("Interactive Liquid Glass Showcase")}
         </span>
         <div className="flex flex-wrap items-center gap-2 sm:ms-auto">
@@ -1859,11 +1880,11 @@ export function ControlCenterDemo() {
             WALLPAPER_BACKDROP_CLASS
           )}
         >
-          <Card glass={glass} className="w-full max-w-md">
+          <Card glass={glass} className="w-full max-w-md rounded-2xl">
             <CardHeader>
               <div className="flex items-center justify-between gap-2">
                 <CardTitle className="flex items-center gap-2">
-                  <SlidersHorizontalIcon className="size-4 text-primary" />
+                  <SlidersHorizontalIcon className="size-4 text-link" />
                   {copy.controlCenter}
                 </CardTitle>
                 <Badge glass={glass} variant="secondary">
@@ -1887,7 +1908,7 @@ export function ControlCenterDemo() {
                   </InputGroup>
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2 text-sm font-medium">
-                      <WifiIcon className="size-4 text-primary" />
+                      <WifiIcon className="size-4 text-link" />
                       <span>{copy.wifi}</span>
                     </div>
                     <Switch
@@ -1901,7 +1922,7 @@ export function ControlCenterDemo() {
                   <div className="flex flex-col gap-2">
                     <div className="flex items-center justify-between text-xs font-medium">
                       <span className="inline-flex items-center gap-1.5">
-                        <Volume2Icon className="size-3.5 text-primary" />
+                        <Volume2Icon className="size-3.5 text-link" />
                         {copy.brightness}
                       </span>
                       <span className="tabular-nums">{level[0]}%</span>

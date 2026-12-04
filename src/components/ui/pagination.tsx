@@ -58,10 +58,15 @@ function PaginationLink({
 }: PaginationLinkProps) {
   return (
     <Button
-      variant={isActive ? "outline" : "ghost"}
+      variant={isActive ? "default" : "ghost"}
       size={size}
       glass={glass}
-      className={cn(className)}
+      className={cn(
+        isActive
+          ? "font-semibold shadow-xs hover:bg-primary/90 hover:text-primary-foreground"
+          : "text-muted-foreground hover:text-foreground",
+        className
+      )}
       nativeButton={false}
       render={
         <a
@@ -86,10 +91,10 @@ function PaginationPrevious({
     <PaginationLink
       aria-label={messages.previousPageLabel}
       size="default"
-      className={cn("pl-1.5!", className)}
+      className={cn("ps-1.5!", className)}
       {...props}
     >
-      <ChevronLeftIcon data-icon="inline-start" />
+      <ChevronLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
       <span className="hidden sm:block">{text ?? messages.previous}</span>
     </PaginationLink>
   )
@@ -106,11 +111,11 @@ function PaginationNext({
     <PaginationLink
       aria-label={messages.nextPageLabel}
       size="default"
-      className={cn("pr-1.5!", className)}
+      className={cn("pe-1.5!", className)}
       {...props}
     >
       <span className="hidden sm:block">{text ?? messages.next}</span>
-      <ChevronRightIcon data-icon="inline-end" />
+      <ChevronRightIcon data-icon="inline-end" className="rtl:rotate-180" />
     </PaginationLink>
   )
 }

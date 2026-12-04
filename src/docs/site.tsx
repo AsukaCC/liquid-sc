@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useId, useMemo, useRef, useState } from "react"
 import {
   BotIcon,
   CheckIcon,
@@ -59,6 +59,46 @@ const externalLinks = [
   { href: "https://www.npmjs.com/package/@asukacc/liquid-sc", label: "npm" },
   { href: "https://github.com/AsukaCC/liquid-sc", label: "GitHub" },
 ]
+
+function BrandLogo({ className }: { className?: string }) {
+  const id = useId()
+  const bgId = `${id}-bg`
+  const sheenId = `${id}-sheen`
+  const rimId = `${id}-rim`
+
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+      className={cn("size-6 shrink-0 drop-shadow-[0_1px_2px_oklch(0_0_0/0.18)]", className)}
+    >
+      <defs>
+        <linearGradient id={bgId} x1="10" y1="4" x2="54" y2="60" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#389BFF" />
+          <stop offset="52%" stopColor="#0068EE" />
+          <stop offset="100%" stopColor="#004FC4" />
+        </linearGradient>
+        <linearGradient id={sheenId} x1="32" y1="2" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.42" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id={rimId} x1="32" y1="1" x2="32" y2="63" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.6" />
+          <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.14" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.28" />
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="60" height="60" rx="15" fill={`url(#${bgId})`} />
+      <rect x="3" y="3" width="58" height="30" rx="14" fill={`url(#${sheenId})`} />
+      <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke={`url(#${rimId})`} strokeWidth="1.5" />
+      <path
+        d="M22 17.5C22 15.8431 23.3431 14.5 25 14.5H28C29.6569 14.5 31 15.8431 31 17.5V39.5C31 40.3284 31.6716 41 32.5 41H42.5C44.1569 41 45.5 42.3431 45.5 44V46C45.5 47.6569 44.1569 49 42.5 49H25C23.3431 49 22 47.6569 22 46V17.5Z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  )
+}
 
 export function DocsSite() {
   return (
@@ -136,11 +176,11 @@ function DocsFrame() {
 
   return (
     <div className="min-h-dvh bg-background text-foreground">
-      <header className="sticky top-0 z-40 border-b glass-bar pt-[env(safe-area-inset-top)]">
+      <header className="sticky top-0 z-40 border-b glass-bar glass-bar-edge pt-[env(safe-area-inset-top)]">
         <div className="flex h-14 items-center gap-2 px-3 sm:gap-2.5 sm:px-4">
           <button
             type="button"
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background/75 liquid-press hover:bg-muted md:hidden"
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background/75 liquid-press outline-none hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
             aria-label={open ? t("Close menu") : t("Open menu")}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
@@ -154,11 +194,9 @@ function DocsFrame() {
 
           <a
             href={withBase("/docs")}
-            className="inline-flex min-w-0 shrink-0 items-center gap-2 font-semibold tracking-tight liquid-press"
+            className="inline-flex min-w-0 shrink-0 items-center gap-2 rounded-lg font-semibold tracking-tight liquid-press outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
-              <SparklesIcon className="size-3.5" />
-            </span>
+            <BrandLogo className="size-6.5" />
             <span className="hidden min-[360px]:inline">liquid-sc</span>
           </a>
 
@@ -180,7 +218,7 @@ function DocsFrame() {
                   key={item.href}
                   href={withBase(item.href)}
                   className={cn(
-                    "rounded-lg px-2.5 py-1 liquid-press",
+                    "rounded-lg px-2.5 py-1 liquid-press outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                     active
                       ? "bg-muted font-medium text-foreground"
                       : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
@@ -200,14 +238,14 @@ function DocsFrame() {
                   href={link.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-lg px-2 py-1 text-muted-foreground liquid-press hover:bg-muted hover:text-foreground"
+                  className="rounded-lg px-2 py-1 text-muted-foreground liquid-press outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
                   {link.label}
                 </a>
               ))}
             </nav>
 
-            <div className="inline-flex h-9 min-w-0 items-center gap-1 rounded-lg border bg-background/80 px-2 text-xs transition-colors hover:border-border/80 sm:h-8 sm:gap-1.5">
+            <div className="inline-flex h-9 min-w-0 items-center gap-1 rounded-lg border bg-background/80 px-2 text-xs transition-colors hover:border-border/80 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 sm:h-8 sm:gap-1.5">
               <GlobeIcon className="size-3.5 shrink-0 text-muted-foreground" />
               <select
                 value={locale}
@@ -231,7 +269,7 @@ function DocsFrame() {
 
             <button
               type="button"
-              className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background/80 liquid-press hover:bg-muted sm:size-8"
+              className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background/80 liquid-press outline-none hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:size-8"
               aria-label={t("Toggle theme")}
               title={`${t("Toggle theme")} (D)`}
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -341,9 +379,7 @@ function Sidebar({
             href={withBase("/docs")}
             className="inline-flex items-center gap-2 font-semibold tracking-tight"
           >
-            <span className="inline-flex size-6 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
-              <SparklesIcon className="size-3.5" />
-            </span>
+            <BrandLogo className="size-6.5" />
             <span>liquid-sc</span>
           </a>
           <div className="flex items-center gap-1.5">
@@ -414,7 +450,7 @@ function Sidebar({
 
           {filtered ? (
             <section className="flex flex-col gap-0.5">
-              <p className="px-2 pb-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+              <p className="px-2 pb-1.5 text-xs font-semibold tracking-wide text-muted-foreground tabular-nums uppercase">
                 {t("Components")} ({filtered.length})
               </p>
               {filtered.length === 0 ? (
@@ -483,9 +519,9 @@ function NavLink({
       href={withBase(href)}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 liquid-press md:px-2 md:py-1.5",
+        "flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 liquid-press outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:px-2 md:py-1.5",
         active
-          ? "bg-primary/10 font-medium text-primary"
+          ? "bg-primary/12 font-medium text-link"
           : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
       )}
     >
@@ -494,12 +530,12 @@ function NavLink({
         {hasGlass ? (
           <span
             aria-hidden="true"
-            className="size-1.5 shrink-0 rounded-full bg-primary/55"
+            className="size-1.5 shrink-0 rounded-full bg-link/60"
           />
         ) : null}
       </span>
       {badge ? (
-        <span className="rounded bg-primary/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-primary">
+        <span className="rounded bg-primary/15 px-1.5 py-0.5 font-mono text-[11px] leading-none font-semibold text-link">
           {badge}
         </span>
       ) : hint ? (
@@ -657,9 +693,9 @@ function DocFile({
                 <a
                   href="#liquid-glass-prop"
                   className={cn(
-                    "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium liquid-press sm:h-7 sm:px-2.5",
+                    "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium liquid-press outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:h-7 sm:px-2.5",
                     glassMeta.defaultGlass
-                      ? "border-primary/30 bg-primary/10 text-primary hover:bg-primary/15"
+                      ? "border-primary/30 bg-primary/10 text-link hover:bg-primary/15"
                       : "bg-muted/60 text-foreground hover:bg-muted"
                   )}
                 >
@@ -681,12 +717,12 @@ function DocFile({
                       window.setTimeout(() => setCopiedImport(false), 1500)
                     })
                   }}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full border bg-background px-3 text-xs font-medium text-muted-foreground liquid-press hover:bg-muted hover:text-foreground sm:h-7 sm:px-2.5"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full border bg-background px-3 text-xs font-medium text-muted-foreground liquid-press outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:h-7 sm:px-2.5"
                 >
                   {copiedImport ? (
                     <CheckIcon
                       key="ok"
-                      className="size-3 text-primary liquid-pop"
+                      className="size-3 text-link liquid-pop"
                     />
                   ) : (
                     <CopyIcon className="size-3" />
@@ -709,12 +745,12 @@ function DocFile({
                     window.setTimeout(() => setCopiedPrompt(false), 1800)
                   })
                 }}
-                className="inline-flex h-8 items-center gap-1.5 rounded-full border bg-background px-3 text-xs font-medium text-muted-foreground liquid-press hover:border-primary/40 hover:bg-primary/5 hover:text-primary sm:h-7 sm:px-2.5"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border bg-background px-3 text-xs font-medium text-muted-foreground liquid-press outline-none hover:border-primary/40 hover:bg-primary/5 hover:text-link focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:h-7 sm:px-2.5"
               >
                 {copiedPrompt ? (
                   <CheckIcon
                     key="ok"
-                    className="size-3 text-primary liquid-pop"
+                    className="size-3 text-link liquid-pop"
                   />
                 ) : (
                   <BotIcon className="size-3" />
@@ -738,13 +774,13 @@ function DocFile({
             {neighbors.prev ? (
               <a
                 href={withBase(neighbors.prev.href)}
-                className="group flex flex-col gap-1 rounded-xl border bg-card/60 p-4 liquid-hover-lift hover:border-primary/35 hover:bg-muted/40 hover:shadow-xs"
+                className="group flex flex-col gap-1 rounded-xl border bg-card/80 p-4 liquid-hover-lift outline-none hover:border-primary/35 hover:bg-muted/40 hover:shadow-xs focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:shadow-[inset_0_1px_0_0_oklch(1_0_0/0.05)]"
               >
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                   <ChevronLeftIcon className="size-3.5 transition-transform duration-200 ease-[var(--ease-liquid)] rtl:rotate-180 motion-safe:group-hover:-translate-x-0.5 motion-safe:rtl:group-hover:translate-x-0.5" />
                   {t("Previous page")}
                 </span>
-                <span className="font-medium transition-colors group-hover:text-primary">
+                <span className="font-medium transition-colors group-hover:text-link">
                   {neighbors.prev.label}
                   {"hint" in neighbors.prev && neighbors.prev.hint ? (
                     <span className="ms-2 text-sm font-normal text-muted-foreground">
@@ -759,13 +795,13 @@ function DocFile({
             {neighbors.next ? (
               <a
                 href={withBase(neighbors.next.href)}
-                className="group flex flex-col items-end gap-1 rounded-xl border bg-card/60 p-4 text-end liquid-hover-lift hover:border-primary/35 hover:bg-muted/40 hover:shadow-xs"
+                className="group flex flex-col items-end gap-1 rounded-xl border bg-card/80 p-4 text-end liquid-hover-lift outline-none hover:border-primary/35 hover:bg-muted/40 hover:shadow-xs focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:shadow-[inset_0_1px_0_0_oklch(1_0_0/0.05)]"
               >
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                   {t("Next page")}
                   <ChevronRightIcon className="size-3.5 transition-transform duration-200 ease-[var(--ease-liquid)] rtl:rotate-180 motion-safe:group-hover:translate-x-0.5 motion-safe:rtl:group-hover:-translate-x-0.5" />
                 </span>
-                <span className="font-medium transition-colors group-hover:text-primary">
+                <span className="font-medium transition-colors group-hover:text-link">
                   {neighbors.next.label}
                   {"hint" in neighbors.next && neighbors.next.hint ? (
                     <span className="ms-2 text-sm font-normal text-muted-foreground">
@@ -870,7 +906,7 @@ function Catalog() {
                 type="button"
                 onClick={() => setCategory(item)}
                 className={cn(
-                  "shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-medium whitespace-nowrap liquid-press sm:py-1",
+                  "shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-medium whitespace-nowrap liquid-press outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:py-1",
                   category === item
                     ? "bg-primary text-primary-foreground shadow-2xs"
                     : "bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -918,12 +954,12 @@ function Catalog() {
               <a
                 key={item.slug}
                 href={rewriteHref(`/docs/components/${item.slug}`)}
-                className="group flex flex-col justify-between gap-2 rounded-2xl border bg-card p-3.5 liquid-hover-lift hover:border-primary/35 hover:shadow-sm sm:p-4"
+                className="group flex flex-col justify-between gap-2 rounded-2xl border bg-card p-3.5 liquid-hover-lift outline-none hover:border-primary/35 hover:shadow-sm focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:p-4 dark:shadow-[inset_0_1px_0_0_oklch(1_0_0/0.06)]"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                      <span className="font-semibold transition-colors group-hover:text-primary">
+                      <span className="font-semibold transition-colors group-hover:text-link">
                         {item.title}
                       </span>
                       <span className="truncate text-xs text-muted-foreground">
@@ -935,7 +971,7 @@ function Catalog() {
                         className={cn(
                           "inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium",
                           meta.defaultGlass
-                            ? "bg-primary/10 text-primary"
+                            ? "bg-primary/12 text-link"
                             : "bg-muted text-muted-foreground"
                         )}
                       >

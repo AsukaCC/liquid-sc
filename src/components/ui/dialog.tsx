@@ -78,7 +78,7 @@ function DialogContent({
         data-glass={resolvedGlass.dataGlass}
         style={mergedStyle}
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] gap-4 overflow-x-hidden overflow-y-auto overscroll-contain rounded-2xl p-4 text-sm text-popover-foreground liquid-dialog outline-none sm:max-w-sm",
+          "group/dialog-content fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] gap-4 overflow-x-hidden overflow-y-auto overscroll-contain rounded-2xl p-4 text-sm text-popover-foreground liquid-dialog outline-none sm:max-w-sm",
           resolvedGlass.className,
           className
         )}
@@ -130,7 +130,7 @@ function DialogFooter({
     <div
       data-slot="dialog-footer"
       className={cn(
-        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-2xl border-t bg-muted/40 p-4 sm:flex-row sm:justify-end",
+        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-2xl border-t bg-muted/40 p-4 group-data-[glass]/dialog-content:bg-muted/20 group-data-[glass=off]/dialog-content:bg-muted/40 sm:flex-row sm:justify-end",
         className
       )}
       {...props}
@@ -150,7 +150,7 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
     <DialogPrimitive.Title
       data-slot="dialog-title"
       className={cn(
-        "font-heading text-base leading-none font-medium",
+        "font-heading text-base leading-snug font-medium",
         className
       )}
       {...props}

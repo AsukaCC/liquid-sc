@@ -28,6 +28,7 @@
     --color-secondary: var(--secondary);
     --color-primary-foreground: var(--primary-foreground);
     --color-primary: var(--primary);
+    --color-link: var(--link);
     --color-popover-foreground: var(--popover-foreground);
     --color-popover: var(--popover);
     --color-card-foreground: var(--card-foreground);
@@ -51,27 +52,31 @@
     --card-foreground: oklch(0.2 0.005 260);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.2 0.005 260);
-    --primary: oklch(0.603 0.218 257.4);
+    --primary: oklch(0.545 0.22 257.4);
     --primary-foreground: oklch(1 0 0);
-    --secondary: oklch(0.955 0.003 260);
+    --link: oklch(0.545 0.22 257.4);
+    --secondary: oklch(0.938 0.004 260);
     --secondary-foreground: oklch(0.2 0.005 260);
-    --muted: oklch(0.955 0.003 260);
-    --muted-foreground: oklch(0.55 0.01 260);
-    --accent: oklch(0.955 0.003 260);
+    --muted: oklch(0.938 0.004 260);
+    --muted-foreground: oklch(0.495 0.01 260);
+    --accent: oklch(0.938 0.004 260);
     --accent-foreground: oklch(0.2 0.005 260);
-    --destructive: oklch(0.63 0.22 25);
-    --border: oklch(0.91 0.004 260);
-    --input: oklch(0.89 0.004 260);
-    --ring: oklch(0.603 0.218 257.4);
+    --destructive: oklch(0.525 0.218 25);
+    --border: oklch(0.905 0.004 260);
+    --input: oklch(0.875 0.005 260);
+    --ring: oklch(0.545 0.22 257.4);
 
     /* Apple Liquid Glass tokens (Light) */
-    --glass-fill: oklch(0.992 0.003 260 / 62%);
-    --glass-fill-clear: oklch(1 0 0 / 38%);
-    --glass-fill-strong: oklch(0.995 0.002 260 / 80%);
-    --glass-control-fill: oklch(1 0 0 / 56%);
-    --glass-control-hover-fill: oklch(1 0 0 / 74%);
-    --glass-input-fill: oklch(1 0 0 / 50%);
-    --glass-edge: oklch(0.2 0.015 260 / 11%);
+    --glass-fill: oklch(0.992 0.003 260 / 66%);
+    --glass-fill-clear: oklch(1 0 0 / 42%);
+    --glass-fill-strong: oklch(0.995 0.002 260 / 82%);
+    --glass-control-fill: oklch(1 0 0 / 60%);
+    --glass-control-hover-fill: oklch(1 0 0 / 78%);
+    --glass-nested-control-fill: oklch(1 0 0 / 54%);
+    --glass-nested-control-hover-fill: oklch(1 0 0 / 76%);
+    --glass-input-fill: oklch(1 0 0 / 54%);
+    --glass-nested-input-fill: oklch(1 0 0 / 48%);
+    --glass-edge: oklch(0.2 0.015 260 / 12%);
     --glass-highlight: oklch(1 0 0 / 92%);
     --glass-rim-side: oklch(1 0 0 / 58%);
     --glass-rim-bottom: oklch(1 0 0 / 44%);
@@ -93,12 +98,12 @@
         0 8px 22px -6px oklch(0.2 0.025 260 / 16%),
         0 2px 6px -2px oklch(0.2 0.02 260 / 8%);
     --glass-input-inset: oklch(0.2 0.015 260 / 6%);
-    --glass-tab-pill-fill: oklch(1 0 0 / 84%);
-    --glass-tab-pill-ring: oklch(1 0 0 / 78%);
+    --glass-tab-pill-fill: oklch(1 0 0 / 86%);
+    --glass-tab-pill-ring: oklch(1 0 0 / 80%);
     --glass-tab-pill-shadow:
         0 4px 14px -4px oklch(0.2 0.025 260 / 20%),
         0 1px 2px oklch(0.2 0.02 260 / 8%);
-    --overlay-scrim: oklch(0.18 0.012 260 / 22%);
+    --overlay-scrim: oklch(0.18 0.012 260 / 24%);
     --scrollbar-track: transparent;
     --scrollbar-thumb: oklch(0.45 0.008 260 / 26%);
     --scrollbar-thumb-hover: oklch(0.38 0.01 260 / 46%);
@@ -106,9 +111,9 @@
     --glass-blur: 24px;
     --glass-blur-clear: 14px;
     --glass-blur-thick: 36px;
-    --glass-saturate: 195%;
-    --glass-saturate-clear: 215%;
-    --glass-brightness: 1.04;
+    --glass-saturate: 190%;
+    --glass-saturate-clear: 210%;
+    --glass-brightness: 1.03;
     --glass-contrast: 1.02;
 
     /* Apple iOS 26 Liquid Motion timing & optical ripple tokens */
@@ -120,55 +125,59 @@
     --duration-normal: 240ms;
     --duration-slow: 360ms;
     --liquid-lens: oklch(1 0 0 / 48%);
-    --liquid-lens-tint: oklch(0.603 0.18 257.4 / 12%);
+    --liquid-lens-tint: oklch(0.545 0.18 257.4 / 12%);
     --liquid-ripple-core: oklch(1 0 0 / 62%);
-    --liquid-ripple-ring: oklch(0.68 0.14 255 / 18%);
+    --liquid-ripple-ring: oklch(0.62 0.15 255 / 18%);
 
-    --chart-1: oklch(0.603 0.218 257.4);
-    --chart-2: oklch(0.64 0.16 195);
-    --chart-3: oklch(0.56 0.2 285);
-    --chart-4: oklch(0.68 0.17 155);
-    --chart-5: oklch(0.7 0.18 55);
+    --chart-1: oklch(0.545 0.22 257.4);
+    --chart-2: oklch(0.60 0.16 195);
+    --chart-3: oklch(0.54 0.2 285);
+    --chart-4: oklch(0.62 0.17 155);
+    --chart-5: oklch(0.66 0.18 55);
     --radius: 0.75rem;
     --sidebar: oklch(0.975 0.003 260);
     --sidebar-foreground: oklch(0.2 0.005 260);
-    --sidebar-primary: oklch(0.603 0.218 257.4);
+    --sidebar-primary: oklch(0.545 0.22 257.4);
     --sidebar-primary-foreground: oklch(1 0 0);
-    --sidebar-accent: oklch(0.94 0.004 260);
+    --sidebar-accent: oklch(0.925 0.005 260);
     --sidebar-accent-foreground: oklch(0.2 0.005 260);
-    --sidebar-border: oklch(0.91 0.004 260);
-    --sidebar-ring: oklch(0.603 0.218 257.4);
+    --sidebar-border: oklch(0.905 0.004 260);
+    --sidebar-ring: oklch(0.545 0.22 257.4);
 }
 
 .dark {
     color-scheme: dark;
-    --background: oklch(0.15 0.003 260);
+    --background: oklch(0.14 0.003 260);
     --foreground: oklch(0.97 0.002 260);
-    --card: oklch(0.21 0.004 260);
+    --card: oklch(0.2 0.004 260);
     --card-foreground: oklch(0.97 0.002 260);
-    --popover: oklch(0.23 0.004 260);
+    --popover: oklch(0.23 0.005 260);
     --popover-foreground: oklch(0.97 0.002 260);
-    --primary: oklch(0.645 0.2 255);
+    --primary: oklch(0.568 0.205 255);
     --primary-foreground: oklch(1 0 0);
-    --secondary: oklch(0.28 0.004 260);
+    --link: oklch(0.71 0.175 252);
+    --secondary: oklch(0.265 0.005 260);
     --secondary-foreground: oklch(0.97 0.002 260);
-    --muted: oklch(0.28 0.004 260);
-    --muted-foreground: oklch(0.71 0.008 260);
-    --accent: oklch(0.28 0.004 260);
+    --muted: oklch(0.265 0.005 260);
+    --muted-foreground: oklch(0.72 0.008 260);
+    --accent: oklch(0.265 0.005 260);
     --accent-foreground: oklch(0.97 0.002 260);
     --destructive: oklch(0.69 0.2 23);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.645 0.2 255);
+    --border: oklch(1 0 0 / 12%);
+    --input: oklch(1 0 0 / 18%);
+    --ring: oklch(0.67 0.19 254);
 
     /* Apple Liquid Glass tokens (Dark) */
-    --glass-fill: oklch(0.24 0.008 260 / 58%);
-    --glass-fill-clear: oklch(0.28 0.01 260 / 36%);
-    --glass-fill-strong: oklch(0.22 0.006 260 / 78%);
-    --glass-control-fill: oklch(1 0 0 / 10%);
-    --glass-control-hover-fill: oklch(1 0 0 / 16%);
-    --glass-input-fill: oklch(1 0 0 / 8%);
-    --glass-edge: oklch(1 0 0 / 15%);
+    --glass-fill: oklch(0.235 0.008 260 / 62%);
+    --glass-fill-clear: oklch(0.275 0.01 260 / 40%);
+    --glass-fill-strong: oklch(0.215 0.006 260 / 80%);
+    --glass-control-fill: oklch(1 0 0 / 11%);
+    --glass-control-hover-fill: oklch(1 0 0 / 17%);
+    --glass-nested-control-fill: oklch(1 0 0 / 10%);
+    --glass-nested-control-hover-fill: oklch(1 0 0 / 17%);
+    --glass-input-fill: oklch(1 0 0 / 9%);
+    --glass-nested-input-fill: oklch(0 0 0 / 24%);
+    --glass-edge: oklch(1 0 0 / 16%);
     --glass-highlight: oklch(1 0 0 / 28%);
     --glass-rim-side: oklch(1 0 0 / 13%);
     --glass-rim-bottom: oklch(1 0 0 / 9%);
@@ -190,17 +199,17 @@
         0 10px 26px -6px oklch(0 0 0 / 54%),
         0 2px 8px -2px oklch(0 0 0 / 32%);
     --glass-input-inset: oklch(0 0 0 / 28%);
-    --glass-tab-pill-fill: oklch(1 0 0 / 18%);
-    --glass-tab-pill-ring: oklch(1 0 0 / 24%);
+    --glass-tab-pill-fill: oklch(1 0 0 / 19%);
+    --glass-tab-pill-ring: oklch(1 0 0 / 26%);
     --glass-tab-pill-shadow:
         0 6px 18px -4px oklch(0 0 0 / 50%),
         0 1px 2px oklch(0 0 0 / 28%);
-    --overlay-scrim: oklch(0 0 0 / 52%);
+    --overlay-scrim: oklch(0 0 0 / 54%);
     --scrollbar-track: transparent;
     --scrollbar-thumb: oklch(0.86 0.006 260 / 22%);
     --scrollbar-thumb-hover: oklch(0.92 0.006 260 / 38%);
     --scrollbar-thumb-active: oklch(0.96 0.004 260 / 54%);
-    --glass-brightness: 1.08;
+    --glass-brightness: 1.07;
     --glass-contrast: 1.04;
     --liquid-lens: oklch(1 0 0 / 26%);
     --liquid-lens-tint: oklch(0.72 0.15 255 / 14%);
@@ -212,14 +221,68 @@
     --chart-3: oklch(0.68 0.19 290);
     --chart-4: oklch(0.74 0.16 155);
     --chart-5: oklch(0.78 0.16 62);
-    --sidebar: oklch(0.18 0.004 260);
+    --sidebar: oklch(0.17 0.004 260);
     --sidebar-foreground: oklch(0.97 0.002 260);
-    --sidebar-primary: oklch(0.645 0.2 255);
+    --sidebar-primary: oklch(0.568 0.205 255);
     --sidebar-primary-foreground: oklch(1 0 0);
-    --sidebar-accent: oklch(0.27 0.004 260);
+    --sidebar-accent: oklch(0.255 0.005 260);
     --sidebar-accent-foreground: oklch(0.97 0.002 260);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.645 0.2 255);
+    --sidebar-border: oklch(1 0 0 / 12%);
+    --sidebar-ring: oklch(0.67 0.19 254);
+}
+
+/*
+ * Apple HIG Increased Contrast adaptation (Light & Dark).
+ * Raises text contrast toward 7:1+, strengthens borders & focus rings,
+ * and replaces translucent surfaces with crisp opaque layers.
+ */
+@media (prefers-contrast: more) {
+    :root {
+        --background: oklch(1 0 0);
+        --foreground: oklch(0.12 0.004 260);
+        --card: oklch(1 0 0);
+        --card-foreground: oklch(0.12 0.004 260);
+        --popover: oklch(1 0 0);
+        --popover-foreground: oklch(0.12 0.004 260);
+        --primary: oklch(0.45 0.23 257.4);
+        --link: oklch(0.45 0.23 257.4);
+        --muted: oklch(0.94 0.004 260);
+        --muted-foreground: oklch(0.38 0.01 260);
+        --destructive: oklch(0.45 0.22 25);
+        --border: oklch(0.6 0.008 260);
+        --input: oklch(0.52 0.008 260);
+        --ring: oklch(0.45 0.23 257.4);
+        --glass-edge: oklch(0.42 0.01 260 / 65%);
+        --scrollbar-thumb: oklch(0.36 0.01 260 / 55%);
+        --scrollbar-thumb-hover: oklch(0.26 0.01 260 / 75%);
+        --sidebar-border: oklch(0.6 0.008 260);
+        --sidebar-primary: oklch(0.45 0.23 257.4);
+        --sidebar-ring: oklch(0.45 0.23 257.4);
+    }
+
+    .dark {
+        --background: oklch(0.08 0.002 260);
+        --foreground: oklch(0.995 0 0);
+        --card: oklch(0.14 0.003 260);
+        --card-foreground: oklch(0.995 0 0);
+        --popover: oklch(0.17 0.004 260);
+        --popover-foreground: oklch(0.995 0 0);
+        --primary: oklch(0.51 0.21 256);
+        --link: oklch(0.8 0.15 252);
+        --muted: oklch(0.22 0.004 260);
+        --muted-foreground: oklch(0.85 0.006 260);
+        --destructive: oklch(0.76 0.19 23);
+        --border: oklch(1 0 0 / 34%);
+        --input: oklch(1 0 0 / 42%);
+        --ring: oklch(0.78 0.17 252);
+        --glass-edge: oklch(1 0 0 / 44%);
+        --scrollbar-thumb: oklch(0.92 0.004 260 / 48%);
+        --scrollbar-thumb-hover: oklch(0.98 0.002 260 / 72%);
+        --sidebar: oklch(0.11 0.003 260);
+        --sidebar-border: oklch(1 0 0 / 34%);
+        --sidebar-primary: oklch(0.51 0.21 256);
+        --sidebar-ring: oklch(0.78 0.17 252);
+    }
 }
 
 /*
@@ -267,11 +330,15 @@
             contrast(var(--glass-surface-contrast, var(--glass-contrast)));
     }
 
-    @media (prefers-reduced-transparency: reduce) {
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
         background-color: var(--popover);
         background-image: none;
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
+    }
+
+    @media (prefers-contrast: more) {
+        --tw-ring-shadow: 0 0 0 1.5px var(--border);
     }
 }
 
@@ -342,6 +409,19 @@
         }
     }
 
+    /* Apple HIG layer discipline: avoid blur-on-blur when nested inside a glass surface. */
+    [data-glass]:not([data-glass="off"]) & {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background-color: var(--glass-nested-control-fill);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        [data-glass]:not([data-glass="off"]) &:hover:not(:disabled):not([aria-disabled="true"]) {
+            background-color: var(--glass-nested-control-hover-fill);
+        }
+    }
+
     @media (prefers-reduced-motion: no-preference) {
         &:not(.liquid-btn):is(button, a, [role="button"], [role="tab"]):active:not(:disabled):not([aria-disabled="true"]):not([aria-haspopup]) {
             scale: 0.965;
@@ -352,11 +432,23 @@
         }
     }
 
-    @media (prefers-reduced-transparency: reduce) {
+    @media (prefers-reduced-motion: reduce) {
+        transition-duration: 0ms;
+    }
+
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
         background-color: var(--background);
         background-image: none;
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
+
+        [data-glass]:not([data-glass="off"]) & {
+            background-color: var(--background);
+        }
+    }
+
+    @media (prefers-contrast: more) {
+        border-color: var(--border);
     }
 }
 
@@ -376,7 +468,7 @@
         transparent 48%
     );
 
-    @media (prefers-reduced-transparency: reduce) {
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
         background-image: none;
     }
 }
@@ -414,11 +506,29 @@
             saturate(var(--glass-surface-saturate, 175%));
     }
 
-    @media (prefers-reduced-transparency: reduce) {
+    [data-glass]:not([data-glass="off"]) & {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background-color: var(--glass-nested-input-fill);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition-duration: 0ms;
+    }
+
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
         background-color: var(--background);
         background-image: none;
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
+
+        [data-glass]:not([data-glass="off"]) & {
+            background-color: var(--background);
+        }
+    }
+
+    @media (prefers-contrast: more) {
+        border-color: var(--input);
     }
 }
 
@@ -437,7 +547,7 @@
     @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
         background-color: var(
             --glass-surface-fill,
-            color-mix(in oklch, var(--background) 68%, transparent)
+            color-mix(in oklch, var(--background) 70%, transparent)
         );
         background-image: linear-gradient(
             180deg,
@@ -454,11 +564,40 @@
             brightness(var(--glass-surface-brightness, var(--glass-brightness)));
     }
 
-    @media (prefers-reduced-transparency: reduce) {
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
         background-color: var(--background);
         background-image: none;
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
+    }
+}
+
+/*
+ * Apple HIG Scroll Edge Effect for sticky navigation bars.
+ * Softly feathers scrolling content beneath the bar so controls stay legible
+ * without a harsh visual seam. Disabled in Reduced Transparency & High Contrast.
+ */
+@utility glass-bar-edge {
+    position: relative;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        top: 100%;
+        height: 14px;
+        pointer-events: none;
+        background: linear-gradient(
+            180deg,
+            color-mix(in oklch, var(--background) 38%, transparent) 0%,
+            transparent 100%
+        );
+    }
+
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+        &::after {
+            display: none;
+        }
     }
 }
 
@@ -592,8 +731,13 @@
         transition-duration: 180ms;
     }
 
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-        transition-duration: 0ms;
+        transition-duration: 120ms;
     }
 }
 
@@ -778,6 +922,18 @@
         }
     }
 
+    /* Keep connected button/toggle bars seamlessly fused without shifting neighbors */
+    :is([data-slot="button-group"], [data-slot="toggle-group"][data-spacing="0"]) & {
+        translate: 0 0;
+        &[data-liquid-pressed="true"] {
+            scale: 1;
+        }
+        &[data-liquid-settle="a"],
+        &[data-liquid-settle="b"] {
+            animation: none;
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         translate: 0 0;
         scale: 1;
@@ -847,7 +1003,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        transition-duration: 0ms;
+        transition-property: opacity;
+        transition-duration: 140ms;
         &[data-starting-style],
         &[data-ending-style] {
             scale: 1;
@@ -926,7 +1083,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        transition-duration: 0ms;
+        transition-property: opacity;
+        transition-duration: 120ms;
         &[data-starting-style],
         &[data-ending-style] {
             scale: 1;
@@ -1036,6 +1194,9 @@
   html {
     @apply font-sans;
     overflow-x: clip;
+    font-optical-sizing: auto;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     }

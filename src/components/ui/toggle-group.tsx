@@ -10,6 +10,7 @@ import {
   type LiquidGlassProp,
   type LiquidGlassProps,
 } from "@/lib/liquid-glass"
+import { createLiquidPointerHandlers } from "@/lib/liquid-motion"
 
 const ToggleGroupContext = React.createContext<
   VariantProps<typeof toggleVariants> & {
@@ -75,6 +76,12 @@ function ToggleGroupItem({
   variant = "default",
   size = "default",
   glass,
+  onPointerMove,
+  onPointerDown,
+  onPointerUp,
+  onPointerLeave,
+  onPointerCancel,
+  onBlur,
   ...props
 }: TogglePrimitive.Props &
   VariantProps<typeof toggleVariants> &
@@ -83,6 +90,15 @@ function ToggleGroupItem({
   const resolvedGlass = resolveLiquidGlass(glass, {
     surface: "control",
     glassClassName: "border",
+  })
+  const liquidEnabled = glass !== false && context.glass !== false
+  const liquidHandlers = createLiquidPointerHandlers(liquidEnabled, {
+    onPointerMove,
+    onPointerDown,
+    onPointerUp,
+    onPointerLeave,
+    onPointerCancel,
+    onBlur,
   })
 
   return (
@@ -93,15 +109,17 @@ function ToggleGroupItem({
       data-spacing={context.spacing}
       data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "shrink-0 liquid-press group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-l-lg group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-lg group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-r-lg group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-lg group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t",
+        "shrink-0 group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-l-lg group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-lg group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-r-lg group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-lg group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t",
         toggleVariants({
           variant: context.variant || variant,
           size: context.size || size,
         }),
+        liquidEnabled && "liquid-btn",
         resolvedGlass.className,
         className
       )}
       {...props}
+      {...liquidHandlers}
     >
       {children}
     </TogglePrimitive>

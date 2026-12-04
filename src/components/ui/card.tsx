@@ -11,7 +11,8 @@ function Card({
 }: React.ComponentProps<"div"> &
   LiquidGlassProps & { size?: "default" | "sm" }) {
   const resolvedGlass = resolveLiquidGlass(glass, {
-    solidClassName: "bg-card ring-1 ring-foreground/10",
+    solidClassName:
+      "bg-card ring-1 ring-foreground/10 dark:shadow-[inset_0_1px_0_0_oklch(1_0_0/0.06)]",
   })
 
   return (
