@@ -5,17 +5,22 @@ import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
 
 function Empty({
   className,
+  size = "default",
   glass,
   ...props
-}: React.ComponentProps<"div"> & LiquidGlassProps) {
+}: React.ComponentProps<"div"> &
+  LiquidGlassProps & {
+    size?: "sm" | "default" | "lg"
+  }) {
   const resolvedGlass = resolveLiquidGlass(glass)
 
   return (
     <div
       data-slot="empty"
+      data-size={size}
       data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-xl border-dashed p-6 text-center text-balance",
+        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-xl border-dashed p-6 text-center text-balance data-[size=lg]:p-10 data-[size=sm]:gap-2.5 data-[size=sm]:p-4",
         resolvedGlass.className,
         className
       )}
@@ -79,7 +84,7 @@ function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
 
 function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
-    <div
+    <p
       data-slot="empty-description"
       className={cn(
         "text-sm/relaxed text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
@@ -110,4 +115,5 @@ export {
   EmptyDescription,
   EmptyContent,
   EmptyMedia,
+  emptyMediaVariants,
 }

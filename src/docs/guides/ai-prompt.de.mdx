@@ -3,7 +3,7 @@ title: KI-Prompt
 description: Regel- und Prompt-Vorlagen für KI-Coding-Assistenten wie Cursor, Claude Code, Codex und Antigravity.
 ---
 
-Füge diese Regeln in `AGENTS.md`, `CLAUDE.md` oder `.cursor/rules` ein, damit KI-Assistenten `@asukacc/liquid-sc`, die Base-UI-`render`-Syntax, die `glass`-Prop und `LiquidLocaleProvider` korrekt verwenden. Der statische Index [`/llms.txt`](/llms.txt) steht ebenfalls bereit.
+Füge diese Regeln in `AGENTS.md`, `CLAUDE.md` oder `.cursor/rules` ein, damit KI-Assistenten `@asukacc/liquid-sc`, die Base-UI-`render`-Syntax, die `glass`-Prop, die integrierten Erweiterungs-Props und `LiquidLocaleProvider` korrekt verwenden. Der statische Index [`/llms.txt`](/llms.txt) steht ebenfalls bereit.
 
 ## Projektregel-Prompt
 
@@ -13,6 +13,7 @@ Füge diese Regeln in `AGENTS.md`, `CLAUDE.md` oder `.cursor/rules` ein, damit K
 - Komponenten immer aus `@asukacc/liquid-sc/<slug>` (oder `@asukacc/liquid-sc`) importieren und `@import "@asukacc/liquid-sc/styles.css";` im globalen CSS laden.
 - Basiert auf `@base-ui/react` (NICHT Radix UI). Für benutzerdefinierte Trigger `render={<Button />}` statt `asChild` verwenden.
 - Einheitliche Liquid-Glass-Prop (pro Komponente): `glass?: boolean | "regular" | "clear" | "thick"`. Overlays sind standardmäßig aktiv (`glass={false}` zum Deaktivieren); Karten, Eingaben und Tabellen sind standardmäßig opak (`glass` zum Aktivieren). Kein globaler Umschalter.
-- Globale Mehrsprachigkeit & Benachrichtigungen: `LiquidLocaleProvider` aus `@asukacc/liquid-sc/locale` (`defaultLocale="auto"` erkennt automatisch 9 Browsersprachen inkl. RTL sowie integrierte Texte für `Toast`/`Dialog`/`Pagination`).
-- Nur semantische Farbtokens und `--glass-*`-Variablen verwenden.
+- Integrierte Erweiterungs-Props nutzen statt selbst zu bauen: `Input` (`type="password"` mit automatischem Umschalter, `clearable`, `startAddon`/`endAddon`, `loading`, `showCount`), `Textarea` (`autoResize`, `clearable`, `showCount`, `loading`), `Button` (`loading`, `loadingText`), `Checkbox` (`indeterminate`, `CheckboxGroup`), `Switch` (`loading`), `Slider` (`showTooltip`, `marks`), `Alert`/`Badge`/`Progress` (`success`/`warning`/`info`, `closable`, `value={null}`), `Toast` (`position`, `toast.success/info/warning/error/loading`), `Dialog`/`Sheet`/`Drawer` (`size`, `*Body`), `Table` (`striped`, `stickyHeader`, `density`), `Skeleton` (`animation="shimmer"`), sowie KI-Komponenten (`BubbleTyping`, `MessageActions`, `MessageCopyButton`, `Attachment` `progress`/`AttachmentRemove`, `MessageScrollerButton` `unreadCount`, `QuestionnaireReset`).
+- Globale Mehrsprachigkeit & Benachrichtigungen: `LiquidLocaleProvider` aus `@asukacc/liquid-sc/locale` (`defaultLocale="auto"` erkennt automatisch 9 Browsersprachen inkl. RTL sowie integrierte Texte für `Input`/`Textarea`/`Toast`/`Alert`/`Dialog`/`Pagination`/`Sidebar`/`Calendar`/`Message`).
+- Nur semantische Farbtokens (inkl. `--success`, `--warning`, `--info`), diffusen Fokus-Glow (`--focus-ring-glow` / `shadow-focus`) und `--glass-*`-Variablen verwenden.
 ```

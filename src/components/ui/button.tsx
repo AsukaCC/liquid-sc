@@ -4,6 +4,7 @@ import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+import { Spinner } from "@/components/ui/spinner"
 import {
   isLiquidGlassVariant,
   resolveLiquidGlass,
@@ -29,10 +30,10 @@ const buttonVariants = cva(
       },
       size: {
         default:
-          "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 pointer-coarse:h-10 pointer-coarse:px-3.5",
-        xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 pointer-coarse:h-8 pointer-coarse:px-2.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 pointer-coarse:h-9 pointer-coarse:px-3 [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "h-9 gap-1.5 px-3 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5 pointer-coarse:h-11 pointer-coarse:px-4",
+          "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 pointer-coarse:h-10 pointer-coarse:px-3.5",
+        xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 pointer-coarse:h-8 pointer-coarse:px-2.5 [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 pointer-coarse:h-9 pointer-coarse:px-3 [&_svg:not([class*='size-'])]:size-3.5",
+        lg: "h-9 gap-1.5 px-3 has-data-[icon=inline-end]:pe-2.5 has-data-[icon=inline-start]:ps-2.5 pointer-coarse:h-11 pointer-coarse:px-4",
         icon: "size-8 pointer-coarse:size-10",
         "icon-xs":
           "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg pointer-coarse:size-8 [&_svg:not([class*='size-'])]:size-3",
@@ -53,6 +54,11 @@ function Button({
   variant = "default",
   size = "default",
   glass = true,
+  loading = false,
+  loadingText,
+  spinnerPlacement = "start",
+  disabled,
+  children,
   onPointerMove,
   onPointerDown,
   onPointerUp,
@@ -62,7 +68,14 @@ function Button({
   ...props
 }: ButtonPrimitive.Props &
   VariantProps<typeof buttonVariants> &
-  LiquidGlassProps) {
+  LiquidGlassProps & {
+    /** Show an inline spinner, set `aria-busy`, and disable interaction. */
+    loading?: boolean
+    /** Optional replacement label rendered while `loading` is true. */
+    loadingText?: React.ReactNode
+    /** Position of the spinner relative to button text while `loading` is true. */
+    spinnerPlacement?: "start" | "end"
+  }) {
   const isExplicitVariant = isLiquidGlassVariant(glass)
   const resolvedGlass = (() => {
     if (glass === false) {
@@ -104,7 +117,9 @@ function Button({
     return resolveLiquidGlass(undefined)
   })()
 
-  const liquidEnabled = glass !== false && variant !== "link"
+  const isDisabled = Boolean(disabled || loading)
+  const isIconSize = typeof size === "string" && size.startsWith("icon")
+  const liquidEnabled = glass !== false && variant !== "link" && !isDisabled
   const liquidHandlers = createLiquidPointerHandlers(liquidEnabled, {
     onPointerMove,
     onPointerDown,
@@ -114,10 +129,27 @@ function Button({
     onBlur,
   })
 
+  const content = loading ? (
+    isIconSize ? (
+      <Spinner />
+    ) : (
+      <>
+        {spinnerPlacement === "start" && <Spinner />}
+        {loadingText ?? children}
+        {spinnerPlacement === "end" && <Spinner />}
+      </>
+    )
+  ) : (
+    children
+  )
+
   return (
     <ButtonPrimitive
       data-slot="button"
       data-glass={resolvedGlass.dataGlass}
+      data-loading={loading ? "" : undefined}
+      aria-busy={loading || undefined}
+      disabled={isDisabled}
       className={cn(
         buttonVariants({ variant, size }),
         liquidEnabled && "liquid-btn",
@@ -126,7 +158,9 @@ function Button({
       )}
       {...props}
       {...liquidHandlers}
-    />
+    >
+      {content}
+    </ButtonPrimitive>
   )
 }
 

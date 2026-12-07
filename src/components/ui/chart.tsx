@@ -1,7 +1,11 @@
+"use client"
+
 import * as React from "react"
 import { cn } from "cn"
 import * as RechartsPrimitive from "recharts"
 import type { TooltipValueType } from "recharts"
+
+import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
 
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: "", dark: ".dark" } as const
@@ -127,8 +131,10 @@ function ChartTooltipContent({
   color,
   nameKey,
   labelKey,
+  glass,
 }: React.ComponentProps<typeof RechartsPrimitive.Tooltip> &
-  React.ComponentProps<"div"> & {
+  React.ComponentProps<"div"> &
+  LiquidGlassProps & {
     hideLabel?: boolean
     hideIndicator?: boolean
     indicator?: "line" | "dot" | "dashed"
@@ -142,6 +148,10 @@ function ChartTooltipContent({
     "accessibilityLayer"
   >) {
   const { config } = useChart()
+  const resolvedGlass = resolveLiquidGlass(glass, {
+    solidClassName: "border border-border/50 bg-background shadow-xl",
+    glassClassName: "rounded-xl",
+  })
 
   const tooltipLabel = React.useMemo(() => {
     if (hideLabel || !payload?.length) {
@@ -187,8 +197,11 @@ function ChartTooltipContent({
 
   return (
     <div
+      data-slot="chart-tooltip-content"
+      data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "grid min-w-32 items-start gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl",
+        "grid min-w-32 items-start gap-1.5 rounded-lg px-2.5 py-1.5 text-xs",
+        resolvedGlass.className,
         className
       )}
     >
@@ -209,7 +222,9 @@ function ChartTooltipContent({
                   indicator === "dot" && "items-center"
                 )}
               >
-                {formatter && item?.value !== undefined && item.name ? (
+                {formatter &&
+                item?.value !== undefined &&
+                item.name !== undefined ? (
                   formatter(item.value, item.name, item, index, item.payload)
                 ) : (
                   <>
@@ -306,17 +321,19 @@ function ChartLegendContent({
                 "flex items-center gap-1.5 [&>svg]:h-3 [&>svg]:w-3 [&>svg]:text-muted-foreground"
               )}
             >
-              {itemConfig?.icon && !hideIcon ? (
-                <itemConfig.icon />
-              ) : (
-                <div
-                  className="h-2 w-2 shrink-0 rounded-[2px]"
-                  style={{
-                    backgroundColor: item.color,
-                  }}
-                />
-              )}
-              {itemConfig?.label}
+              {!hideIcon ? (
+                itemConfig?.icon ? (
+                  <itemConfig.icon />
+                ) : (
+                  <div
+                    className="h-2 w-2 shrink-0 rounded-[2px]"
+                    style={{
+                      backgroundColor: item.color,
+                    }}
+                  />
+                )
+              ) : null}
+              {itemConfig?.label ?? item.value}
             </div>
           )
         })}
@@ -367,4 +384,5 @@ export {
   ChartLegend,
   ChartLegendContent,
   ChartStyle,
+  useChart,
 }

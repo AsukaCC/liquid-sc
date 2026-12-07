@@ -11,12 +11,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import {
-  InputGroup,
-  InputGroupAddon,
-} from "@/components/ui/input-group"
+import { InputGroup, InputGroupAddon } from "@/components/ui/input-group"
 import { useLiquidLocale } from "@/components/ui/locale"
-import { SearchIcon, CheckIcon } from "lucide-react"
+import { Spinner } from "@/components/ui/spinner"
+import { SearchIcon, CheckIcon, XIcon } from "lucide-react"
 
 import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
 
@@ -63,20 +61,17 @@ function CommandDialog({
 
   return (
     <Dialog {...props}>
-      <DialogHeader className="sr-only">
-        <DialogTitle>{title ?? messages.commandPalette}</DialogTitle>
-        <DialogDescription>
-          {description ?? messages.commandSearchDescription}
-        </DialogDescription>
-      </DialogHeader>
       <DialogContent
         glass={glass}
-        className={cn(
-          "top-[38%] overflow-hidden rounded-2xl! p-0",
-          className
-        )}
+        className={cn("top-[38%] overflow-hidden rounded-2xl! p-0", className)}
         showCloseButton={showCloseButton}
       >
+        <DialogHeader className="sr-only">
+          <DialogTitle>{title ?? messages.commandPalette}</DialogTitle>
+          <DialogDescription>
+            {description ?? messages.commandSearchDescription}
+          </DialogDescription>
+        </DialogHeader>
         {children}
       </DialogContent>
     </Dialog>
@@ -85,13 +80,35 @@ function CommandDialog({
 
 function CommandInput({
   className,
+  clearable = false,
+  loading = false,
+  onClear,
+  value,
+  onValueChange,
   ...props
-}: React.ComponentProps<typeof CommandPrimitive.Input>) {
+}: React.ComponentProps<typeof CommandPrimitive.Input> & {
+  clearable?: boolean
+  loading?: boolean
+  onClear?: () => void
+}) {
+  const { messages } = useLiquidLocale()
+  const inputRef = React.useRef<HTMLInputElement | null>(null)
+  const [internalHasValue, setInternalHasValue] = React.useState(false)
+  const isControlled = value !== undefined
+  const hasValue = isControlled ? String(value).length > 0 : internalHasValue
+  const showClear = clearable && hasValue && !props.disabled
+
   return (
     <div data-slot="command-input-wrapper" className="p-1 pb-0">
-      <InputGroup className="h-8! rounded-lg! border-input/30 bg-input/30 shadow-none! *:data-[slot=input-group-addon]:pl-2!">
+      <InputGroup className="h-8! rounded-lg! border-input/30 bg-input/30 shadow-none! *:data-[slot=input-group-addon]:ps-2!">
         <CommandPrimitive.Input
+          ref={inputRef}
           data-slot="command-input"
+          value={value}
+          onValueChange={(next) => {
+            if (!isControlled) setInternalHasValue(next.length > 0)
+            onValueChange?.(next)
+          }}
           className={cn(
             "w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
             className
@@ -101,8 +118,54 @@ function CommandInput({
         <InputGroupAddon>
           <SearchIcon className="size-4 shrink-0 opacity-50" />
         </InputGroupAddon>
+        {(loading || showClear) && (
+          <InputGroupAddon align="inline-end">
+            {showClear && (
+              <button
+                type="button"
+                aria-label={messages.clearInput}
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => {
+                  const node = inputRef.current
+                  if (node) {
+                    const setter = Object.getOwnPropertyDescriptor(
+                      window.HTMLInputElement.prototype,
+                      "value"
+                    )?.set
+                    setter?.call(node, "")
+                    node.dispatchEvent(new Event("input", { bubbles: true }))
+                    node.focus()
+                  }
+                  if (!isControlled) setInternalHasValue(false)
+                  onValueChange?.("")
+                  onClear?.()
+                }}
+                className="inline-flex size-5 liquid-press items-center justify-center rounded-sm text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/25"
+              >
+                <XIcon className="size-3.5" />
+              </button>
+            )}
+            {loading && <Spinner className="size-3.5 text-muted-foreground" />}
+          </InputGroupAddon>
+        )}
       </InputGroup>
     </div>
+  )
+}
+
+function CommandLoading({
+  className,
+  ...props
+}: React.ComponentProps<typeof CommandPrimitive.Loading>) {
+  return (
+    <CommandPrimitive.Loading
+      data-slot="command-loading"
+      className={cn(
+        "py-6 text-center text-sm text-muted-foreground",
+        className
+      )}
+      {...props}
+    />
   )
 }
 
@@ -114,7 +177,7 @@ function CommandList({
     <CommandPrimitive.List
       data-slot="command-list"
       className={cn(
-        "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none",
+        "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto overscroll-contain outline-none",
         className
       )}
       {...props}
@@ -173,13 +236,13 @@ function CommandItem({
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "group/command-item relative flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm transition-colors duration-150 outline-hidden select-none pointer-coarse:py-2 in-data-[slot=dialog-content]:rounded-lg! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:bg-muted data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-selected:*:[svg]:text-foreground",
+        "group/command-item relative flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-hidden transition-colors duration-150 select-none in-data-[slot=dialog-content]:rounded-lg! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 pointer-coarse:py-2 data-selected:bg-muted data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-selected:*:[svg]:text-foreground",
         className
       )}
       {...props}
     >
       {children}
-      <CheckIcon className="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
+      <CheckIcon className="ms-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
     </CommandPrimitive.Item>
   )
 }
@@ -192,7 +255,7 @@ function CommandShortcut({
     <span
       data-slot="command-shortcut"
       className={cn(
-        "ml-auto text-xs tracking-widest text-muted-foreground group-data-selected/command-item:text-foreground",
+        "ms-auto text-xs tracking-widest text-muted-foreground group-data-selected/command-item:text-foreground",
         className
       )}
       {...props}
@@ -205,6 +268,7 @@ export {
   CommandDialog,
   CommandInput,
   CommandList,
+  CommandLoading,
   CommandEmpty,
   CommandGroup,
   CommandItem,

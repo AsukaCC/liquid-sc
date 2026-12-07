@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
 import { cn } from "cn"
@@ -9,14 +11,14 @@ function Avatar({
   size = "default",
   ...props
 }: AvatarPrimitive.Root.Props & {
-  size?: "default" | "sm" | "lg"
+  size?: "xs" | "sm" | "default" | "lg" | "xl"
 }) {
   return (
     <AvatarPrimitive.Root
       data-slot="avatar"
       data-size={size}
       className={cn(
-        "group/avatar relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:border-border after:mix-blend-darken data-[size=lg]:size-10 data-[size=sm]:size-6 dark:after:mix-blend-lighten",
+        "group/avatar relative flex size-8 shrink-0 rounded-full select-none after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:border after:border-border after:mix-blend-darken data-[size=lg]:size-10 data-[size=sm]:size-6 data-[size=xl]:size-12 data-[size=xs]:size-5 dark:after:mix-blend-lighten",
         className
       )}
       {...props}
@@ -61,15 +63,33 @@ function AvatarFallback({
   )
 }
 
-function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
+const AVATAR_BADGE_VARIANT = {
+  default: "bg-primary text-primary-foreground",
+  success: "bg-success text-primary-foreground",
+  warning: "bg-warning text-primary-foreground",
+  destructive: "bg-destructive text-primary-foreground",
+  muted: "bg-muted-foreground text-background",
+} as const
+
+function AvatarBadge({
+  className,
+  variant = "default",
+  ...props
+}: React.ComponentProps<"span"> & {
+  variant?: keyof typeof AVATAR_BADGE_VARIANT
+}) {
   return (
     <span
       data-slot="avatar-badge"
+      data-variant={variant}
       className={cn(
-        "absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground bg-blend-color ring-2 ring-background select-none",
+        "absolute end-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full ring-2 ring-background select-none",
+        AVATAR_BADGE_VARIANT[variant],
+        "group-data-[size=xs]/avatar:size-1.5 group-data-[size=xs]/avatar:[&>svg]:hidden",
         "group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden",
         "group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2",
         "group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2",
+        "group-data-[size=xl]/avatar:size-3.5 group-data-[size=xl]/avatar:[&>svg]:size-2.5",
         className
       )}
       {...props}

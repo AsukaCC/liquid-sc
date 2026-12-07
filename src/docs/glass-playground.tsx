@@ -1342,16 +1342,22 @@ function DemoRenderer({
       )
     case "badge":
       return (
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <Badge glass={glass}>{copy.status}</Badge>
-          <Badge variant="outline" glass={glass}>
-            {copy.outlineAction}
+          <Badge variant="success" dot glass={glass}>
+            {copy.confirm}
           </Badge>
-          <Badge variant="secondary" glass={glass}>
-            {copy.secondaryAction}
+          <Badge variant="warning" dot glass={glass}>
+            {copy.itemTwo}
+          </Badge>
+          <Badge variant="info" dot glass={glass}>
+            {copy.itemOne}
           </Badge>
           <Badge variant="destructive" glass={glass}>
             {copy.destructiveAction}
+          </Badge>
+          <Badge variant="outline" glass={glass}>
+            {copy.outlineAction}
           </Badge>
         </div>
       )
@@ -1366,7 +1372,7 @@ function DemoRenderer({
       )
     case "alert":
       return (
-        <Alert glass={glass} className="max-w-md">
+        <Alert glass={glass} variant="info" closable className="max-w-md">
           <SparklesIcon />
           <AlertTitle>{copy.title}</AlertTitle>
           <AlertDescription>{copy.subtitle}</AlertDescription>
@@ -1412,9 +1418,14 @@ function DemoRenderer({
           <CardContent className="flex flex-col gap-3">
             <div className="flex items-center justify-between text-xs font-medium">
               <span>{copy.brightness}</span>
-              <span>72%</span>
+              <span className="text-muted-foreground">0–100%</span>
             </div>
-            <Slider glass={glass} defaultValue={[72]} />
+            <Slider
+              glass={glass}
+              defaultValue={72}
+              showTooltip
+              tooltipFormatter={(v) => `${v}%`}
+            />
           </CardContent>
         </Card>
       )
@@ -1461,12 +1472,31 @@ function DemoRenderer({
       )
     case "input":
       return (
-        <Input glass={glass} placeholder={copy.search} className="max-w-xs" />
+        <div className="flex w-full max-w-xs flex-col gap-2.5">
+          <Input
+            glass={glass}
+            clearable
+            startAddon={<SearchIcon />}
+            defaultValue="Liquid Glass"
+            placeholder={copy.search}
+          />
+          <Input
+            glass={glass}
+            type="password"
+            clearable
+            defaultValue="sk-liquid-2026"
+            placeholder="••••••••"
+          />
+        </div>
       )
     case "textarea":
       return (
         <Textarea
           glass={glass}
+          clearable
+          showCount
+          maxLength={140}
+          defaultValue={copy.subtitle}
           placeholder={copy.subtitle}
           className="max-w-sm"
         />
@@ -1575,12 +1605,15 @@ function DemoRenderer({
     case "progress":
       return (
         <Card glass={glass} size="sm" className="w-full max-w-xs">
-          <CardContent className="flex flex-col gap-2">
-            <div className="flex justify-between text-xs font-medium">
-              <span>{copy.brightness}</span>
-              <span>68%</span>
+          <CardContent className="flex flex-col gap-3">
+            <div className="flex flex-col gap-1.5">
+              <div className="flex justify-between text-xs font-medium">
+                <span>{copy.brightness}</span>
+                <span className="tabular-nums">68%</span>
+              </div>
+              <Progress value={68} glass={glass} />
             </div>
-            <Progress value={68} glass={glass} />
+            <Progress value={null} variant="info" size="sm" glass={glass} />
           </CardContent>
         </Card>
       )
@@ -1746,7 +1779,7 @@ function generateSnippet(
     case "popover":
       return `import { Button } from "${packageName}/button"\nimport { Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from ${from}\n\nexport function Example() {\n  return (\n    <Popover>\n      <PopoverTrigger render={<Button variant="outline"${prop} />}>${copy.open}</PopoverTrigger>\n      <PopoverContent${prop}>\n        <PopoverHeader>\n          <PopoverTitle>${copy.title}</PopoverTitle>\n          <PopoverDescription>${copy.subtitle}</PopoverDescription>\n        </PopoverHeader>\n      </PopoverContent>\n    </Popover>\n  )\n}`
     case "input":
-      return `import { Input } from ${from}\n\nexport function Example() {\n  return <Input${prop} placeholder="${copy.search}" />\n}`
+      return `import { SearchIcon } from "lucide-react"\nimport { Input } from ${from}\n\nexport function Example() {\n  return (\n    <div className="flex flex-col gap-2.5">\n      <Input${prop} clearable startAddon={<SearchIcon />} placeholder="${copy.search}" />\n      <Input${prop} type="password" clearable placeholder="••••••••" />\n    </div>\n  )\n}`
     case "tabs":
       return `import { Tabs, TabsList, TabsTrigger } from ${from}\n\nexport function Example() {\n  return (\n    <Tabs defaultValue="one">\n      <TabsList${prop}>\n        <TabsTrigger value="one">${copy.tabOne}</TabsTrigger>\n        <TabsTrigger value="two">${copy.tabTwo}</TabsTrigger>\n      </TabsList>\n    </Tabs>\n  )\n}`
     case "toast":

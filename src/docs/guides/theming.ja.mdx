@@ -35,7 +35,9 @@ description: CSS 変数で色、角丸、リキッドグラスの素材をカス
 | `--muted`、`--muted-foreground` | 淡い背景と補助的な文字。 |
 | `--accent`、`--accent-foreground` | メニューやリストでホバー・ハイライトされた項目。 |
 | `--destructive` | 破壊的な操作とエラー。 |
+| `--success`、`--warning`、`--info` | 成功・警告・情報のセマンティックカラー（`Alert`、`Badge`、`Progress`、`Toast`、`AvatarBadge`、`AlertDialogMedia` で使用）。 |
 | `--border`、`--input`、`--ring` | 枠線、入力欄の枠線、フォーカスリング。 |
+| `--focus-ring-glow`、`--focus-ring-glow-destructive` | フォームフォーカス時の軽やかな拡散グロー（Tailwind の `shadow-focus`、`shadow-focus-destructive` に対応）。 |
 | `--radius` | 基本の角丸。`rounded-*` の段階はここから計算されます。 |
 
 ## コンポーネント単位の共通 `glass` プロパティ
@@ -91,6 +93,7 @@ description: CSS 変数で色、角丸、リキッドグラスの素材をカス
 | `glass-sheen` | `default`、`secondary` ボタンやアクセントコントロール上端のハイライト。 |
 | `glass-input` | 入力欄、テキストエリア、セレクトトリガー。 |
 | `glass-bar` | 固定ナビゲーションバー、メニューバー、サイドバー。 |
+| `liquid-shimmer`、`liquid-progress-indeterminate` | スケルトンシマーおよび不定プログレスバーのアニメーション（`prefers-reduced-motion` 対応）。 |
 
 ```tsx
 <header className="sticky top-0 z-40 glass-bar border-b">…</header>

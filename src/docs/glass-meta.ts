@@ -361,6 +361,67 @@ export function getComponentCategory(slug: string): ComponentCategory {
   return COMPONENT_CATEGORIES[slug] ?? "layout"
 }
 
+const COMPONENT_ENHANCED_PROPS: Record<string, string> = {
+  input:
+    '`clearable`, `onClear`, `passwordToggle` (auto-enabled for `type="password"`), `passwordVisible`, `onPasswordVisibleChange`, `startAddon`, `endAddon`, `loading`, `showCount` (with `maxLength`), `inputClassName`; built-in diffused focus glow (`--focus-ring-glow` / `shadow-focus`)',
+  textarea:
+    "`clearable`, `onClear`, `showCount` (with `maxLength`), `loading`, `autoResize`, `textareaClassName`; built-in diffused focus glow (`--focus-ring-glow` / `shadow-focus`)",
+  button: "`loading`, `loadingText`, `spinnerPlacement`",
+  checkbox: "`indeterminate` (minus icon), `CheckboxGroup`",
+  "radio-group": '`orientation?: "vertical" | "horizontal"`',
+  switch: "`loading`",
+  slider:
+    "single-value & range support, `showTooltip`, `tooltipFormatter`, `marks` (`SliderMark`)",
+  "input-otp":
+    "`size`, `mask`, `placeholderChar`, regex exports (`REGEXP_ONLY_CHARS`, `REGEXP_ONLY_DIGITS`, `REGEXP_ONLY_DIGITS_AND_CHARS`)",
+  select: '`SelectTrigger` `loading`, `size="sm" | "default" | "lg"`',
+  "native-select": '`size="sm" | "default" | "lg"`, `selectClassName`',
+  combobox: "`ComboboxInput` `loading`, `ComboboxClear`",
+  command: "`CommandInput` `clearable` & `loading`, `CommandLoading`",
+  label: "`required`",
+  alert:
+    "semantic variants (`default`, `destructive`, `success`, `warning`, `info`), `closable`, `onClose`, `alertVariants`",
+  badge:
+    "semantic variants (`success`, `warning`, `info`), `size`, `dot`, `closable`, `onClose`",
+  progress:
+    "indeterminate mode (`value={null}`), `size`, `variant` (`default`, `success`, `warning`, `destructive`, `info`), `trackClassName`, `indicatorClassName`",
+  dialog: "`DialogContent` `size` presets, `DialogBody`",
+  "alert-dialog": "`AlertDialogClose`, `AlertDialogMedia` semantic `variant`",
+  sheet:
+    "`SheetContent` `size` presets, `SheetBody`, `SheetPortal`, `SheetOverlay`",
+  drawer: "`DrawerBody`, `DrawerContent` `showCloseButton`",
+  popover: "`PopoverClose`, `PopoverContent` `showCloseButton`",
+  toast:
+    "`Toaster` / `ToastViewport` `position`, semantic icon tinting, typed helpers `toast.success` / `info` / `warning` / `error` / `loading`, RTL swipe direction",
+  table: "`striped`, `stickyHeader`, `density`, `containerClassName`",
+  pagination:
+    "`disabled` on `PaginationLink` / `PaginationPrevious` / `PaginationNext`",
+  carousel:
+    "`CarouselDots` (`selectedIndex`, `scrollSnaps`, `scrollTo`), RTL support",
+  "scroll-area":
+    '`orientation?: "vertical" | "horizontal" | "both"`, `viewportClassName`',
+  skeleton:
+    '`variant?: "default" | "circular" | "text"`, `animation?: "pulse" | "shimmer" | "none"`',
+  spinner: "`size`, `variant`, `spinnerVariants`",
+  separator:
+    '`variant?: "solid" | "dashed" | "dotted"`, `label`, `labelPosition`',
+  card: "`interactive`",
+  avatar: "`size` (`xs`..`xl`), `AvatarBadge` semantic `variant`",
+  chart: "`useChart`, `ChartTooltipContent` `glass`",
+  "code-block": "`codeBlockVariants`, `codeBlockLineVariants`",
+  empty: "`emptyMediaVariants`, `size`",
+  item: "`itemVariants`, `itemMediaVariants`",
+  bubble: "`BubbleTyping`, `bubbleVariants`, `bubbleReactionsVariants`",
+  message: "`MessageActions`, `MessageCopyButton`",
+  attachment:
+    '`Attachment` `progress`, `AttachmentRemove`, `AttachmentGroup` `layout="wrap"`, `attachmentVariants`, `attachmentMediaVariants`',
+  "message-scroller":
+    "`MessageScrollerButton` `glass` & `unreadCount`, `MessageScrollerViewport` `fade`",
+  questionnaire: "`QuestionnaireReset`",
+  trace: '`TraceLine` `status="success"`',
+  marker: "`shimmer`",
+}
+
 export function buildComponentAiPrompt(
   slug: string,
   title: string,
@@ -371,6 +432,7 @@ export function buildComponentAiPrompt(
   const targets = glass
     ? [glass.targetComponent, ...(glass.extraTargets ?? [])].join(", ")
     : ""
+  const enhanced = COMPONENT_ENHANCED_PROPS[slug]
 
   if (locale === "zh" || locale === "zh-TW") {
     const isTW = locale === "zh-TW"
@@ -395,9 +457,16 @@ export function buildComponentAiPrompt(
         : isTW
           ? "- 此元件為結構／輔助元件，可與支援 `glass` 屬性的容器元件組合使用。"
           : "- 该组件为结构/辅助组件，可与支持 `glass` 属性的容器组件组合使用。",
+      ...(enhanced
+        ? [
+            isTW
+              ? `- 內建增強能力（優先使用，勿重複手寫）：${enhanced}。`
+              : `- 内置增强能力（优先使用，勿重复手写）：${enhanced}。`,
+          ]
+        : []),
       isTW
-        ? `- 多語系 Provider：可用 \`LiquidLocaleProvider\`（\`${packageName}/locale\`，支援瀏覽器自動偵測 9 種語言與 RTL）同步元件與通知多語系。`
-        : `- 多语言 Provider：可用 \`LiquidLocaleProvider\`（来自 \`${packageName}/locale\`，默认按浏览器语言自动匹配 9 种语言与 RTL）统一同步组件及通知内置多语言。`,
+        ? `- 多語系與語意 Token：可用 \`LiquidLocaleProvider\`（\`${packageName}/locale\`，自動偵測 9 語系與 RTL）同步內建文案；顏色請僅使用語意變數（含 \`--success\` / \`--warning\` / \`--info\`）與 \`--focus-ring-glow\`。`
+        : `- 多语言与语义 Token：可用 \`LiquidLocaleProvider\`（\`${packageName}/locale\`，自动匹配 9 种语言与 RTL）同步内置文案；颜色仅使用语义变量（含 \`--success\` / \`--warning\` / \`--info\`）与 \`--focus-ring-glow\`。`,
     ].join("\n")
   }
 
@@ -411,7 +480,12 @@ export function buildComponentAiPrompt(
       glass
         ? `- リキッドグラス属性：\`${targets}\` は \`glass?: boolean | "regular" | "clear" | "thick"\` に対応しています（既定：${glass.defaultGlass ? `有効 "${glass.defaultVariant}"、\`glass={false}\` で不透明に戻せます` : '無効、`glass` または `glass="clear" | "regular" | "thick"` で有効化できます'}）。`
         : "- このコンポーネントは構造・補助用です。`glass` 対応コンポーネントと組み合わせて使用してください。",
-      `- 多言語 Provider：\`${packageName}/locale\` の \`LiquidLocaleProvider\` で内蔵多言語と RTL を一括制御できます。`,
+      ...(enhanced
+        ? [
+            `- 内蔵の拡張プロパティ／エクスポート（自作せず優先利用）：${enhanced}。`,
+          ]
+        : []),
+      `- 多言語とトークン：\`${packageName}/locale\` の \`LiquidLocaleProvider\` で 9 言語・RTL を制御し、色はセマンティック変数（\`--success\` / \`--warning\` / \`--info\`）と \`--focus-ring-glow\` を使用してください。`,
     ].join("\n")
   }
 
@@ -424,6 +498,11 @@ export function buildComponentAiPrompt(
     glass
       ? `- Liquid Glass prop: \`${targets}\` accept \`glass?: boolean | "regular" | "clear" | "thick"\` (default: ${glass.defaultGlass ? `enabled as "${glass.defaultVariant}"; pass \`glass={false}\` for solid fallback` : 'disabled; pass `glass` or `glass="clear" | "regular" | "thick"` to opt in'}).`
       : "- This is a structural/helper component; compose it with glass-capable surfaces as needed.",
-    `- Locale provider: wrap root in \`LiquidLocaleProvider\` (\`${packageName}/locale\`) for built-in 9-language labels and RTL.`,
+    ...(enhanced
+      ? [
+          `- Built-in enhanced props/exports (use directly instead of hand-rolling): ${enhanced}.`,
+        ]
+      : []),
+    `- Locale & tokens: wrap root in \`LiquidLocaleProvider\` (\`${packageName}/locale\`) for 9-language labels & RTL, and use semantic tokens (including \`--success\`, \`--warning\`, \`--info\`, \`--focus-ring-glow\`).`,
   ].join("\n")
 }

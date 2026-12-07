@@ -3,7 +3,7 @@ title: Prompt de IA
 description: Reglas y plantillas de prompt para asistentes de código como Cursor, Claude Code, Codex y Antigravity.
 ---
 
-Pega estas reglas en `AGENTS.md`, `CLAUDE.md` o `.cursor/rules` para que los asistentes de IA utilicen correctamente `@asukacc/liquid-sc`, la sintaxis `render` de Base UI, la propiedad `glass` y `LiquidLocaleProvider`. También puedes ofrecer el índice estático [`/llms.txt`](/llms.txt).
+Pega estas reglas en `AGENTS.md`, `CLAUDE.md` o `.cursor/rules` para que los asistentes de IA utilicen correctamente `@asukacc/liquid-sc`, la sintaxis `render` de Base UI, la propiedad `glass`, las props mejoradas integradas y `LiquidLocaleProvider`. También puedes ofrecer el índice estático [`/llms.txt`](/llms.txt).
 
 ## Prompt de reglas del proyecto
 
@@ -13,6 +13,7 @@ Pega estas reglas en `AGENTS.md`, `CLAUDE.md` o `.cursor/rules` para que los asi
 - Importa siempre los componentes desde `@asukacc/liquid-sc/<slug>` (o `@asukacc/liquid-sc`) e incluye `@import "@asukacc/liquid-sc/styles.css";` en el CSS global.
 - Construido sobre `@base-ui/react` (NO Radix UI). Usa `render={<Button />}` en lugar de `asChild` para disparadores personalizados.
 - Propiedad unificada Liquid Glass (a nivel de componente): `glass?: boolean | "regular" | "clear" | "thick"`. Las capas flotantes lo activan por defecto (`glass={false}` para desactivarlo); tarjetas, entradas y tablas son opacas por defecto (pasa `glass` para activarlo). No hay interruptor global.
-- Internacionalización global y notificaciones: `LiquidLocaleProvider` desde `@asukacc/liquid-sc/locale` (`defaultLocale="auto"` detecta automáticamente el idioma del navegador en 9 idiomas con RTL y textos de `Toast`/`Dialog`/`Pagination`).
-- Usa únicamente tokens semánticos de color y variables `--glass-*`.
+- Usa las props integradas en lugar de reimplementarlas: `Input` (`type="password"` con alternancia integrada, `clearable`, `startAddon`/`endAddon`, `loading`, `showCount`), `Textarea` (`autoResize`, `clearable`, `showCount`, `loading`), `Button` (`loading`, `loadingText`), `Checkbox` (`indeterminate`, `CheckboxGroup`), `Switch` (`loading`), `Slider` (`showTooltip`, `marks`), `Alert`/`Badge`/`Progress` (`success`/`warning`/`info`, `closable`, `value={null}`), `Toast` (`position`, `toast.success/info/warning/error/loading`), `Dialog`/`Sheet`/`Drawer` (`size`, `*Body`), `Table` (`striped`, `stickyHeader`, `density`), `Skeleton` (`animation="shimmer"`), y componentes IA (`BubbleTyping`, `MessageActions`, `MessageCopyButton`, `Attachment` `progress`/`AttachmentRemove`, `MessageScrollerButton` `unreadCount`, `QuestionnaireReset`).
+- Internacionalización global y notificaciones: `LiquidLocaleProvider` desde `@asukacc/liquid-sc/locale` (`defaultLocale="auto"` detecta automáticamente 9 idiomas con RTL y textos de `Input`/`Textarea`/`Toast`/`Alert`/`Dialog`/`Pagination`/`Sidebar`/`Calendar`/`Message`).
+- Usa únicamente tokens semánticos de color (incluidos `--success`, `--warning`, `--info`), el halo difuso de foco (`--focus-ring-glow` / `shadow-focus`) y las variables `--glass-*`.
 ```

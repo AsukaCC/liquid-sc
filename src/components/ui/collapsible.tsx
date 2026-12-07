@@ -1,3 +1,5 @@
+"use client"
+
 import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
 import { cn } from "cn"
 
@@ -19,7 +21,7 @@ function CollapsibleContent({
     <CollapsiblePrimitive.Panel
       data-slot="collapsible-content"
       className={cn(
-        "h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-240 ease-[var(--ease-liquid)] motion-reduce:transition-none data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0",
+        "h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-240 ease-[var(--ease-liquid)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0 motion-reduce:transition-none",
         className
       )}
       {...props}

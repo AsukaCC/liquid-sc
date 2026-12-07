@@ -3,7 +3,7 @@ title: أوامر الذكاء الاصطناعي
 description: قواعد وقوالب أوامر لمساعدي البرمجة مثل Cursor و Claude Code و Codex و Antigravity.
 ---
 
-الصق هذه القواعد في `AGENTS.md` أو `CLAUDE.md` أو `.cursor/rules` ليستخدم الذكاء الاصطناعي `@asukacc/liquid-sc` وصيغة `render` في Base UI وخاصية `glass` و `LiquidLocaleProvider` بدقة. يمكنك أيضًا إتاحة الفهرس الثابت [`/llms.txt`](/llms.txt).
+الصق هذه القواعد في `AGENTS.md` أو `CLAUDE.md` أو `.cursor/rules` ليستخدم الذكاء الاصطناعي `@asukacc/liquid-sc` وصيغة `render` في Base UI وخاصية `glass` والخصائص المحسّنة المدمجة و `LiquidLocaleProvider` بدقة. يمكنك أيضًا إتاحة الفهرس الثابت [`/llms.txt`](/llms.txt).
 
 ## قالب قواعد المشروع
 
@@ -13,6 +13,7 @@ description: قواعد وقوالب أوامر لمساعدي البرمجة م
 - استورد المكونات دائمًا من `@asukacc/liquid-sc/<slug>` (أو `@asukacc/liquid-sc`) وأضف `@import "@asukacc/liquid-sc/styles.css";` في ملف CSS العام.
 - مبني على `@base-ui/react` (وليس Radix UI). استخدم `render={<Button />}` بدلاً من `asChild` لتخصيص المشغلات.
 - خاصية الزجاج السائل الموحدة (على مستوى المكون): `glass?: boolean | "regular" | "clear" | "thick"`. الطبقات العائمة مفعّلة افتراضيًا (`glass={false}` للتعطيل)، بينما البطاقات والحقول والجداول معتمة افتراضيًا (مرّر `glass` للتفعيل) دون مفتاح عام.
-- التدويل العام والإشعارات: `LiquidLocaleProvider` من `@asukacc/liquid-sc/locale` (`defaultLocale="auto"` يكتشف تلقائيًا 9 لغات مع دعم RTL ونصوص `Toast`/`Dialog`/`Pagination`).
-- استخدم متغيرات الألوان الدلالية ومتغيرات `--glass-*` فقط.
+- استخدم الخصائص المحسّنة المدمجة بدلاً من إعادة بنائها: `Input` (تبديل كلمة المرور التلقائي مع `type="password"`، `clearable`، `startAddon`/`endAddon`، `loading`، `showCount`)، `Textarea` (`autoResize`، `clearable`، `showCount`، `loading`)، `Button` (`loading`، `loadingText`)، `Checkbox` (`indeterminate`، `CheckboxGroup`)، `Switch` (`loading`)، `Slider` (`showTooltip`، `marks`)، `Alert`/`Badge`/`Progress` (`success`/`warning`/`info`، `closable`، `value={null}`)، `Toast` (`position`، `toast.success/info/warning/error/loading`)، `Dialog`/`Sheet`/`Drawer` (`size`، `*Body`)، `Table` (`striped`، `stickyHeader`، `density`)، `Skeleton` (`animation="shimmer"`)، ومكونات الذكاء الاصطناعي (`BubbleTyping`، `MessageActions`، `MessageCopyButton`، `Attachment` `progress`/`AttachmentRemove`، `MessageScrollerButton` `unreadCount`، `QuestionnaireReset`).
+- التدويل العام والإشعارات: `LiquidLocaleProvider` من `@asukacc/liquid-sc/locale` (`defaultLocale="auto"` يكتشف تلقائيًا 9 لغات مع دعم RTL ونصوص `Input`/`Textarea`/`Toast`/`Alert`/`Dialog`/`Pagination`/`Sidebar`/`Calendar`/`Message`).
+- استخدم متغيرات الألوان الدلالية (بما فيها `--success` و `--warning` و `--info`) وتوهج التركيز المنتشر (`--focus-ring-glow` / `shadow-focus`) ومتغيرات `--glass-*` فقط.
 ```

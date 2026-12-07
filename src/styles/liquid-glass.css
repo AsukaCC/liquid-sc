@@ -20,6 +20,9 @@
     --color-input: var(--input);
     --color-border: var(--border);
     --color-destructive: var(--destructive);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-info: var(--info);
     --color-accent-foreground: var(--accent-foreground);
     --color-accent: var(--accent);
     --color-muted-foreground: var(--muted-foreground);
@@ -42,6 +45,8 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+    --shadow-focus: var(--focus-ring-glow);
+    --shadow-focus-destructive: var(--focus-ring-glow-destructive);
 }
 
 :root {
@@ -62,9 +67,18 @@
     --accent: oklch(0.938 0.004 260);
     --accent-foreground: oklch(0.2 0.005 260);
     --destructive: oklch(0.525 0.218 25);
+    --success: oklch(0.52 0.165 148);
+    --warning: oklch(0.62 0.175 68);
+    --info: oklch(0.545 0.2 252);
     --border: oklch(0.905 0.004 260);
     --input: oklch(0.875 0.005 260);
     --ring: oklch(0.545 0.22 257.4);
+    --focus-ring-glow:
+        0 0 0 1px color-mix(in oklch, var(--ring) 18%, transparent),
+        0 0 10px 1px color-mix(in oklch, var(--ring) 26%, transparent);
+    --focus-ring-glow-destructive:
+        0 0 0 1px color-mix(in oklch, var(--destructive) 18%, transparent),
+        0 0 10px 1px color-mix(in oklch, var(--destructive) 22%, transparent);
 
     /* Apple Liquid Glass tokens (Light) */
     --glass-fill: oklch(0.992 0.003 260 / 66%);
@@ -163,9 +177,18 @@
     --accent: oklch(0.265 0.005 260);
     --accent-foreground: oklch(0.97 0.002 260);
     --destructive: oklch(0.69 0.2 23);
+    --success: oklch(0.7 0.165 150);
+    --warning: oklch(0.78 0.155 74);
+    --info: oklch(0.71 0.175 252);
     --border: oklch(1 0 0 / 12%);
     --input: oklch(1 0 0 / 18%);
     --ring: oklch(0.67 0.19 254);
+    --focus-ring-glow:
+        0 0 0 1px color-mix(in oklch, var(--ring) 24%, transparent),
+        0 0 12px 1px color-mix(in oklch, var(--ring) 32%, transparent);
+    --focus-ring-glow-destructive:
+        0 0 0 1px color-mix(in oklch, var(--destructive) 24%, transparent),
+        0 0 12px 1px color-mix(in oklch, var(--destructive) 30%, transparent);
 
     /* Apple Liquid Glass tokens (Dark) */
     --glass-fill: oklch(0.235 0.008 260 / 62%);
@@ -249,9 +272,18 @@
         --muted: oklch(0.94 0.004 260);
         --muted-foreground: oklch(0.38 0.01 260);
         --destructive: oklch(0.45 0.22 25);
+        --success: oklch(0.44 0.165 148);
+        --warning: oklch(0.52 0.17 65);
+        --info: oklch(0.45 0.22 257.4);
         --border: oklch(0.6 0.008 260);
         --input: oklch(0.52 0.008 260);
         --ring: oklch(0.45 0.23 257.4);
+        --focus-ring-glow:
+            0 0 0 2px color-mix(in oklch, var(--ring) 42%, transparent),
+            0 0 6px 0 color-mix(in oklch, var(--ring) 30%, transparent);
+        --focus-ring-glow-destructive:
+            0 0 0 2px color-mix(in oklch, var(--destructive) 42%, transparent),
+            0 0 6px 0 color-mix(in oklch, var(--destructive) 30%, transparent);
         --glass-edge: oklch(0.42 0.01 260 / 65%);
         --scrollbar-thumb: oklch(0.36 0.01 260 / 55%);
         --scrollbar-thumb-hover: oklch(0.26 0.01 260 / 75%);
@@ -272,9 +304,18 @@
         --muted: oklch(0.22 0.004 260);
         --muted-foreground: oklch(0.85 0.006 260);
         --destructive: oklch(0.76 0.19 23);
+        --success: oklch(0.78 0.16 150);
+        --warning: oklch(0.84 0.15 74);
+        --info: oklch(0.8 0.15 252);
         --border: oklch(1 0 0 / 34%);
         --input: oklch(1 0 0 / 42%);
         --ring: oklch(0.78 0.17 252);
+        --focus-ring-glow:
+            0 0 0 2px color-mix(in oklch, var(--ring) 44%, transparent),
+            0 0 6px 0 color-mix(in oklch, var(--ring) 32%, transparent);
+        --focus-ring-glow-destructive:
+            0 0 0 2px color-mix(in oklch, var(--destructive) 44%, transparent),
+            0 0 6px 0 color-mix(in oklch, var(--destructive) 32%, transparent);
         --glass-edge: oklch(1 0 0 / 44%);
         --scrollbar-thumb: oklch(0.92 0.004 260 / 48%);
         --scrollbar-thumb-hover: oklch(0.98 0.002 260 / 72%);
@@ -709,6 +750,72 @@
 @utility liquid-pop {
     @media (prefers-reduced-motion: no-preference) {
         animation: liquid-pop 220ms var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+    }
+}
+
+@keyframes liquid-progress-indeterminate {
+    0% {
+        transform: translateX(-100%) scaleX(0.35);
+    }
+    50% {
+        transform: translateX(35%) scaleX(0.65);
+    }
+    100% {
+        transform: translateX(220%) scaleX(0.35);
+    }
+}
+
+@keyframes liquid-shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+@keyframes liquid-typing-dot {
+    0%, 80%, 100% {
+        opacity: 0.3;
+        transform: scale(0.82);
+    }
+    40% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@utility liquid-progress-indeterminate {
+    width: 45%;
+    transform-origin: left center;
+
+    @media (prefers-reduced-motion: no-preference) {
+        animation: liquid-progress-indeterminate 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        width: 100%;
+        opacity: 0.65;
+    }
+}
+
+@utility liquid-shimmer {
+    background-image: linear-gradient(
+        90deg,
+        var(--muted) 25%,
+        color-mix(in oklch, var(--muted), var(--foreground) 7%) 50%,
+        var(--muted) 75%
+    );
+    background-size: 200% 100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+        animation: liquid-shimmer 1.75s linear infinite;
+    }
+}
+
+@utility liquid-typing-dot {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: liquid-typing-dot 1.2s ease-in-out infinite;
     }
 }
 

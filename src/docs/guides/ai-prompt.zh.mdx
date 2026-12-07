@@ -3,7 +3,7 @@ title: AI 提示词
 description: 面向 Cursor、Claude Code、Codex、Antigravity 等 AI 编码助手的完整规则与组件引用提示词。
 ---
 
-把下面的提示词复制到项目根目录的 `AGENTS.md`、`CLAUDE.md`、`.cursor/rules` 或对话系统提示词里，即可让 AI 准确使用 `@asukacc/liquid-sc`、Base UI 组合语法以及全套液态玻璃 `glass` 属性。
+把下面的提示词复制到项目根目录的 `AGENTS.md`、`CLAUDE.md`、`.cursor/rules` 或对话系统提示词里，即可让 AI 准确使用 `@asukacc/liquid-sc`、Base UI 组合语法、全套液态玻璃 `glass` 属性以及组件内置增强能力。
 
 也可以直接给 AI 提供静态索引文件 [`/llms.txt`](/llms.txt)（文档站构建时自动发布）。
 
@@ -22,7 +22,7 @@ description: 面向 Cursor、Claude Code、Codex、Antigravity 等 AI 编码助�
   `@import "@asukacc/liquid-sc/styles.css";`
 - 组件一律从独立入口导入：`@asukacc/liquid-sc/<组件slug>`（或包根 `@asukacc/liquid-sc`），不要假设存在本地 `@/components/ui/*`。
 - 工具函数从 `@asukacc/liquid-sc/utils` 导入（`cn`、`resolveLiquidGlass`、`liquidGlassClassName`）。
-- 组件内置多语言 Provider 从 `@asukacc/liquid-sc/locale` 导入（`LiquidLocaleProvider`、`useLiquidLocale`，支持 `defaultLocale="auto"` 浏览器自动检测 9 种语言、RTL 与 `messages` 覆盖，自动同步 `Toast`、`Alert`、`Dialog`、`Pagination`、`CommandDialog`、`Sidebar`、`Calendar`、`CodeBlockCopyButton` 等组件内置文案）。
+- 组件内置多语言 Provider 从 `@asukacc/liquid-sc/locale` 导入（`LiquidLocaleProvider`、`useLiquidLocale`，支持 `defaultLocale="auto"` 自动检测 9 种语言、RTL 与 `messages` 局部覆盖，自动同步 `Input`、`Textarea`、`Toast`、`Alert`、`Badge`、`Dialog`、`Sheet`、`Pagination`、`Breadcrumb`、`Combobox`、`CommandDialog`、`Sidebar`、`Calendar`、`Carousel`、`CodeBlockCopyButton`、`Message`、`MessageScroller`、`Bubble`、`Attachment`、`Questionnaire`、`Spinner` 等组件内置文案与无障碍标签）。
 - 涉及 `Tooltip` 或 `Sidebar` 时，确认应用根部已包裹 `TooltipProvider`。
 
 ## 2. Base UI 语法（不要写 Radix 的 asChild）
@@ -41,13 +41,22 @@ description: 面向 Cursor、Claude Code、Codex、Antigravity 等 AI 编码助�
 
 ### 默认行为
 - 默认开启（`glass={true}`）：`Button`、`DialogContent`、`AlertDialogContent`、`SheetContent`、`DrawerContent`、`PopoverContent`、`DropdownMenuContent`、`ContextMenuContent`、`MenubarContent`、`SelectContent`、`ComboboxContent`、`HoverCardContent`、`NavigationMenu`、`Toast`、`CommandDialog`。
-- 默认实底（按需传入 `glass` 开启）：`Card`、`TabsList`、`Badge`、`TooltipContent`、`Alert`、`Toggle`、`ToggleGroup`、`Switch`、`Slider`、`Command`、`Sidebar`、`Input`、`Textarea`、`InputGroup`、`InputOTPSlot`、`NativeSelect`、`SelectTrigger`、`ButtonGroup`、`Accordion`、`Table`、`Calendar`、`Checkbox`、`RadioGroupItem`、`Progress`、`CodeBlock`、`Empty`、`Item`、`Kbd`、`BubbleContent`、`Attachment`、`PaginationContent`、`BreadcrumbList`、`AvatarFallback`。
+- 默认实底（按需传入 `glass` 开启）：`Card`、`TabsList`、`Badge`、`TooltipContent`、`Alert`、`Toggle`、`ToggleGroup`、`Switch`、`Slider`、`Command`、`Sidebar`、`Input`、`Textarea`、`InputGroup`、`InputOTPSlot`、`NativeSelect`、`SelectTrigger`、`ComboboxInput`、`ButtonGroup`、`Accordion`、`Table`、`Calendar`、`Checkbox`、`RadioGroupItem`、`Progress`、`CodeBlock`、`Empty`、`Item`、`Kbd`、`BubbleContent`、`Attachment`、`PaginationContent`、`BreadcrumbList`、`AvatarFallback`。
 - 液态玻璃仅通过组件内部默认与 `glass` 属性控制，不设全局开关。
 
-## 4. 视觉与无障碍约束
-- 只使用语义颜色 Token（`bg-background`、`text-foreground`、`text-muted-foreground`、`border-border`、`bg-primary` 等）与 `--glass-*` 变量，不要写死亮/暗色值。
-- 深色模式由 `<html class="dark">` 驱动。
-- 长篇正文与高密度表格默认保持实底，把液态玻璃用在悬浮层、导航栏、工具栏与强调卡片上。
+## 4. 内置生产级增强属性（优先使用，勿重复手写）
+- **`Input` / `Textarea`**：内置 `clearable` + `onClear`、`showCount`（配合 `maxLength`）、`loading`；`Input` 在 `type="password"` 时默认自带明文切换按钮（可用 `passwordToggle={false}` 关闭，或用 `passwordVisible` / `onPasswordVisibleChange` 受控），并支持 `startAddon`、`endAddon`、`inputClassName`；`Textarea` 支持 `autoResize`、`textareaClassName`。
+- **`Button`**：支持 `loading`、`loadingText`、`spinnerPlacement`。
+- **表单控件**：`Checkbox` 支持 `indeterminate` 与 `CheckboxGroup`；`RadioGroup` 支持 `orientation`；`Switch` 支持 `loading`；`Slider` 兼容单值与范围并支持 `showTooltip`、`tooltipFormatter`、`marks`；`InputOTP` 支持 `size`、`mask`、`placeholderChar` 与正则常量导出；`SelectTrigger` / `ComboboxInput` / `CommandInput` 支持 `loading`（并导出 `ComboboxClear`、`CommandLoading`，`CommandInput` 支持 `clearable`）；`Label` 支持 `required`。
+- **反馈与浮层**：`Alert`、`Badge`、`Progress`、`AvatarBadge`、`AlertDialogMedia` 均支持语义变体 `success`、`warning`、`info`；`Alert` 支持 `closable`；`Badge` 支持 `size`、`dot`、`closable`；`Progress` 支持 `value={null}` 不定进度动画、`size`、`variant`；`Toast` 支持 `position` 及快捷方法 `toast.success` / `info` / `warning` / `error` / `loading`；`Dialog` / `Sheet` / `Drawer` / `Popover` 支持 `size` 预设、`DialogBody` / `SheetBody` / `DrawerBody`、`PopoverClose` / `AlertDialogClose` / `showCloseButton`。
+- **数据展示与布局**：`Table` 支持 `striped`、`stickyHeader`、`density`、`containerClassName`；`Pagination` 链接支持 `disabled`；`Carousel` 导出 `CarouselDots`；`ScrollArea` 支持 `orientation="vertical" | "horizontal" | "both"`；`Skeleton` 支持 `variant` 与 `animation="shimmer"`；`Spinner` 支持 `size`、`variant`；`Separator` 支持 `variant` 与 `label`；`Card` 支持 `interactive`；`Chart` 导出 `useChart` 且 `ChartTooltipContent` 支持 `glass`。
+- **AI 与对话组件**：`BubbleTyping`（输入中动画）、`MessageActions` & `MessageCopyButton`、`Attachment` `progress` 进度条与 `AttachmentRemove`（`AttachmentGroup` 支持 `layout="wrap"`）、`MessageScrollerButton`（`glass`、`unreadCount`）与 `MessageScrollerViewport`（`fade`）、`QuestionnaireReset`、`TraceLine`（`status="success"`）、`Marker`（`shimmer`）。
+
+## 5. 视觉、焦点光晕与无障碍约束
+- 只使用语义颜色 Token（`bg-background`、`text-foreground`、`text-muted-foreground`、`border-border`、`bg-primary`、`bg-success`、`bg-warning`、`bg-info`、`bg-destructive` 等）与 `--glass-*` 变量，不要写死亮/暗色值。
+- 表单聚焦态已统一内置轻量化虚化光晕（`--focus-ring-glow` / `shadow-focus` 与 `--focus-ring-glow-destructive` / `shadow-focus-destructive`），自定义输入控件应复用该 Token 以保持视觉一致。
+- 动画工具类 `liquid-shimmer`、`liquid-progress-indeterminate` 与微弹性动效均遵循 `prefers-reduced-motion: reduce`。
+- 深色模式由 `<html class="dark">` 驱动。长篇正文与高密度表格默认保持实底，把液态玻璃用在悬浮层、导航栏、工具栏与强调卡片上。
 ```
 
 ## 场景任务提示词模板
@@ -56,30 +65,43 @@ description: 面向 Cursor、Claude Code、Codex、Antigravity 等 AI 编码助�
 
 ```markdown title="prompt-dashboard.md"
 请使用 `@asukacc/liquid-sc` 构建一个苹果 macOS 风格的设置与控制面板页面：
-- 顶部吸顶栏使用 `glass-bar` 工具类，右侧放主题切换与语言切换。
+- 顶部吸顶栏使用 `glass-bar` 工具类，右侧放主题切换与 `<Select>` 语言切换。
 - 左侧导航使用 `<Sidebar glass="thick">`。
-- 主区域卡片使用 `<Card glass="clear">`，内部搭配 `<TabsList glass>`、`<Input glass>`、`<Switch glass>` 与 `<Slider glass>`。
+- 主区域卡片使用 `<Card glass="clear">`，内部搭配 `<TabsList glass>`、`<Input glass clearable />`、`<Input type="password" />`（直接复用内置明文切换）、`<Switch glass />` 与 `<Slider showTooltip marks={...} />`。
+- 提交按钮使用 `<Button loading={isSaving} loadingText="保存中…">`，操作结果使用 `toast.success(...)` 和语义 `<Badge variant="success" dot>` 反馈。
 - 弹窗操作使用 `<Dialog>` 与 `<DialogTrigger render={<Button variant="outline" />}>`，严格遵守 Base UI 的 `render` 写法（不使用 `asChild`）。
-- 仅使用语义颜色变量，确保亮色与 `.dark` 深色模式下对比度清晰。
+- 仅使用语义颜色变量（含 `--success` / `--warning` / `--info`）与 `--focus-ring-glow`，确保亮色与 `.dark` 深色模式下对比度清晰。
 ```
 
-### 2. 从 Radix 版 shadcn/ui 迁移到 `@asukacc/liquid-sc`
+### 2. 构建表单与 AI 对话工作台
+
+```markdown title="prompt-ai-workspace.md"
+请使用 `@asukacc/liquid-sc` 构建一个带多语言支持的 AI 对话与反馈工作台：
+- 根部使用 `<LiquidLocaleProvider defaultLocale="auto" syncDocument>`。
+- 消息列表使用 `MessageScroller` + `MessageScrollerViewport fade` + `<MessageScrollerButton glass unreadCount={unread} />`。
+- 单条消息使用 `Message` + `Bubble` + `MessageActions` + `MessageCopyButton`，生成中状态展示 `<BubbleTyping />` 与 `<TraceLine status="running" />`。
+- 底部输入框使用 `<Textarea autoResize clearable showCount maxLength={2000} />`，附件预览使用 `AttachmentGroup layout="wrap"` + `Attachment progress={...}` + `AttachmentRemove`。
+- 数据表格预览使用 `<Table striped stickyHeader density="compact" />`。
+```
+
+### 3. 从 Radix 版 shadcn/ui 迁移到 `@asukacc/liquid-sc`
 
 ```markdown title="prompt-migrate.md"
 请将当前文件中的 Radix 版 shadcn/ui 组件迁移到 `@asukacc/liquid-sc`：
 1. 将 `@/components/ui/*` 导入替换为 `@asukacc/liquid-sc/*`，`@/lib/utils` 替换为 `@asukacc/liquid-sc/utils`。
 2. 将所有 `asChild` 写法改写为 Base UI 的 `render={<... />}` 属性。
-3. 保留悬浮层默认液态玻璃质感；需要纯实底的弹窗或按钮显式传入 `glass={false}`；需要玻璃化的卡片/标签栏/输入框传入 `glass` 或 `glass="clear"`。
-4. 检查并移除不再需要的 `@radix-ui/*` 导入。
+3. 移除手写的密码显隐、清除按钮、按钮加载态与 Toast 包装器，改为直接复用组件内置的 `Input`（`type="password"` / `clearable`）、`Button`（`loading`）、`Alert` / `Badge`（`success` / `warning` / `info`、`closable`）与 `toast.success/error`。
+4. 保留悬浮层默认液态玻璃质感；需要纯实底的弹窗或按钮显式传入 `glass={false}`；需要玻璃化的卡片/标签栏/输入框传入 `glass` 或 `glass="clear"`。
+5. 检查并移除不再需要的 `@radix-ui/*` 导入。
 ```
 
-### 3. 封装自定义液态玻璃组件
+### 4. 封装自定义液态玻璃组件
 
 ```markdown title="prompt-custom-component.md"
 请基于 `@asukacc/liquid-sc/utils` 中的 `resolveLiquidGlass` 和 `LiquidGlassProps` 封装一个自定义浮动工具栏组件：
 - 接收 `glass?: boolean | "regular" | "clear" | "thick"`，默认 `glass = true`、`surface: "bar"`。
 - 在根元素上设置 `data-glass={resolved.dataGlass}` 并用 `cn()` 合并 `resolved.className` 与外部 `className`。
-- 同时确保在不支持 `backdrop-filter` 与 `prefers-reduced-transparency: reduce` 时自然退回实底。
+- 聚焦态复用 `shadow-focus`（`--focus-ring-glow`），并确保在不支持 `backdrop-filter` 与 `prefers-reduced-transparency: reduce` 时自然退回实底。
 ```
 
 ## 组件导入速查表（供 AI 检索）
@@ -91,4 +113,4 @@ description: 面向 Cursor、Claude Code、Codex、Antigravity 等 AI 编码助�
 | 布局与展示 | `card`、`tabs`、`accordion`、`alert`、`badge`、`avatar`、`table`、`code-block`、`empty`、`item`、`kbd`、`progress`、`breadcrumb`、`pagination`、`sidebar`、`aspect-ratio`、`carousel`、`chart`、`collapsible`、`resizable`、`scroll-area`、`separator`、`skeleton`、`spinner`、`direction`、`locale` |
 | AI 与对话 | `bubble`、`message`、`message-scroller`、`attachment`、`marker`、`questionnaire`、`trace` |
 
-> 提示：每个组件文档页顶部也提供了「复制 AI 提示词」按钮，可一键复制针对单个组件的精简上下文。
+> 提示：每个组件文档页顶部也提供了「复制 AI 提示词」按钮，可一键复制针对单个组件（含专属增强属性与导出）的精简上下文。

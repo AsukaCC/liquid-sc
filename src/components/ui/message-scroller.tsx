@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import {
   MessageScroller as MessageScrollerPrimitive,
@@ -6,10 +8,11 @@ import {
   useMessageScrollerVisibility,
 } from "@shadcn/react/message-scroller"
 import { cn } from "cn"
+import { ArrowDownIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { useLiquidLocale } from "@/components/ui/locale"
-import { ArrowDownIcon } from "lucide-react"
+import type { LiquidGlassProps } from "@/lib/liquid-glass"
 
 function MessageScrollerProvider(
   props: React.ComponentProps<typeof MessageScrollerPrimitive.Provider>
@@ -35,13 +38,22 @@ function MessageScroller({
 
 function MessageScrollerViewport({
   className,
+  fade = "bottom",
+  "aria-label": ariaLabel,
   ...props
-}: React.ComponentProps<typeof MessageScrollerPrimitive.Viewport>) {
+}: React.ComponentProps<typeof MessageScrollerPrimitive.Viewport> & {
+  fade?: "bottom" | "both" | "none"
+}) {
+  const { messages } = useLiquidLocale()
+
   return (
     <MessageScrollerPrimitive.Viewport
       data-slot="message-scroller-viewport"
+      aria-label={ariaLabel ?? messages.messages}
       className={cn(
-        "size-full min-h-0 min-w-0 scroll-fade-b scrollbar-thin scrollbar-gutter-stable overflow-y-auto overscroll-contain contain-content data-autoscrolling:scrollbar-thumb-transparent data-autoscrolling:scrollbar-track-transparent data-pending-scroll:invisible",
+        "scrollbar-thin size-full min-h-0 min-w-0 scrollbar-gutter-stable overflow-y-auto overscroll-contain contain-content data-autoscrolling:scrollbar-thumb-transparent data-autoscrolling:scrollbar-track-transparent data-pending-scroll:invisible",
+        fade === "bottom" && "scroll-fade-b",
+        fade === "both" && "scroll-fade-y",
         className
       )}
       {...props}
@@ -85,12 +97,19 @@ function MessageScrollerButton({
   className,
   children,
   render,
-  variant = "secondary",
+  variant = "outline",
   size = "icon-sm",
+  glass = true,
+  unreadCount,
   ...props
 }: React.ComponentProps<typeof MessageScrollerPrimitive.Button> &
-  Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
+  Pick<React.ComponentProps<typeof Button>, "variant" | "size"> &
+  LiquidGlassProps & {
+    /** Optional unread message count pill shown alongside the scroll icon. */
+    unreadCount?: number
+  }) {
   const { messages } = useLiquidLocale()
+  const hasUnread = typeof unreadCount === "number" && unreadCount > 0
 
   return (
     <MessageScrollerPrimitive.Button
@@ -100,18 +119,33 @@ function MessageScrollerButton({
       data-size={size}
       direction={direction}
       className={cn(
-        "absolute inset-s-1/2 -translate-x-1/2 border-border bg-background text-foreground transition-[translate,scale,opacity] duration-200 hover:bg-muted hover:text-foreground data-[active=false]:pointer-events-none data-[active=false]:scale-95 data-[active=false]:opacity-0 data-[active=false]:duration-400 data-[active=false]:ease-[cubic-bezier(0.7,0,0.84,0)] data-[active=true]:translate-y-0 data-[active=true]:scale-100 data-[active=true]:opacity-100 data-[active=true]:ease-[cubic-bezier(0.23,1,0.32,1)] data-[direction=end]:bottom-4 data-[direction=end]:data-[active=false]:translate-y-full data-[direction=start]:top-4 data-[direction=start]:data-[active=false]:-translate-y-full rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180",
+        "absolute inset-s-1/2 -translate-x-1/2 rounded-full transition-[translate,scale,opacity] duration-200 data-[active=false]:pointer-events-none data-[active=false]:scale-95 data-[active=false]:opacity-0 data-[active=false]:duration-400 data-[active=false]:ease-[cubic-bezier(0.7,0,0.84,0)] data-[active=true]:translate-y-0 data-[active=true]:scale-100 data-[active=true]:opacity-100 data-[active=true]:ease-[cubic-bezier(0.23,1,0.32,1)] data-[direction=end]:bottom-4 data-[direction=end]:data-[active=false]:translate-y-full data-[direction=start]:top-4 data-[direction=start]:data-[active=false]:-translate-y-full motion-reduce:transition-none rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180",
+        hasUnread && "w-auto gap-1 px-2.5",
         className
       )}
-      render={render ?? <Button variant={variant} size={size} />}
+      render={
+        render ?? (
+          <Button
+            variant={variant}
+            size={hasUnread ? "sm" : size}
+            glass={glass}
+          />
+        )
+      }
       {...props}
     >
       {children ?? (
         <>
-          <ArrowDownIcon
-          />
+          <ArrowDownIcon aria-hidden="true" />
+          {hasUnread ? (
+            <span className="text-xs font-medium tabular-nums">
+              {unreadCount}
+            </span>
+          ) : null}
           <span className="sr-only">
-            {direction === "end" ? messages.scrollToEnd : messages.scrollToStart}
+            {direction === "end"
+              ? messages.scrollToEnd
+              : messages.scrollToStart}
           </span>
         </>
       )}

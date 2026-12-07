@@ -1,14 +1,18 @@
+"use client"
+
 import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
+import { XIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { useLiquidLocale } from "@/components/ui/locale"
 import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
 
 const attachmentVariants = cva(
-  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl border text-card-foreground transition-colors focus-within:ring-1 focus-within:ring-ring/50 has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
+  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap overflow-hidden rounded-xl border text-card-foreground transition-[color,background-color,border-color,box-shadow] has-[>a,>button]:hover:bg-muted/50 has-[>a:focus-visible,>button:focus-visible]:border-ring/65 has-[>a:focus-visible,>button:focus-visible]:shadow-focus data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
   {
     variants: {
       size: {
@@ -30,17 +34,25 @@ function Attachment({
   state = "done",
   size = "default",
   orientation = "horizontal",
+  progress,
   glass,
+  children,
   ...props
 }: React.ComponentProps<"div"> &
   VariantProps<typeof attachmentVariants> &
   LiquidGlassProps & {
     state?: "idle" | "uploading" | "processing" | "error" | "done"
+    /** Optional determinate upload progress (0–100) displayed as a bottom hairline bar. */
+    progress?: number
   }) {
   const resolvedGlass = resolveLiquidGlass(glass, {
     solidClassName: "bg-card",
     glassClassName: "border-transparent",
   })
+  const clampedProgress =
+    typeof progress === "number"
+      ? Math.min(100, Math.max(0, progress))
+      : undefined
 
   return (
     <div
@@ -49,13 +61,31 @@ function Attachment({
       data-size={size}
       data-orientation={orientation}
       data-glass={resolvedGlass.dataGlass}
+      aria-busy={state === "uploading" || state === "processing" || undefined}
       className={cn(
-        attachmentVariants({ size, orientation }),
         resolvedGlass.className,
+        attachmentVariants({ size, orientation }),
         className
       )}
       {...props}
-    />
+    >
+      {children}
+      {clampedProgress !== undefined && state === "uploading" ? (
+        <span
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={clampedProgress}
+          data-slot="attachment-progress"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-muted/60"
+        >
+          <span
+            style={{ width: `${clampedProgress}%` }}
+            className="block h-full bg-primary transition-[width] duration-200 motion-reduce:transition-none"
+          />
+        </span>
+      ) : null}
+    </div>
   )
 }
 
@@ -130,8 +160,7 @@ function AttachmentDescription({
     <span
       data-slot="attachment-description"
       className={cn(
-        "mt-0.5 block min-w-0 truncate text-xs text-muted-foreground group-data-[state=error]/attachment:text-destructive/80",
-        "max-w-full",
+        "mt-0.5 block max-w-full min-w-0 truncate text-xs text-muted-foreground group-data-[state=error]/attachment:text-destructive/80",
         className
       )}
       {...props}
@@ -147,7 +176,7 @@ function AttachmentActions({
     <div
       data-slot="attachment-actions"
       className={cn(
-        "relative z-20 flex shrink-0 items-center group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-3 group-data-[orientation=vertical]/attachment:right-3 group-data-[orientation=vertical]/attachment:gap-1",
+        "relative z-20 flex shrink-0 items-center group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:end-3 group-data-[orientation=vertical]/attachment:top-3 group-data-[orientation=vertical]/attachment:gap-1",
         className
       )}
       {...props}
@@ -169,6 +198,32 @@ function AttachmentAction({
       className={cn(className)}
       {...props}
     />
+  )
+}
+
+function AttachmentRemove({
+  className,
+  variant = "ghost",
+  size = "icon-xs",
+  "aria-label": ariaLabel,
+  ...props
+}: React.ComponentProps<typeof Button>) {
+  const { messages } = useLiquidLocale()
+
+  return (
+    <Button
+      data-slot="attachment-remove"
+      variant={variant}
+      size={size}
+      aria-label={ariaLabel ?? messages.remove}
+      className={cn(
+        "group-data-[orientation=vertical]/attachment:rounded-full group-data-[orientation=vertical]/attachment:bg-background/80 group-data-[orientation=vertical]/attachment:backdrop-blur-xs",
+        className
+      )}
+      {...props}
+    >
+      <XIcon aria-hidden="true" />
+    </Button>
   )
 }
 
@@ -194,12 +249,21 @@ function AttachmentTrigger({
   })
 }
 
-function AttachmentGroup({ className, ...props }: React.ComponentProps<"div">) {
+function AttachmentGroup({
+  className,
+  layout = "scroll",
+  ...props
+}: React.ComponentProps<"div"> & {
+  layout?: "scroll" | "wrap"
+}) {
   return (
     <div
       data-slot="attachment-group"
+      data-layout={layout}
       className={cn(
-        "flex min-w-0 scroll-fade-x snap-x snap-mandatory scroll-px-1 scrollbar-none gap-3 overflow-x-auto overscroll-x-contain py-1 *:data-[slot=attachment]:flex-none *:data-[slot=attachment]:snap-start",
+        layout === "wrap"
+          ? "flex min-w-0 flex-wrap gap-2.5 py-1"
+          : "flex min-w-0 scroll-fade-x snap-x snap-mandatory scroll-px-1 scrollbar-none gap-3 overflow-x-auto overscroll-x-contain py-1 *:data-[slot=attachment]:flex-none *:data-[slot=attachment]:snap-start",
         className
       )}
       {...props}
@@ -216,5 +280,8 @@ export {
   AttachmentDescription,
   AttachmentActions,
   AttachmentAction,
+  AttachmentRemove,
   AttachmentTrigger,
+  attachmentVariants,
+  attachmentMediaVariants,
 }

@@ -16,6 +16,7 @@ function Tabs({
     <TabsPrimitive.Root
       data-slot="tabs"
       data-orientation={orientation}
+      orientation={orientation}
       className={cn(
         "group/tabs flex gap-2 data-horizontal:flex-col",
         className
@@ -26,7 +27,7 @@ function Tabs({
 }
 
 const tabsListVariants = cva(
-  "group/tabs-list relative isolate inline-flex max-w-full w-fit items-center justify-center overflow-x-auto no-scrollbar rounded-lg p-[3px] text-muted-foreground group-data-horizontal/tabs:h-8 group-data-horizontal/tabs:pointer-coarse:h-10 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none",
+  "group/tabs-list relative isolate no-scrollbar inline-flex w-fit max-w-full items-center justify-center overflow-x-auto rounded-lg p-[3px] text-muted-foreground group-data-horizontal/tabs:h-8 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none group-data-horizontal/tabs:pointer-coarse:h-10",
   {
     variants: {
       variant: {
@@ -56,7 +57,7 @@ function TabsIndicator({
         // Line mode sliding indicator
         "group-data-[variant=line]/tabs-list:rounded-full group-data-[variant=line]/tabs-list:bg-foreground",
         "group-data-horizontal/tabs:group-data-[variant=line]/tabs-list:top-auto group-data-horizontal/tabs:group-data-[variant=line]/tabs-list:bottom-0 group-data-horizontal/tabs:group-data-[variant=line]/tabs-list:h-0.5 group-data-horizontal/tabs:group-data-[variant=line]/tabs-list:w-(--active-tab-width) group-data-horizontal/tabs:group-data-[variant=line]/tabs-list:translate-x-(--active-tab-left)",
-        "group-data-vertical/tabs:group-data-[variant=line]/tabs-list:right-0 group-data-vertical/tabs:group-data-[variant=line]/tabs-list:left-auto group-data-vertical/tabs:group-data-[variant=line]/tabs-list:h-(--active-tab-height) group-data-vertical/tabs:group-data-[variant=line]/tabs-list:w-0.5 group-data-vertical/tabs:group-data-[variant=line]/tabs-list:translate-y-(--active-tab-top)",
+        "group-data-vertical/tabs:group-data-[variant=line]/tabs-list:start-auto group-data-vertical/tabs:group-data-[variant=line]/tabs-list:end-0 group-data-vertical/tabs:group-data-[variant=line]/tabs-list:h-(--active-tab-height) group-data-vertical/tabs:group-data-[variant=line]/tabs-list:w-0.5 group-data-vertical/tabs:group-data-[variant=line]/tabs-list:translate-y-(--active-tab-top)",
         className
       )}
       {...props}
@@ -74,10 +75,13 @@ function TabsList({
 }: TabsPrimitive.List.Props &
   VariantProps<typeof tabsListVariants> &
   LiquidGlassProps) {
-  const resolvedGlass = resolveLiquidGlass(glass, {
-    surface: "control",
-    glassClassName: "border rounded-xl",
-  })
+  const resolvedGlass = resolveLiquidGlass(
+    variant === "line" ? undefined : glass,
+    {
+      surface: "control",
+      glassClassName: "border rounded-xl",
+    }
+  )
   const indicatorRef = React.useRef<HTMLSpanElement>(null)
 
   const handlePointerDown: TabsPrimitive.List.Props["onPointerDown"] = (
@@ -136,7 +140,7 @@ function TabsTrigger({
       data-slot="tabs-trigger"
       data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "relative z-1 inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-[calc(var(--radius-lg)-3px)] border border-transparent bg-transparent px-2 py-0.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-[color,opacity] duration-220 ease-[var(--ease-liquid)] group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative z-1 inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-[calc(var(--radius-lg)-3px)] border border-transparent bg-transparent px-2 py-0.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-[color,opacity] duration-220 ease-[var(--ease-liquid)] group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring/65 focus-visible:shadow-focus disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pe-1 has-data-[icon=inline-start]:ps-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         "data-active:text-foreground dark:data-active:text-foreground",
         "group-data-[glass]/tabs-list:rounded-[calc(var(--radius-xl)-3px)]",
         resolvedGlass.className,
@@ -151,7 +155,10 @@ function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
   return (
     <TabsPrimitive.Panel
       data-slot="tabs-content"
-      className={cn("flex-1 text-sm outline-none liquid-panel-enter", className)}
+      className={cn(
+        "flex-1 liquid-panel-enter text-sm outline-none",
+        className
+      )}
       {...props}
     />
   )

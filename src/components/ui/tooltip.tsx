@@ -32,6 +32,7 @@ function TooltipContent({
   sideOffset = 4,
   align = "center",
   alignOffset = 0,
+  showArrow,
   glass,
   children,
   ...props
@@ -40,11 +41,15 @@ function TooltipContent({
   Pick<
     TooltipPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
-  >) {
+  > & {
+    /** Show the directional arrow. Defaults to `true` on solid tooltips and `false` on glass tooltips. */
+    showArrow?: boolean
+  }) {
   const resolvedGlass = resolveLiquidGlass(glass, {
     solidClassName: "rounded-md bg-foreground text-background",
     glassClassName: "rounded-xl text-popover-foreground",
   })
+  const shouldShowArrow = showArrow ?? !resolvedGlass.enabled
 
   return (
     <TooltipPrimitive.Portal>
@@ -59,15 +64,15 @@ function TooltipContent({
           data-slot="tooltip-content"
           data-glass={resolvedGlass.dataGlass}
           className={cn(
-            "z-50 inline-flex w-fit max-w-[min(20rem,calc(100vw-2rem))] origin-(--transform-origin) items-center gap-1.5 px-3 py-1.5 text-xs liquid-popup has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm",
+            "z-50 inline-flex w-fit max-w-[min(20rem,calc(100vw-2rem))] origin-(--transform-origin) liquid-popup items-center gap-1.5 px-3 py-1.5 text-xs has-data-[slot=kbd]:pe-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm",
             resolvedGlass.className,
             className
           )}
           {...props}
         >
           {children}
-          {!resolvedGlass.enabled && (
-            <TooltipPrimitive.Arrow className="z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground data-[side=bottom]:top-1 data-[side=inline-end]:top-1/2! data-[side=inline-end]:-left-1 data-[side=inline-end]:-translate-y-1/2 data-[side=inline-start]:top-1/2! data-[side=inline-start]:-right-1 data-[side=inline-start]:-translate-y-1/2 data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5" />
+          {shouldShowArrow && (
+            <TooltipPrimitive.Arrow className="z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground data-[side=bottom]:top-1 data-[side=inline-end]:-start-1 data-[side=inline-end]:top-1/2! data-[side=inline-end]:-translate-y-1/2 data-[side=inline-start]:-end-1 data-[side=inline-start]:top-1/2! data-[side=inline-start]:-translate-y-1/2 data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5" />
           )}
         </TooltipPrimitive.Popup>
       </TooltipPrimitive.Positioner>

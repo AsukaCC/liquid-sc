@@ -35,7 +35,9 @@ description: 用 CSS 变量自定义颜色、圆角和液态玻璃材质。
 | `--muted`、`--muted-foreground` | 浅色背景和次要文字。 |
 | `--accent`、`--accent-foreground` | 菜单和列表中悬停或高亮的项。 |
 | `--destructive` | 破坏性操作和错误。 |
+| `--success`、`--warning`、`--info` | 成功、警告、提示等语义状态色（用于 `Alert`、`Badge`、`Progress`、`Toast`、`AvatarBadge`、`AlertDialogMedia`）。 |
 | `--border`、`--input`、`--ring` | 边框、输入框边框和焦点环。 |
+| `--focus-ring-glow`、`--focus-ring-glow-destructive` | 表单控件聚焦时的轻量化虚化光晕（对应 Tailwind 工具类 `shadow-focus`、`shadow-focus-destructive`）。 |
 | `--radius` | 基础圆角，`rounded-*` 系列由它推算。 |
 
 ## 组件级通用 `glass` 属性
@@ -91,6 +93,7 @@ description: 用 CSS 变量自定义颜色、圆角和液态玻璃材质。
 | `glass-sheen` | `default`、`secondary` 按钮及强调色控件的顶部高光。 |
 | `glass-input` | 输入框、文本域、选择触发器等表单控件。 |
 | `glass-bar` | 吸顶导航栏、菜单栏和侧边栏。 |
+| `liquid-shimmer`、`liquid-progress-indeterminate` | 骨架屏流光与不定进度条循环动画（遵循 `prefers-reduced-motion`）。 |
 
 ```tsx
 <header className="sticky top-0 z-40 glass-bar border-b">…</header>

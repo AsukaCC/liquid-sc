@@ -16,6 +16,14 @@ import {
 import { Toaster } from "sonner"
 
 import { useTheme } from "@/components/theme-provider.tsx"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select.tsx"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx"
 import { appPath, isAppPathname, withBase } from "@/docs/base.ts"
 import { localizedComponentName } from "@/docs/component-names.ts"
@@ -245,27 +253,39 @@ function DocsFrame() {
               ))}
             </nav>
 
-            <div className="inline-flex h-9 min-w-0 items-center gap-1 rounded-lg border bg-background/80 px-2 text-xs transition-colors hover:border-border/80 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 sm:h-8 sm:gap-1.5">
-              <GlobeIcon className="size-3.5 shrink-0 text-muted-foreground" />
-              <select
-                value={locale}
+            <Select
+              value={locale}
+              items={localeOptions}
+              onValueChange={(next) => {
+                if (next && isLocale(next)) setLocale(next)
+              }}
+            >
+              <SelectTrigger
                 aria-label={t("Language")}
-                className="max-w-[6.75rem] truncate bg-transparent text-xs font-medium text-foreground outline-none sm:max-w-none"
-                onChange={(event) => {
-                  if (isLocale(event.target.value)) setLocale(event.target.value)
-                }}
+                className="min-w-0 max-w-[9.5rem] gap-1.5 rounded-lg border-border bg-background/80 py-0 pe-2 ps-2.5 text-xs font-medium text-foreground liquid-press hover:bg-muted data-[size=default]:h-9 sm:max-w-none sm:data-[size=default]:h-8 dark:bg-background/80 dark:hover:bg-muted/70 [&_svg]:size-3.5"
               >
-                {localeOptions.map((option) => (
-                  <option
-                    key={option.value}
-                    value={option.value}
-                    className="bg-popover text-popover-foreground"
-                  >
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </div>
+                <GlobeIcon className="size-3.5 shrink-0 text-muted-foreground" />
+                <SelectValue className="truncate" />
+              </SelectTrigger>
+              <SelectContent
+                align="end"
+                sideOffset={6}
+                alignItemWithTrigger={false}
+                className="min-w-36"
+              >
+                <SelectGroup>
+                  {localeOptions.map((option) => (
+                    <SelectItem
+                      key={option.value}
+                      value={option.value}
+                      className="text-xs sm:text-sm"
+                    >
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
 
             <button
               type="button"
@@ -414,7 +434,7 @@ function Sidebar({
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t("Press / to search")}
               aria-label={t("Search components")}
-              className="h-9 w-full rounded-lg border bg-muted/40 pe-8 ps-8 text-base outline-none transition-all duration-200 focus:border-ring focus:bg-background focus:ring-2 focus:ring-ring/30 md:h-8 md:text-sm"
+              className="h-9 w-full rounded-lg border bg-muted/40 pe-8 ps-8 text-base outline-none transition-all duration-200 focus:border-ring/65 focus:bg-background focus:shadow-focus md:h-8 md:text-sm"
             />
             {query ? (
               <button

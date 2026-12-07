@@ -53,7 +53,7 @@ export function App({ children }: { children: React.ReactNode }) {
 }
 ```
 
-`LiquidLocaleProvider` 内置 9 种语言词典（`en`、`zh`、`zh-TW`、`ja`、`ko`、`es`、`fr`、`de`、`ar`，并支持 `messages` 局部覆盖），默认 `defaultLocale="auto"` 按浏览器语言列表自动匹配，并在阿拉伯语（`ar`）下自动切换 RTL；同时驱动 `Toast`、`Alert`、`Dialog`、`Sheet`、`Pagination`、`Breadcrumb`、`CommandDialog`、`CodeBlockCopyButton`、`Sidebar`、`Carousel`、`Questionnaire`、`MessageScroller`、`Spinner`、`Calendar` 等组件的内置按钮、通知状态标题与无障碍文案。
+`LiquidLocaleProvider` 内置 9 种语言词典（`en`、`zh`、`zh-TW`、`ja`、`ko`、`es`、`fr`、`de`、`ar`，并支持 `messages` 局部覆盖），默认 `defaultLocale="auto"` 按浏览器语言列表自动匹配，并在阿拉伯语（`ar`）下自动切换 RTL；同时驱动 `Input`、`Toast`、`Alert`、`Dialog`、`Sheet`、`Pagination`、`Breadcrumb`、`CommandDialog`、`CodeBlockCopyButton`、`Sidebar`、`Carousel`、`Questionnaire`、`MessageScroller`、`Spinner`、`Calendar` 等组件的内置按钮、通知状态标题与无障碍文案。
 
 组件的 API 与 [shadcn/ui 的 Base UI 文档](https://ui.shadcn.com/docs/components) 一致。
 
@@ -81,9 +81,28 @@ import { Input } from "@asukacc/liquid-sc/input"
 
 <Card glass>默认液态玻璃卡片</Card>
 <Card glass="clear">高通透液态玻璃卡片</Card>
-<Input glass placeholder="搜索..." />
+<Input glass clearable placeholder="搜索..." />
+<Input type="password" clearable placeholder="输入密码..." />
 <DialogContent glass={false}>退回纯实底弹窗</DialogContent>
 ```
+
+### 增强型表单与常用组件能力
+
+在完全兼容 shadcn/ui（Base UI）原生 API 的前提下，核心组件内置了生产级高频交互与状态增强（并自动适配 RTL、9 语言无障碍文案、亮/暗色与减弱动态效果）：
+
+- **输入与表单**：
+  - `Input`：`type="password"` 默认内置明文切换按钮（`passwordToggle={false}` 可关闭，支持受控 `passwordVisible` / `onPasswordVisibleChange`）；支持 `clearable` / `onClear`、`startAddon`、`endAddon`、`loading`、`showCount`、`inputClassName`。
+  - `Textarea`：支持 `clearable` / `onClear`、`showCount`、`loading`、`autoResize`（含 Firefox 回退）、`textareaClassName`。
+  - `Button`：支持 `loading`、`loadingText`、`spinnerPlacement`。
+  - `Checkbox` / `CheckboxGroup`：支持 `indeterminate` 半选态（减号图标）及分组容器；`RadioGroup` 支持 `orientation="horizontal" | "vertical"`；`Switch` 支持 `loading`；`Slider` 支持单值/区间、`showTooltip`、`tooltipFormatter`、`marks`。
+  - `InputOTP`：支持 `size`、`mask` 密码掩码、占位符与正则常量导出；`SelectTrigger` / `ComboboxInput` / `CommandInput` 支持 `loading`（`CommandInput` 另支持 `clearable`、`CommandLoading`）；`ComboboxClear` 独立导出；`Label` 支持 `required` 标记。
+- **反馈、悬浮层与展示**：
+  - `Alert` / `Badge` / `Progress` / `AvatarBadge` / `AlertDialogMedia`：新增 `--success`、`--warning`、`--info` 语义色支持；`Alert` 支持 `closable`；`Badge` 支持 `size`、`dot`、`closable`；`Progress` 支持 `value={null}` 不确定态动画、`size` 与 `variant`。
+  - `Dialog` / `Sheet` / `Drawer` / `Popover`：支持 `size` 预设、`DialogBody` / `SheetBody` / `DrawerBody` 滚动区、`PopoverClose` / `showCloseButton` 与 `AlertDialogClose`。
+  - `Toast`：新增 `position` 位置配置、语义图标着色与 `toast.success` / `info` / `warning` / `error` / `loading` 快捷方法。
+  - `Table`（`striped`、`stickyHeader`、`density`、`containerClassName`）、`Pagination`（`disabled`）、`Carousel`（`CarouselDots`）、`ScrollArea`（`orientation="vertical" | "horizontal" | "both"`）、`Skeleton`（`variant`、`animation="shimmer"`）、`Spinner`（`size`、`variant`）、`Separator`（`variant`、`label`）、`Card`（`interactive`）。
+- **AI 与对话组件**：`BubbleTyping`（流式打字指示器）、`MessageActions` / `MessageCopyButton`、`Attachment` 进度条与 `AttachmentRemove`、`MessageScrollerButton`（`glass`、`unreadCount`）、`QuestionnaireReset`、`TraceLine` `status="success"`。
+- **轻量化聚焦虚化光晕**：输入框、选择器、文本域、组合框等表单控件统一使用 `--focus-ring-glow` / `shadow-focus`（柔和扩散虚化光晕，并适配 `prefers-contrast: more`）。
 
 ### 工具类与 CSS 变量
 
@@ -109,7 +128,7 @@ import { Input } from "@asukacc/liquid-sc/input"
 
 浏览器不支持 `backdrop-filter`，或系统开启“减少透明度”（`prefers-reduced-transparency: reduce`）或“增强对比度”（`prefers-contrast: more`）时，所有玻璃层会自动退回为高对比度不透明实底；同时在玻璃容器内部嵌套控件时会自动抑制重复的 `backdrop-filter` 叠层。
 
-`--link` 提供适配亮色与暗色模式的高对比度链接与强调文字颜色；`--overlay-scrim` 控制 Dialog、AlertDialog、Sheet 和 Drawer 的遮罩颜色。`--glass-tab-pill-fill`、`--glass-tab-pill-ring` 和 `--glass-tab-pill-shadow` 控制玻璃标签指示器的填充、描边和阴影。`--scrollbar-track`、`--scrollbar-thumb`、`--scrollbar-thumb-hover` 和 `--scrollbar-thumb-active` 控制滚动条颜色。`--glass-control-hover-shadow`、`--glass-nested-control-fill`、`--glass-nested-input-fill` 和 `--glass-input-inset` 分别控制玻璃控件的悬停阴影、嵌套玻璃内部填充与输入框内阴影。
+`--link` 提供适配亮色与暗色模式的高对比度链接与强调文字颜色；`--success`、`--warning`、`--info` 提供与 `--destructive` 一致的语义状态色；`--focus-ring-glow` / `--focus-ring-glow-destructive`（Tailwind 令牌 `shadow-focus` / `shadow-focus-destructive`）控制表单输入控件的柔和聚焦虚化光晕；`--overlay-scrim` 控制 Dialog、AlertDialog、Sheet 和 Drawer 的遮罩颜色。`--glass-tab-pill-fill`、`--glass-tab-pill-ring` 和 `--glass-tab-pill-shadow` 控制玻璃标签指示器的填充、描边和阴影。`--scrollbar-track`、`--scrollbar-thumb`、`--scrollbar-thumb-hover` 和 `--scrollbar-thumb-active` 控制滚动条颜色。`--glass-control-hover-shadow`、`--glass-nested-control-fill`、`--glass-nested-input-fill` 和 `--glass-input-inset` 分别控制玻璃控件的悬停阴影、嵌套玻璃内部填充与输入框内阴影。
 
 ## AI 辅助开发提示词
 

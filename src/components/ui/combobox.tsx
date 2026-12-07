@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Combobox as ComboboxPrimitive } from "@base-ui/react"
+import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
 import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
@@ -11,6 +11,8 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from "@/components/ui/input-group"
+import { useLiquidLocale } from "@/components/ui/locale"
+import { Spinner } from "@/components/ui/spinner"
 import { ChevronDownIcon, XIcon, CheckIcon } from "lucide-react"
 
 import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
@@ -29,19 +31,25 @@ function ComboboxTrigger({
   return (
     <ComboboxPrimitive.Trigger
       data-slot="combobox-trigger"
-      className={cn("[&_svg:not([class*='size-'])]:size-4", className)}
+      className={cn(
+        "group/combobox-trigger [&_svg:not([class*='size-'])]:size-4",
+        className
+      )}
       {...props}
     >
       {children}
-      <ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground" />
+      <ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground transition-transform duration-200 ease-[var(--ease-liquid)] group-data-popup-open/combobox-trigger:rotate-180 motion-reduce:transition-none" />
     </ComboboxPrimitive.Trigger>
   )
 }
 
 function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
+  const { messages } = useLiquidLocale()
+
   return (
     <ComboboxPrimitive.Clear
       data-slot="combobox-clear"
+      aria-label={messages.clearInput}
       render={<InputGroupButton variant="ghost" size="icon-xs" />}
       className={cn(className)}
       {...props}
@@ -55,12 +63,14 @@ function ComboboxInput({
   className,
   children,
   disabled = false,
+  loading = false,
   showTrigger = true,
   showClear = false,
   glass,
   ...props
 }: ComboboxPrimitive.Input.Props &
   LiquidGlassProps & {
+    loading?: boolean
     showTrigger?: boolean
     showClear?: boolean
   }) {
@@ -71,7 +81,10 @@ function ComboboxInput({
         {...props}
       />
       <InputGroupAddon align="inline-end">
-        {showTrigger && (
+        {loading && (
+          <Spinner className="pointer-events-none size-3.5 text-muted-foreground" />
+        )}
+        {showTrigger && !loading && (
           <InputGroupButton
             size="icon-xs"
             variant="ghost"
@@ -123,7 +136,7 @@ function ComboboxContent({
           data-chips={!!anchor}
           data-glass={resolvedGlass.dataGlass}
           className={cn(
-            "group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) overflow-hidden rounded-xl text-popover-foreground liquid-popup data-[chips=true]:min-w-(--anchor-width) *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none",
+            "group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) liquid-popup overflow-hidden rounded-xl text-popover-foreground data-[chips=true]:min-w-(--anchor-width) *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none",
             resolvedGlass.className,
             className
           )}
@@ -156,7 +169,7 @@ function ComboboxItem({
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
       className={cn(
-        "relative flex w-full cursor-default items-center gap-2 rounded-lg py-1.5 pr-8 pl-2 text-sm transition-colors duration-150 outline-hidden select-none pointer-coarse:py-2 sm:py-1 data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex w-full cursor-default items-center gap-2 rounded-lg py-1.5 ps-2 pe-8 text-sm outline-hidden transition-colors duration-150 select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground sm:py-1 pointer-coarse:py-2 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -164,7 +177,7 @@ function ComboboxItem({
       {children}
       <ComboboxPrimitive.ItemIndicator
         render={
-          <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center text-link" />
+          <span className="pointer-events-none absolute end-2 flex size-4 items-center justify-center text-link" />
         }
       >
         <CheckIcon className="pointer-events-none" />
@@ -245,7 +258,7 @@ function ComboboxChips({
       data-slot="combobox-chips"
       data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "flex min-h-8 flex-wrap items-center gap-1 rounded-lg border bg-clip-padding px-2.5 py-1 text-sm transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 has-data-[slot=combobox-chip]:px-1 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40",
+        "flex min-h-8 flex-wrap items-center gap-1 rounded-lg border bg-clip-padding px-2.5 py-1 text-sm transition-[color,background-color,border-color,box-shadow] focus-within:border-ring/65 focus-within:shadow-focus has-aria-invalid:border-destructive/70 has-aria-invalid:shadow-focus-destructive has-data-[slot=combobox-chip]:px-1 dark:has-aria-invalid:border-destructive/60 pointer-coarse:min-h-10",
         resolvedGlass.className,
         className
       )}
@@ -264,6 +277,7 @@ function ComboboxChip({
   LiquidGlassProps & {
     showRemove?: boolean
   }) {
+  const { messages } = useLiquidLocale()
   const resolvedGlass = resolveLiquidGlass(glass, {
     surface: "control",
     solidClassName: "bg-muted",
@@ -275,7 +289,7 @@ function ComboboxChip({
       data-slot="combobox-chip"
       data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "flex h-[calc(--spacing(5.25))] w-fit items-center justify-center gap-1 rounded-sm px-1.5 text-xs font-medium whitespace-nowrap text-foreground has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pr-0",
+        "flex h-[calc(--spacing(5.25))] w-fit items-center justify-center gap-1 rounded-sm px-1.5 text-xs font-medium whitespace-nowrap text-foreground has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pe-0.5",
         resolvedGlass.className,
         className
       )}
@@ -284,11 +298,12 @@ function ComboboxChip({
       {children}
       {showRemove && (
         <ComboboxPrimitive.ChipRemove
+          aria-label={messages.remove}
           render={<Button variant="ghost" size="icon-xs" />}
-          className="-ml-1 opacity-50 hover:opacity-100"
+          className="-ms-0.5 size-4.5 opacity-60 hover:opacity-100 pointer-coarse:size-5"
           data-slot="combobox-chip-remove"
         >
-          <XIcon className="pointer-events-none" />
+          <XIcon className="pointer-events-none size-3" />
         </ComboboxPrimitive.ChipRemove>
       )}
     </ComboboxPrimitive.Chip>
@@ -314,6 +329,7 @@ function useComboboxAnchor() {
 
 export {
   Combobox,
+  ComboboxClear,
   ComboboxInput,
   ComboboxContent,
   ComboboxList,

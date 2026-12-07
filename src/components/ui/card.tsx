@@ -6,10 +6,15 @@ import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
 function Card({
   className,
   size = "default",
+  interactive = false,
   glass,
   ...props
 }: React.ComponentProps<"div"> &
-  LiquidGlassProps & { size?: "default" | "sm" }) {
+  LiquidGlassProps & {
+    size?: "default" | "sm"
+    /** Enable subtle hover lift & focus feedback for clickable cards. */
+    interactive?: boolean
+  }) {
   const resolvedGlass = resolveLiquidGlass(glass, {
     solidClassName:
       "bg-card ring-1 ring-foreground/10 dark:shadow-[inset_0_1px_0_0_oklch(1_0_0/0.06)]",
@@ -19,9 +24,12 @@ function Card({
     <div
       data-slot="card"
       data-size={size}
+      data-interactive={interactive ? "" : undefined}
       data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-sm text-card-foreground transition-[background-color,border-color,box-shadow,backdrop-filter] duration-250 ease-[var(--ease-liquid)] [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-sm text-card-foreground transition-[background-color,border-color,box-shadow,backdrop-filter] duration-250 ease-[var(--ease-liquid)] [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] motion-reduce:transition-none *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+        interactive &&
+          "liquid-hover-lift cursor-pointer outline-none hover:ring-foreground/20 focus-visible:shadow-focus",
         resolvedGlass.className,
         className
       )}

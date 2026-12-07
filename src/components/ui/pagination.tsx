@@ -6,13 +6,22 @@ import { cn } from "cn"
 import { Button } from "@/components/ui/button"
 import { useLiquidLocale } from "@/components/ui/locale"
 import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
-import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  MoreHorizontalIcon,
+} from "lucide-react"
 
-function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
+function Pagination({
+  className,
+  "aria-label": ariaLabel,
+  ...props
+}: React.ComponentProps<"nav">) {
+  const { messages } = useLiquidLocale()
+
   return (
     <nav
-      role="navigation"
-      aria-label="pagination"
+      aria-label={ariaLabel ?? messages.pagination}
       data-slot="pagination"
       className={cn("mx-auto flex w-full justify-center", className)}
       {...props}
@@ -34,7 +43,11 @@ function PaginationContent({
     <ul
       data-slot="pagination-content"
       data-glass={resolvedGlass.dataGlass}
-      className={cn("flex items-center gap-0.5", resolvedGlass.className, className)}
+      className={cn(
+        "flex items-center gap-0.5",
+        resolvedGlass.className,
+        className
+      )}
       {...props}
     />
   )
@@ -46,14 +59,18 @@ function PaginationItem({ ...props }: React.ComponentProps<"li">) {
 
 type PaginationLinkProps = {
   isActive?: boolean
+  disabled?: boolean
 } & Pick<React.ComponentProps<typeof Button>, "size" | "glass"> &
   React.ComponentProps<"a">
 
 function PaginationLink({
   className,
   isActive,
+  disabled = false,
   size = "icon",
   glass,
+  onClick,
+  tabIndex,
   ...props
 }: PaginationLinkProps) {
   return (
@@ -61,18 +78,30 @@ function PaginationLink({
       variant={isActive ? "default" : "ghost"}
       size={size}
       glass={glass}
+      disabled={disabled}
       className={cn(
         isActive
           ? "font-semibold shadow-xs hover:bg-primary/90 hover:text-primary-foreground"
           : "text-muted-foreground hover:text-foreground",
+        disabled && "pointer-events-none opacity-50",
         className
       )}
       nativeButton={false}
       render={
         <a
           aria-current={isActive ? "page" : undefined}
+          aria-disabled={disabled || undefined}
+          tabIndex={disabled ? -1 : tabIndex}
           data-slot="pagination-link"
           data-active={isActive}
+          data-disabled={disabled ? "" : undefined}
+          onClick={(event) => {
+            if (disabled) {
+              event.preventDefault()
+              return
+            }
+            onClick?.(event)
+          }}
           {...props}
         />
       }
@@ -128,7 +157,6 @@ function PaginationEllipsis({
 
   return (
     <span
-      aria-hidden
       data-slot="pagination-ellipsis"
       className={cn(
         "flex size-8 items-center justify-center [&_svg:not([class*='size-'])]:size-4",
@@ -136,8 +164,7 @@ function PaginationEllipsis({
       )}
       {...props}
     >
-      <MoreHorizontalIcon
-      />
+      <MoreHorizontalIcon aria-hidden="true" />
       <span className="sr-only">{messages.morePages}</span>
     </span>
   )

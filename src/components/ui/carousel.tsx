@@ -1,12 +1,14 @@
+"use client"
+
 import * as React from "react"
 import { cn } from "cn"
 import useEmblaCarousel, {
   type UseEmblaCarouselType,
 } from "embla-carousel-react"
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { useLiquidLocale } from "@/components/ui/locale"
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
 type CarouselApi = UseEmblaCarouselType[1]
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>
@@ -25,8 +27,11 @@ type CarouselContextProps = {
   api: ReturnType<typeof useEmblaCarousel>[1]
   scrollPrev: () => void
   scrollNext: () => void
+  scrollTo: (index: number) => void
   canScrollPrev: boolean
   canScrollNext: boolean
+  selectedIndex: number
+  scrollSnaps: number[]
 } & CarouselProps
 
 const CarouselContext = React.createContext<CarouselContextProps | null>(null)
@@ -50,20 +55,28 @@ function Carousel({
   children,
   ...props
 }: React.ComponentProps<"div"> & CarouselProps) {
+  const { dir } = useLiquidLocale()
+  const resolvedOrientation =
+    orientation || (opts?.axis === "y" ? "vertical" : "horizontal")
   const [carouselRef, api] = useEmblaCarousel(
     {
+      direction: dir,
       ...opts,
-      axis: orientation === "horizontal" ? "x" : "y",
+      axis: resolvedOrientation === "horizontal" ? "x" : "y",
     },
     plugins
   )
   const [canScrollPrev, setCanScrollPrev] = React.useState(false)
   const [canScrollNext, setCanScrollNext] = React.useState(false)
+  const [selectedIndex, setSelectedIndex] = React.useState(0)
+  const [scrollSnaps, setScrollSnaps] = React.useState<number[]>([])
 
-  const onSelect = React.useCallback((api: CarouselApi) => {
-    if (!api) return
-    setCanScrollPrev(api.canScrollPrev())
-    setCanScrollNext(api.canScrollNext())
+  const onSelect = React.useCallback((embla: CarouselApi) => {
+    if (!embla) return
+    setCanScrollPrev(embla.canScrollPrev())
+    setCanScrollNext(embla.canScrollNext())
+    setSelectedIndex(embla.selectedScrollSnap())
+    setScrollSnaps(embla.scrollSnapList())
   }, [])
 
   const scrollPrev = React.useCallback(() => {
@@ -74,17 +87,37 @@ function Carousel({
     api?.scrollNext()
   }, [api])
 
+  const scrollTo = React.useCallback(
+    (index: number) => {
+      api?.scrollTo(index)
+    },
+    [api]
+  )
+
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
+      if (resolvedOrientation === "vertical") {
+        if (event.key === "ArrowUp") {
+          event.preventDefault()
+          scrollPrev()
+        } else if (event.key === "ArrowDown") {
+          event.preventDefault()
+          scrollNext()
+        }
+        return
+      }
+      const isRtl = dir === "rtl"
       if (event.key === "ArrowLeft") {
         event.preventDefault()
-        scrollPrev()
+        if (isRtl) scrollNext()
+        else scrollPrev()
       } else if (event.key === "ArrowRight") {
         event.preventDefault()
-        scrollNext()
+        if (isRtl) scrollPrev()
+        else scrollNext()
       }
     },
-    [scrollPrev, scrollNext]
+    [dir, resolvedOrientation, scrollPrev, scrollNext]
   )
 
   React.useEffect(() => {
@@ -100,7 +133,8 @@ function Carousel({
     api.on("select", onSelect)
 
     return () => {
-      api?.off("select", onSelect)
+      api.off("reInit", onSelect)
+      api.off("select", onSelect)
     }
   }, [api, onSelect])
 
@@ -108,14 +142,16 @@ function Carousel({
     <CarouselContext.Provider
       value={{
         carouselRef,
-        api: api,
+        api,
         opts,
-        orientation:
-          orientation || (opts?.axis === "y" ? "vertical" : "horizontal"),
+        orientation: resolvedOrientation,
         scrollPrev,
         scrollNext,
+        scrollTo,
         canScrollPrev,
         canScrollNext,
+        selectedIndex,
+        scrollSnaps,
       }}
     >
       <div
@@ -144,7 +180,7 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
       <div
         className={cn(
           "flex",
-          orientation === "horizontal" ? "-ml-4" : "-mt-4 flex-col",
+          orientation === "horizontal" ? "-ms-4" : "-mt-4 flex-col",
           className
         )}
         {...props}
@@ -163,7 +199,7 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="carousel-item"
       className={cn(
         "min-w-0 shrink-0 grow-0 basis-full",
-        orientation === "horizontal" ? "pl-4" : "pt-4",
+        orientation === "horizontal" ? "ps-4" : "pt-4",
         className
       )}
       {...props}
@@ -175,6 +211,8 @@ function CarouselPrevious({
   className,
   variant = "outline",
   size = "icon-sm",
+  disabled,
+  onClick,
   ...props
 }: React.ComponentProps<typeof Button>) {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel()
@@ -188,15 +226,21 @@ function CarouselPrevious({
       className={cn(
         "absolute touch-manipulation rounded-full",
         orientation === "horizontal"
-          ? "inset-y-0 -left-12 my-auto"
+          ? "inset-y-0 -start-12 my-auto"
           : "inset-x-0 -top-12 mx-auto rotate-90",
         className
       )}
-      disabled={!canScrollPrev}
-      onClick={scrollPrev}
+      disabled={disabled ?? !canScrollPrev}
+      onClick={(event) => {
+        scrollPrev()
+        onClick?.(event)
+      }}
       {...props}
     >
-      <ChevronLeftIcon />
+      <ChevronLeftIcon
+        aria-hidden="true"
+        className={orientation === "horizontal" ? "rtl:rotate-180" : undefined}
+      />
       <span className="sr-only">{messages.previousSlide}</span>
     </Button>
   )
@@ -206,6 +250,8 @@ function CarouselNext({
   className,
   variant = "outline",
   size = "icon-sm",
+  disabled,
+  onClick,
   ...props
 }: React.ComponentProps<typeof Button>) {
   const { orientation, scrollNext, canScrollNext } = useCarousel()
@@ -219,17 +265,59 @@ function CarouselNext({
       className={cn(
         "absolute touch-manipulation rounded-full",
         orientation === "horizontal"
-          ? "inset-y-0 -right-12 my-auto"
+          ? "inset-y-0 -end-12 my-auto"
           : "inset-x-0 -bottom-12 mx-auto rotate-90",
         className
       )}
-      disabled={!canScrollNext}
-      onClick={scrollNext}
+      disabled={disabled ?? !canScrollNext}
+      onClick={(event) => {
+        scrollNext()
+        onClick?.(event)
+      }}
       {...props}
     >
-      <ChevronRightIcon />
+      <ChevronRightIcon
+        aria-hidden="true"
+        className={orientation === "horizontal" ? "rtl:rotate-180" : undefined}
+      />
       <span className="sr-only">{messages.nextSlide}</span>
     </Button>
+  )
+}
+
+function CarouselDots({ className, ...props }: React.ComponentProps<"div">) {
+  const { scrollSnaps, selectedIndex, scrollTo } = useCarousel()
+
+  if (scrollSnaps.length <= 1) return null
+
+  return (
+    <div
+      data-slot="carousel-dots"
+      role="tablist"
+      className={cn("mt-3 flex items-center justify-center gap-1.5", className)}
+      {...props}
+    >
+      {scrollSnaps.map((_, index) => {
+        const isActive = index === selectedIndex
+        return (
+          <button
+            key={index}
+            type="button"
+            role="tab"
+            aria-selected={isActive}
+            aria-label={`${index + 1} / ${scrollSnaps.length}`}
+            data-active={isActive ? "" : undefined}
+            onClick={() => scrollTo(index)}
+            className={cn(
+              "h-1.5 rounded-full transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring/40 motion-reduce:transition-none",
+              isActive
+                ? "w-5 bg-primary"
+                : "w-1.5 bg-foreground/20 hover:bg-foreground/35"
+            )}
+          />
+        )
+      })}
+    </div>
   )
 }
 
@@ -237,6 +325,7 @@ export {
   type CarouselApi,
   Carousel,
   CarouselContent,
+  CarouselDots,
   CarouselItem,
   CarouselPrevious,
   CarouselNext,

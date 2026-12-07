@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group"
@@ -32,6 +34,7 @@ function ToggleGroup({
   spacing = 2,
   orientation = "horizontal",
   glass,
+  style,
   children,
   ...props
 }: ToggleGroupPrimitive.Props &
@@ -53,7 +56,13 @@ function ToggleGroup({
       data-spacing={spacing}
       data-orientation={orientation}
       data-glass={resolvedGlass.dataGlass}
-      style={{ "--gap": spacing } as React.CSSProperties}
+      orientation={orientation}
+      style={(state) =>
+        ({
+          "--gap": spacing,
+          ...(typeof style === "function" ? style(state) : style),
+        }) as React.CSSProperties
+      }
       className={cn(
         "group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] rounded-lg data-[size=sm]:rounded-[min(var(--radius-md),10px)] data-vertical:flex-col data-vertical:items-stretch",
         resolvedGlass.className,
@@ -91,7 +100,8 @@ function ToggleGroupItem({
     surface: "control",
     glassClassName: "border",
   })
-  const liquidEnabled = glass !== false && context.glass !== false
+  const liquidEnabled =
+    glass !== false && context.glass !== false && !props.disabled
   const liquidHandlers = createLiquidPointerHandlers(liquidEnabled, {
     onPointerMove,
     onPointerDown,
@@ -109,7 +119,7 @@ function ToggleGroupItem({
       data-spacing={context.spacing}
       data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "shrink-0 group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-l-lg group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-lg group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-r-lg group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-lg group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t",
+        "shrink-0 group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pe-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:ps-1.5 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-s-lg group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-lg group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-e-lg group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-lg group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-s-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-s group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t",
         toggleVariants({
           variant: context.variant || variant,
           size: context.size || size,

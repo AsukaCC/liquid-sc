@@ -20,7 +20,7 @@ function HoverCardContent({
   side = "bottom",
   sideOffset = 4,
   align = "center",
-  alignOffset = 4,
+  alignOffset = 0,
   glass = true,
   ...props
 }: PreviewCardPrimitive.Popup.Props &
@@ -47,7 +47,7 @@ function HoverCardContent({
           data-slot="hover-card-content"
           data-glass={resolvedGlass.dataGlass}
           className={cn(
-            "z-50 w-64 max-w-[calc(100vw-2rem)] origin-(--transform-origin) rounded-xl p-2.5 text-sm text-popover-foreground liquid-popup outline-hidden",
+            "z-50 max-h-(--available-height) w-64 max-w-[calc(100vw-2rem)] origin-(--transform-origin) liquid-popup overflow-y-auto overscroll-contain rounded-xl p-2.5 text-sm text-popover-foreground outline-hidden",
             resolvedGlass.className,
             className
           )}

@@ -6,18 +6,22 @@ import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
 
 type NativeSelectProps = Omit<React.ComponentProps<"select">, "size"> &
   LiquidGlassProps & {
-    size?: "sm" | "default"
+    size?: "sm" | "default" | "lg"
+    /** Extra classes forwarded directly to the inner `<select>` element. */
+    selectClassName?: string
   }
 
 function NativeSelect({
   className,
+  selectClassName,
   size = "default",
   glass,
   ...props
 }: NativeSelectProps) {
   const resolvedGlass = resolveLiquidGlass(glass, {
     surface: "input",
-    solidClassName: "border-input bg-transparent dark:bg-input/30 dark:hover:bg-input/50",
+    solidClassName:
+      "border-input bg-transparent dark:bg-input/30 dark:hover:bg-input/50",
   })
 
   return (
@@ -28,19 +32,23 @@ function NativeSelect({
       )}
       data-slot="native-select-wrapper"
       data-size={size}
-      data-glass={resolvedGlass.dataGlass}
     >
       <select
         data-slot="native-select"
         data-size={size}
         data-glass={resolvedGlass.dataGlass}
         className={cn(
-          "h-8 w-full min-w-0 appearance-none rounded-lg border py-1 pe-8 ps-2.5 text-sm transition-colors outline-none select-none pointer-coarse:h-10 selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[size=sm]:h-7 data-[size=sm]:pointer-coarse:h-9 data-[size=sm]:rounded-[min(var(--radius-md),10px)] data-[size=sm]:py-0.5 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
-          resolvedGlass.className
+          "h-8 w-full min-w-0 appearance-none rounded-lg border py-1 ps-2.5 pe-8 text-sm transition-[color,background-color,border-color,box-shadow] outline-none select-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:border-ring/65 focus-visible:shadow-focus disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 aria-invalid:border-destructive/70 aria-invalid:shadow-focus-destructive data-[size=lg]:h-9 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] data-[size=sm]:py-0.5 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/60 pointer-coarse:h-10 data-[size=lg]:pointer-coarse:h-11 data-[size=sm]:pointer-coarse:h-9",
+          resolvedGlass.className,
+          selectClassName
         )}
         {...props}
       />
-      <ChevronDownIcon className="pointer-events-none absolute top-1/2 end-2.5 size-4 -translate-y-1/2 text-muted-foreground select-none" aria-hidden="true" data-slot="native-select-icon" />
+      <ChevronDownIcon
+        className="pointer-events-none absolute end-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground select-none"
+        aria-hidden="true"
+        data-slot="native-select-icon"
+      />
     </div>
   )
 }

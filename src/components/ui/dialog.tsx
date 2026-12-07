@@ -42,15 +42,26 @@ function DialogOverlay({
   )
 }
 
+const DIALOG_SIZE_CLASS = {
+  sm: "sm:max-w-xs",
+  default: "sm:max-w-sm",
+  md: "sm:max-w-md",
+  lg: "sm:max-w-lg",
+  xl: "sm:max-w-2xl",
+  full: "sm:max-w-[calc(100vw-2rem)]",
+} as const
+
 function DialogContent({
   className,
   children,
+  size = "default",
   showCloseButton = true,
   glass = true,
   style,
   ...props
 }: DialogPrimitive.Popup.Props &
   LiquidGlassProps & {
+    size?: keyof typeof DIALOG_SIZE_CLASS
     showCloseButton?: boolean
   }) {
   const { messages } = useLiquidLocale()
@@ -75,10 +86,12 @@ function DialogContent({
       <DialogOverlay />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
+        data-size={size}
         data-glass={resolvedGlass.dataGlass}
         style={mergedStyle}
         className={cn(
-          "group/dialog-content fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] gap-4 overflow-x-hidden overflow-y-auto overscroll-contain rounded-2xl p-4 text-sm text-popover-foreground liquid-dialog outline-none sm:max-w-sm",
+          "group/dialog-content liquid-dialog fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] gap-4 overflow-x-hidden overflow-y-auto overscroll-contain rounded-2xl p-4 text-sm text-popover-foreground outline-none",
+          DIALOG_SIZE_CLASS[size],
           resolvedGlass.className,
           className
         )}
@@ -91,13 +104,12 @@ function DialogContent({
             render={
               <Button
                 variant="ghost"
-                className="absolute top-2 end-2"
+                className="absolute end-2 top-2"
                 size="icon-sm"
               />
             }
           >
-            <XIcon
-            />
+            <XIcon aria-hidden="true" />
             <span className="sr-only">{messages.close}</span>
           </DialogPrimitive.Close>
         )}
@@ -110,7 +122,23 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-header"
-      className={cn("flex flex-col gap-2", className)}
+      className={cn(
+        "flex flex-col gap-2 group-has-data-[slot=dialog-close]/dialog-content:pe-8",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="dialog-body"
+      className={cn(
+        "min-h-0 flex-1 overflow-y-auto overscroll-contain",
+        className
+      )}
       {...props}
     />
   )
@@ -176,6 +204,7 @@ function DialogDescription({
 
 export {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,

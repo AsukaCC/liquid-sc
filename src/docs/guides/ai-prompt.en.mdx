@@ -3,7 +3,7 @@ title: AI Prompt
 description: Ready-to-use system prompts and coding rules for Cursor, Claude Code, Codex, Antigravity and other AI coding assistants.
 ---
 
-Copy the prompt below into your repository's `AGENTS.md`, `CLAUDE.md`, `.cursor/rules`, or system prompt so AI assistants accurately import `@asukacc/liquid-sc`, follow Base UI composition rules, and apply the unified `glass` prop.
+Copy the prompt below into your repository's `AGENTS.md`, `CLAUDE.md`, `.cursor/rules`, or system prompt so AI assistants accurately import `@asukacc/liquid-sc`, follow Base UI composition rules, apply the unified `glass` prop, and use built-in enhanced component props.
 
 You can also point AI tools directly to the static index at [`/llms.txt`](/llms.txt).
 
@@ -22,7 +22,7 @@ This project uses `@asukacc/liquid-sc` (React 19 + Tailwind CSS v4 + Base UI). F
   `@import "@asukacc/liquid-sc/styles.css";`
 - Always import components from `@asukacc/liquid-sc/<component-slug>` (or root `@asukacc/liquid-sc`), never `@/components/ui/*`.
 - Import utilities from `@asukacc/liquid-sc/utils` (`cn`, `resolveLiquidGlass`, `liquidGlassClassName`).
-- Import built-in component i18n provider from `@asukacc/liquid-sc/locale` (`LiquidLocaleProvider`, `useLiquidLocale`; supports `defaultLocale="auto"` browser detection across 9 locales with automatic RTL and `messages` overrides for `Toast`, `Alert`, `Dialog`, `Pagination`, `CommandDialog`, `Sidebar`, `Calendar`, `CodeBlockCopyButton`, etc.).
+- Import built-in component i18n provider from `@asukacc/liquid-sc/locale` (`LiquidLocaleProvider`, `useLiquidLocale`; supports `defaultLocale="auto"` browser detection across 9 locales with automatic RTL and partial `messages` overrides for `Input`, `Textarea`, `Toast`, `Alert`, `Badge`, `Dialog`, `Sheet`, `Pagination`, `Breadcrumb`, `Combobox`, `CommandDialog`, `Sidebar`, `Calendar`, `Carousel`, `CodeBlockCopyButton`, `Message`, `MessageScroller`, `Bubble`, `Attachment`, `Questionnaire`, `Spinner`, etc.).
 - Ensure `TooltipProvider` wraps the app root when using `Tooltip` or `Sidebar`.
 
 ## 2. Base UI Composition (No Radix `asChild`)
@@ -41,13 +41,22 @@ All floating layers, form controls and surface components accept:
 
 ### Default Behavior
 - Default ON (`glass={true}`): `Button`, `DialogContent`, `AlertDialogContent`, `SheetContent`, `DrawerContent`, `PopoverContent`, `DropdownMenuContent`, `ContextMenuContent`, `MenubarContent`, `SelectContent`, `ComboboxContent`, `HoverCardContent`, `NavigationMenu`, `Toast`, `CommandDialog`.
-- Default OFF (opt-in via `glass`): `Card`, `TabsList`, `Badge`, `TooltipContent`, `Alert`, `Toggle`, `ToggleGroup`, `Switch`, `Slider`, `Command`, `Sidebar`, `Input`, `Textarea`, `InputGroup`, `InputOTPSlot`, `NativeSelect`, `SelectTrigger`, `ButtonGroup`, `Accordion`, `Table`, `Calendar`, `Checkbox`, `RadioGroupItem`, `Progress`, `CodeBlock`, `Empty`, `Item`, `Kbd`, `BubbleContent`, `Attachment`, `PaginationContent`, `BreadcrumbList`, `AvatarFallback`.
+- Default OFF (opt-in via `glass`): `Card`, `TabsList`, `Badge`, `TooltipContent`, `Alert`, `Toggle`, `ToggleGroup`, `Switch`, `Slider`, `Command`, `Sidebar`, `Input`, `Textarea`, `InputGroup`, `InputOTPSlot`, `NativeSelect`, `SelectTrigger`, `ComboboxInput`, `ButtonGroup`, `Accordion`, `Table`, `Calendar`, `Checkbox`, `RadioGroupItem`, `Progress`, `CodeBlock`, `Empty`, `Item`, `Kbd`, `BubbleContent`, `Attachment`, `PaginationContent`, `BreadcrumbList`, `AvatarFallback`.
 - Liquid glass is controlled strictly per component via built-in defaults and the `glass` prop (no global provider).
 
-## 4. Visual & Accessibility Constraints
-- Use semantic Tailwind color tokens (`bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-primary`) and `--glass-*` variables only. Never hardcode colors.
-- Dark mode is toggled via `<html class="dark">`.
-- Keep dense body text solid; reserve liquid glass for floating layers, bars, media overlays and highlight cards.
+## 4. Built-in Enhanced Props (Use Instead of Hand-Rolling)
+- **`Input` / `Textarea`**: `clearable` + `onClear`, `showCount` (pairs with `maxLength`), `loading`; `Input` auto-enables a password visibility toggle for `type="password"` (`passwordToggle={false}` to opt out, controlled `passwordVisible`/`onPasswordVisibleChange`), plus `startAddon`, `endAddon`, `inputClassName`; `Textarea` adds `autoResize` and `textareaClassName`.
+- **`Button`**: `loading`, `loadingText`, `spinnerPlacement`.
+- **Form Controls**: `Checkbox` (`indeterminate`, `CheckboxGroup`), `RadioGroup` (`orientation`), `Switch` (`loading`), `Slider` (single/range, `showTooltip`, `tooltipFormatter`, `marks`), `InputOTP` (`size`, `mask`, `placeholderChar`, regex exports), `SelectTrigger` / `ComboboxInput` / `CommandInput` (`loading`; `ComboboxClear` & `CommandLoading` exported; `CommandInput` `clearable`), `Label` (`required`).
+- **Feedback & Overlays**: `Alert`, `Badge`, `Progress`, `AvatarBadge`, `AlertDialogMedia` support semantic variants `success`, `warning`, `info`; `Alert` (`closable`), `Badge` (`size`, `dot`, `closable`), `Progress` (`value={null}` indeterminate, `size`, `variant`), `Toast` (`position`, typed helpers `toast.success` / `info` / `warning` / `error` / `loading`), `Dialog` / `Sheet` / `Drawer` / `Popover` (`size` presets, `DialogBody` / `SheetBody` / `DrawerBody`, `PopoverClose` / `AlertDialogClose` / `showCloseButton`).
+- **Layout & Data**: `Table` (`striped`, `stickyHeader`, `density`, `containerClassName`), `Pagination` (`disabled`), `CarouselDots`, `ScrollArea` (`orientation="vertical" | "horizontal" | "both"`), `Skeleton` (`variant`, `animation="shimmer"`), `Spinner` (`size`, `variant`), `Separator` (`variant`, `label`), `Card` (`interactive`), `Chart` (`useChart`, `ChartTooltipContent` `glass`).
+- **AI & Chat**: `BubbleTyping`, `MessageActions` & `MessageCopyButton`, `Attachment` (`progress`, `AttachmentRemove`, `AttachmentGroup` `layout="wrap"`), `MessageScrollerButton` (`glass`, `unreadCount`) & `MessageScrollerViewport` (`fade`), `QuestionnaireReset`, `TraceLine` (`status="success"`), `Marker` (`shimmer`).
+
+## 5. Visual, Focus Glow & Accessibility Constraints
+- Use semantic Tailwind color tokens (`bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-primary`, `bg-success`, `bg-warning`, `bg-info`, `bg-destructive`) and `--glass-*` variables only. Never hardcode colors.
+- Form controls use subtle diffused focus glow tokens (`--focus-ring-glow` / `shadow-focus` and `--focus-ring-glow-destructive` / `shadow-focus-destructive`). Reuse them on custom inputs for visual consistency.
+- Motion utilities (`liquid-shimmer`, `liquid-progress-indeterminate`) and press springs respect `prefers-reduced-motion: reduce`.
+- Dark mode is toggled via `<html class="dark">`. Keep dense body text solid; reserve liquid glass for floating layers, bars, media overlays and highlight cards.
 ```
 
 ## Task prompt templates
@@ -56,30 +65,43 @@ All floating layers, form controls and surface components accept:
 
 ```markdown title="prompt-dashboard.md"
 Build an Apple macOS-inspired settings & control center page using `@asukacc/liquid-sc`:
-- Sticky header using the `glass-bar` utility with theme toggle and language switcher.
+- Sticky header using the `glass-bar` utility with theme toggle and `<Select>` language switcher.
 - Navigation using `<Sidebar glass="thick">`.
-- Main panels using `<Card glass="clear">` containing `<TabsList glass>`, `<Input glass>`, `<Switch glass>`, and `<Slider glass>`.
+- Main panels using `<Card glass="clear">` containing `<TabsList glass>`, `<Input glass clearable />`, `<Input type="password" />` (reusing built-in password toggle), `<Switch glass />`, and `<Slider showTooltip marks={...} />`.
+- Submit actions using `<Button loading={isSaving} loadingText="Saving…">`, paired with `toast.success(...)` and semantic `<Badge variant="success" dot>`.
 - Dialog actions using `<Dialog>` with `<DialogTrigger render={<Button variant="outline" />}>` (Base UI `render` prop, never `asChild`).
-- Use semantic tokens only so both light mode and `.dark` stay crisp and legible.
+- Use semantic tokens (`--success`, `--warning`, `--info`, `--focus-ring-glow`) only so both light mode and `.dark` stay crisp and legible.
 ```
 
-### 2. Migrate from Radix shadcn/ui to `@asukacc/liquid-sc`
+### 2. Build a form & AI chat workspace
+
+```markdown title="prompt-ai-workspace.md"
+Build a localized AI chat workspace using `@asukacc/liquid-sc`:
+- Wrap root in `<LiquidLocaleProvider defaultLocale="auto" syncDocument>`.
+- Render messages with `MessageScroller`, `MessageScrollerViewport fade`, and `<MessageScrollerButton glass unreadCount={unread} />`.
+- Compose each turn with `Message`, `Bubble`, `MessageActions`, and `MessageCopyButton`; render `<BubbleTyping />` and `<TraceLine status="running" />` while streaming.
+- Use `<Textarea autoResize clearable showCount maxLength={2000} />` for the composer, and `AttachmentGroup layout="wrap"` with `Attachment progress={...}` and `AttachmentRemove`.
+- Render structured previews with `<Table striped stickyHeader density="compact" />`.
+```
+
+### 3. Migrate from Radix shadcn/ui to `@asukacc/liquid-sc`
 
 ```markdown title="prompt-migrate.md"
 Migrate this file from Radix-based shadcn/ui to `@asukacc/liquid-sc`:
 1. Replace `@/components/ui/*` imports with `@asukacc/liquid-sc/*`, and `@/lib/utils` with `@asukacc/liquid-sc/utils`.
 2. Rewrite every `asChild` prop into Base UI's `render={<... />}` prop.
-3. Keep default liquid glass on overlays; add `glass={false}` where a solid modal/button is required, or opt into `glass` / `glass="clear"` on cards, tab lists and inputs.
-4. Remove unused `@radix-ui/*` imports.
+3. Replace custom password toggles, clear buttons, loading button spinners, and toast helpers with built-in `Input` (`type="password"`, `clearable`), `Button` (`loading`), `Alert` / `Badge` (`success` / `warning` / `info`, `closable`), and `toast.success/error`.
+4. Keep default liquid glass on overlays; add `glass={false}` where a solid modal/button is required, or opt into `glass` / `glass="clear"` on cards, tab lists and inputs.
+5. Remove unused `@radix-ui/*` imports.
 ```
 
-### 3. Author a custom Liquid Glass component
+### 4. Author a custom Liquid Glass component
 
 ```markdown title="prompt-custom-component.md"
 Create a custom floating toolbar component using `resolveLiquidGlass` and `LiquidGlassProps` from `@asukacc/liquid-sc/utils`:
 - Accept `glass?: boolean | "regular" | "clear" | "thick"` defaulting to `glass = true` and `surface: "bar"`.
 - Apply `data-glass={resolved.dataGlass}` and merge `resolved.className` with `className` via `cn()`.
-- Ensure graceful opaque fallbacks when `backdrop-filter` is unsupported or `prefers-reduced-transparency: reduce` is enabled.
+- Reuse `shadow-focus` (`--focus-ring-glow`) on focusable controls and ensure graceful opaque fallbacks when `backdrop-filter` is unsupported or `prefers-reduced-transparency: reduce` is enabled.
 ```
 
 ## Component entry index (for AI lookup)
@@ -91,4 +113,4 @@ Create a custom floating toolbar component using `resolveLiquidGlass` and `Liqui
 | Layout & Display | `card`, `tabs`, `accordion`, `alert`, `badge`, `avatar`, `table`, `code-block`, `empty`, `item`, `kbd`, `progress`, `breadcrumb`, `pagination`, `sidebar`, `aspect-ratio`, `carousel`, `chart`, `collapsible`, `resizable`, `scroll-area`, `separator`, `skeleton`, `spinner`, `direction`, `locale` |
 | AI & Chat | `bubble`, `message`, `message-scroller`, `attachment`, `marker`, `questionnaire`, `trace` |
 
-> Tip: Every component page also includes a "Copy AI Prompt" button in its header to copy a compact prompt tailored specifically for that component.
+> Tip: Every component page also includes a "Copy AI Prompt" button in its header to copy a compact prompt tailored specifically for that component (including its enhanced props and exports).

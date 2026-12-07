@@ -1,13 +1,5 @@
 export type LiquidLocale =
-  | "en"
-  | "zh"
-  | "zh-TW"
-  | "ja"
-  | "ko"
-  | "es"
-  | "fr"
-  | "de"
-  | "ar"
+  "en" | "zh" | "zh-TW" | "ja" | "ko" | "es" | "fr" | "de" | "ar"
 
 export type LiquidDirection = "ltr" | "rtl"
 
@@ -40,6 +32,19 @@ export interface LiquidMessages {
   nextSlide: string
   scrollToEnd: string
   scrollToStart: string
+  clearInput: string
+  showPassword: string
+  hidePassword: string
+  breadcrumb: string
+  pagination: string
+  remove: string
+  messages: string
+  typing: string
+  reset: string
+  previousMonth: string
+  nextMonth: string
+  questionnaireProgress: string
+  questionnaireChooseError: string
 }
 
 export const LIQUID_LOCALES: readonly LiquidLocale[] = [
@@ -120,6 +125,19 @@ export const LIQUID_MESSAGES: Record<LiquidLocale, LiquidMessages> = {
     nextSlide: "Next slide",
     scrollToEnd: "Scroll to end",
     scrollToStart: "Scroll to start",
+    clearInput: "Clear input",
+    showPassword: "Show password",
+    hidePassword: "Hide password",
+    breadcrumb: "Breadcrumb",
+    pagination: "Pagination",
+    remove: "Remove",
+    messages: "Messages",
+    typing: "Typing…",
+    reset: "Reset",
+    previousMonth: "Go to previous month",
+    nextMonth: "Go to next month",
+    questionnaireProgress: "Questionnaire progress",
+    questionnaireChooseError: "Choose an answer to continue.",
   },
   zh: {
     close: "关闭",
@@ -150,6 +168,19 @@ export const LIQUID_MESSAGES: Record<LiquidLocale, LiquidMessages> = {
     nextSlide: "下一张幻灯片",
     scrollToEnd: "滚动到底部",
     scrollToStart: "滚动到顶部",
+    clearInput: "清除输入",
+    showPassword: "显示密码",
+    hidePassword: "隐藏密码",
+    breadcrumb: "面包屑导航",
+    pagination: "分页导航",
+    remove: "移除",
+    messages: "消息列表",
+    typing: "正在输入…",
+    reset: "重置",
+    previousMonth: "上个月",
+    nextMonth: "下个月",
+    questionnaireProgress: "问卷进度",
+    questionnaireChooseError: "请选择一个答案以继续。",
   },
   "zh-TW": {
     close: "關閉",
@@ -180,6 +211,19 @@ export const LIQUID_MESSAGES: Record<LiquidLocale, LiquidMessages> = {
     nextSlide: "下一張投影片",
     scrollToEnd: "捲動至底部",
     scrollToStart: "捲動至頂部",
+    clearInput: "清除輸入",
+    showPassword: "顯示密碼",
+    hidePassword: "隱藏密碼",
+    breadcrumb: "麵包屑導覽",
+    pagination: "分頁導覽",
+    remove: "移除",
+    messages: "訊息列表",
+    typing: "正在輸入…",
+    reset: "重設",
+    previousMonth: "上個月",
+    nextMonth: "下個月",
+    questionnaireProgress: "問卷進度",
+    questionnaireChooseError: "請選擇一個答案以繼續。",
   },
   ja: {
     close: "閉じる",
@@ -210,6 +254,19 @@ export const LIQUID_MESSAGES: Record<LiquidLocale, LiquidMessages> = {
     nextSlide: "次のスライド",
     scrollToEnd: "末尾へスクロール",
     scrollToStart: "先頭へスクロール",
+    clearInput: "入力をクリア",
+    showPassword: "パスワードを表示",
+    hidePassword: "パスワードを隠す",
+    breadcrumb: "パンくずリスト",
+    pagination: "ページネーション",
+    remove: "削除",
+    messages: "メッセージ一覧",
+    typing: "入力中…",
+    reset: "リセット",
+    previousMonth: "前の月へ",
+    nextMonth: "次の月へ",
+    questionnaireProgress: "アンケートの進捗",
+    questionnaireChooseError: "続行するには回答を選択してください。",
   },
   ko: {
     close: "닫기",
@@ -240,6 +297,19 @@ export const LIQUID_MESSAGES: Record<LiquidLocale, LiquidMessages> = {
     nextSlide: "다음 슬라이드",
     scrollToEnd: "맨 아래로 스크롤",
     scrollToStart: "맨 위로 스크롤",
+    clearInput: "입력 지우기",
+    showPassword: "비밀번호 표시",
+    hidePassword: "비밀번호 숨기기",
+    breadcrumb: "이동 경로",
+    pagination: "페이지네이션",
+    remove: "제거",
+    messages: "메시지",
+    typing: "입력 중…",
+    reset: "초기화",
+    previousMonth: "이전 달로 이동",
+    nextMonth: "다음 달로 이동",
+    questionnaireProgress: "설문 진행률",
+    questionnaireChooseError: "계속하려면 답변을 선택하세요.",
   },
   es: {
     close: "Cerrar",
@@ -270,6 +340,19 @@ export const LIQUID_MESSAGES: Record<LiquidLocale, LiquidMessages> = {
     nextSlide: "Diapositiva siguiente",
     scrollToEnd: "Ir al final",
     scrollToStart: "Ir al principio",
+    clearInput: "Borrar entrada",
+    showPassword: "Mostrar contraseña",
+    hidePassword: "Ocultar contraseña",
+    breadcrumb: "Ruta de navegación",
+    pagination: "Paginación",
+    remove: "Eliminar",
+    messages: "Mensajes",
+    typing: "Escribiendo…",
+    reset: "Restablecer",
+    previousMonth: "Ir al mes anterior",
+    nextMonth: "Ir al mes siguiente",
+    questionnaireProgress: "Progreso del cuestionario",
+    questionnaireChooseError: "Elige una respuesta para continuar.",
   },
   fr: {
     close: "Fermer",
@@ -300,6 +383,19 @@ export const LIQUID_MESSAGES: Record<LiquidLocale, LiquidMessages> = {
     nextSlide: "Diapositive suivante",
     scrollToEnd: "Défiler vers la fin",
     scrollToStart: "Défiler vers le début",
+    clearInput: "Effacer la saisie",
+    showPassword: "Afficher le mot de passe",
+    hidePassword: "Masquer le mot de passe",
+    breadcrumb: "Fil d'Ariane",
+    pagination: "Pagination",
+    remove: "Supprimer",
+    messages: "Messages",
+    typing: "En train d'écrire…",
+    reset: "Réinitialiser",
+    previousMonth: "Mois précédent",
+    nextMonth: "Mois suivant",
+    questionnaireProgress: "Progression du questionnaire",
+    questionnaireChooseError: "Choisissez une réponse pour continuer.",
   },
   de: {
     close: "Schließen",
@@ -330,6 +426,19 @@ export const LIQUID_MESSAGES: Record<LiquidLocale, LiquidMessages> = {
     nextSlide: "Nächste Folie",
     scrollToEnd: "Ans Ende scrollen",
     scrollToStart: "An den Anfang scrollen",
+    clearInput: "Eingabe löschen",
+    showPassword: "Passwort anzeigen",
+    hidePassword: "Passwort verbergen",
+    breadcrumb: "Brotkrumen",
+    pagination: "Seitennummerierung",
+    remove: "Entfernen",
+    messages: "Nachrichten",
+    typing: "Schreibt…",
+    reset: "Zurücksetzen",
+    previousMonth: "Zum vorherigen Monat",
+    nextMonth: "Zum nächsten Monat",
+    questionnaireProgress: "Fortschritt des Fragebogens",
+    questionnaireChooseError: "Wähle eine Antwort aus, um fortzufahren.",
   },
   ar: {
     close: "إغلاق",
@@ -360,6 +469,19 @@ export const LIQUID_MESSAGES: Record<LiquidLocale, LiquidMessages> = {
     nextSlide: "الشريحة التالية",
     scrollToEnd: "التمرير إلى النهاية",
     scrollToStart: "التمرير إلى البداية",
+    clearInput: "مسح الإدخال",
+    showPassword: "إظهار كلمة المرور",
+    hidePassword: "إخفاء كلمة المرور",
+    breadcrumb: "مسار التنقل",
+    pagination: "ترقيم الصفحات",
+    remove: "إزالة",
+    messages: "الرسائل",
+    typing: "يكتب…",
+    reset: "إعادة تعيين",
+    previousMonth: "الانتقال إلى الشهر السابق",
+    nextMonth: "الانتقال إلى الشهر التالي",
+    questionnaireProgress: "تقدم الاستبيان",
+    questionnaireChooseError: "اختر إجابة للمتابعة.",
   },
 }
 

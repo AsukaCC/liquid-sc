@@ -9,10 +9,16 @@ import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 import { useLiquidLocale } from "@/components/ui/locale"
 import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
 
-function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
+function Breadcrumb({
+  className,
+  "aria-label": ariaLabel,
+  ...props
+}: React.ComponentProps<"nav">) {
+  const { messages } = useLiquidLocale()
+
   return (
     <nav
-      aria-label="breadcrumb"
+      aria-label={ariaLabel ?? messages.breadcrumb}
       data-slot="breadcrumb"
       className={cn(className)}
       {...props}
@@ -63,7 +69,10 @@ function BreadcrumbLink({
     defaultTagName: "a",
     props: mergeProps<"a">(
       {
-        className: cn("transition-colors hover:text-foreground", className),
+        className: cn(
+          "rounded-xs transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/25",
+          className
+        ),
       },
       props
     ),
@@ -101,7 +110,7 @@ function BreadcrumbSeparator({
       {...props}
     >
       {children ?? (
-        <ChevronRightIcon />
+        <ChevronRightIcon aria-hidden="true" className="rtl:rotate-180" />
       )}
     </li>
   )
@@ -116,16 +125,13 @@ function BreadcrumbEllipsis({
   return (
     <span
       data-slot="breadcrumb-ellipsis"
-      role="presentation"
-      aria-hidden="true"
       className={cn(
         "flex size-5 items-center justify-center [&>svg]:size-4",
         className
       )}
       {...props}
     >
-      <MoreHorizontalIcon
-      />
+      <MoreHorizontalIcon aria-hidden="true" />
       <span className="sr-only">{messages.more}</span>
     </span>
   )

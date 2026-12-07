@@ -34,7 +34,7 @@ export function App({ children }: { children: React.ReactNode }) {
 
 1. **Always import from `@asukacc/liquid-sc/<component>`** (or root `@asukacc/liquid-sc`), NEVER `@/components/ui/*` unless the user explicitly copied files locally.
    - Utilities: `import { cn, resolveLiquidGlass, liquidGlassClassName } from "@asukacc/liquid-sc/utils"`
-   - Built-in Component Locale Provider: `import { LiquidLocaleProvider, useLiquidLocale } from "@asukacc/liquid-sc/locale"` (9 languages + `"auto"` browser detection + automatic `ar` RTL via Base UI `DirectionProvider`; drives default labels/notification titles/aria-labels in `Toast`, `Alert`, `Dialog`, `Sheet`, `Pagination`, `Breadcrumb`, `CommandDialog`, `CodeBlockCopyButton`, `Sidebar`, `Carousel`, `Questionnaire`, `MessageScroller`, `Spinner`, `Calendar`)
+   - Built-in Component Locale Provider: `import { LiquidLocaleProvider, useLiquidLocale } from "@asukacc/liquid-sc/locale"` (9 languages + `"auto"` browser detection + automatic `ar` RTL via Base UI `DirectionProvider`; drives default labels/notification titles/aria-labels in `Input`, `Textarea`, `Toast`, `Alert`, `Badge`, `Dialog`, `Sheet`, `Pagination`, `Breadcrumb`, `Combobox`, `CommandDialog`, `CodeBlockCopyButton`, `Sidebar`, `Carousel`, `Message`, `MessageScroller`, `Bubble`, `Attachment`, `Questionnaire`, `Spinner`, `Calendar`)
    - Hooks: `import { useIsMobile } from "@asukacc/liquid-sc/hooks/use-mobile"`
 2. **Base UI (`@base-ui/react`), NOT Radix UI**:
    - Use `render={<Button variant="outline" />}` instead of Radix `asChild`.
@@ -54,15 +54,26 @@ export function App({ children }: { children: React.ReactNode }) {
 4. **Default `glass` Behavior**:
    - **Default ON (`glass={true}`)**: `Button`, `DialogContent`, `AlertDialogContent`, `SheetContent`, `DrawerContent`, `PopoverContent`, `DropdownMenuContent`, `DropdownMenuSubContent`, `ContextMenuContent`, `ContextMenuSubContent`, `MenubarContent`, `MenubarSubContent`, `SelectContent`, `ComboboxContent`, `HoverCardContent`, `NavigationMenu`, `NavigationMenuPositioner`, `Toast`, `CommandDialog`.
    - **Default OFF (opt-in via `glass`)**: `Card`, `TabsList`, `TabsTrigger`, `Badge`, `TooltipContent`, `Alert`, `Toggle`, `ToggleGroup`, `ToggleGroupItem`, `Switch`, `Slider`, `Command`, `Sidebar`, `Input`, `Textarea`, `InputGroup`, `InputOTPGroup`, `InputOTPSlot`, `NativeSelect`, `SelectTrigger`, `ComboboxInput`, `ComboboxChips`, `ComboboxChip`, `Menubar`, `NavigationMenuList`, `ButtonGroup`, `ButtonGroupText`, `Accordion`, `AccordionItem`, `Table`, `Calendar`, `Checkbox`, `RadioGroupItem`, `Progress`, `ProgressTrack`, `CodeBlock`, `Empty`, `Item`, `Kbd`, `BubbleContent`, `BubbleReactions`, `Attachment`, `PaginationContent`, `PaginationLink`, `BreadcrumbList`, `AvatarFallback`, `AvatarGroupCount`.
-5. **Styling & Accessibility**:
-   - Only use semantic Tailwind tokens (`bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-primary`, etc.) and `--glass-*` CSS custom properties. Never hardcode light/dark colors.
+5. **Enhanced Production Props & Helpers**:
+   - `Input` / `Textarea`: `clearable` + `onClear`, `showCount` (pairs with `maxLength`), `loading`; `Input` also provides auto-enabled `passwordToggle` for `type="password"` (`passwordToggle={false}` to opt out, controlled `passwordVisible`/`onPasswordVisibleChange`), `startAddon`, `endAddon`, `inputClassName`; `Textarea` adds `autoResize` and `textareaClassName`.
+   - `Button`: `loading`, `loadingText`, `spinnerPlacement`.
+   - `Checkbox` / `CheckboxGroup`: `indeterminate` (minus icon); `RadioGroup`: `orientation`; `Switch`: `loading`; `Slider`: single/range, `showTooltip`, `tooltipFormatter`, `marks`; `InputOTP`: `size`, `mask`, regex helpers.
+   - `SelectTrigger` / `ComboboxInput` / `CommandInput`: `loading`; `ComboboxClear` & `CommandLoading` exported; `CommandInput`: `clearable`; `Label`: `required`.
+   - `Alert` / `Badge` / `Progress` / `AvatarBadge` / `AlertDialogMedia`: semantic variants `success`, `warning`, `info` (backed by `--success`, `--warning`, `--info`); `Alert`: `closable`; `Badge`: `size`, `dot`, `closable`; `Progress`: indeterminate (`value={null}`), `size`, `variant`.
+   - `Dialog` / `Sheet` / `Drawer` / `Popover`: `size` presets, `DialogBody` / `SheetBody` / `DrawerBody`, `PopoverClose` / `showCloseButton`, `AlertDialogClose`.
+   - `Toast`: `position` on `Toaster`/`ToastViewport`, semantic icon tinting, typed helpers `toast.success` / `info` / `warning` / `error` / `loading`.
+   - `Table`: `striped`, `stickyHeader`, `density`, `containerClassName`; `Pagination`: `disabled`; `Carousel`: `CarouselDots`; `ScrollArea`: `orientation="vertical" | "horizontal" | "both"`; `Skeleton`: `variant`, `animation="shimmer"`; `Spinner`: `size`, `variant`; `Separator`: `variant`, `label`; `Card`: `interactive`; `Chart`: `useChart`, `ChartTooltipContent` `glass`.
+   - AI components: `BubbleTyping`, `MessageActions`, `MessageCopyButton`, `Attachment` `progress` & `AttachmentRemove` & `AttachmentGroup` `layout="wrap"`, `MessageScrollerButton` `glass` & `unreadCount` & `MessageScrollerViewport` `fade`, `QuestionnaireReset`, `TraceLine` `status="success"`, `Marker` `shimmer`.
+6. **Styling, Focus Glow & Accessibility**:
+   - Only use semantic Tailwind tokens (`bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-primary`, `bg-success`, `bg-warning`, `bg-info`, `bg-destructive`, etc.) and `--glass-*` CSS custom properties. Never hardcode light/dark colors.
+   - Form controls share diffused focus glow tokens (`--focus-ring-glow` / `shadow-focus` and `--focus-ring-glow-destructive` / `shadow-focus-destructive`). Reuse them on custom inputs.
    - Dark mode is activated by adding `.dark` on `<html>`.
    - Do not apply `glass` to dense long-form reading text; keep floating toolbars, modals, cards over media, and navigation pills translucent for Apple HIG clarity.
 
 ## 3. CSS Utilities & Variables
 
-- Utilities: `glass`, `glass-regular`, `glass-clear`, `glass-thick`, `glass-control`, `glass-sheen`, `glass-input`, `glass-bar`.
-- Key tokens: `--glass-fill`, `--glass-fill-clear`, `--glass-fill-strong`, `--glass-control-fill`, `--glass-input-fill`, `--glass-edge`, `--glass-highlight`, `--glass-rim-side`, `--glass-rim-bottom`, `--glass-sheen`, `--glass-shadow`, `--glass-blur`, `--glass-blur-clear`, `--glass-blur-thick`, `--glass-saturate`, `--glass-brightness`, `--glass-contrast`.
+- Utilities: `glass`, `glass-regular`, `glass-clear`, `glass-thick`, `glass-control`, `glass-sheen`, `glass-input`, `glass-bar`, `liquid-shimmer`, `liquid-progress-indeterminate`.
+- Key tokens: `--success`, `--warning`, `--info`, `--focus-ring-glow` (`shadow-focus`), `--focus-ring-glow-destructive` (`shadow-focus-destructive`), `--glass-fill`, `--glass-fill-clear`, `--glass-fill-strong`, `--glass-control-fill`, `--glass-input-fill`, `--glass-edge`, `--glass-highlight`, `--glass-rim-side`, `--glass-rim-bottom`, `--glass-sheen`, `--glass-shadow`, `--glass-blur`, `--glass-blur-clear`, `--glass-blur-thick`, `--glass-saturate`, `--glass-brightness`, `--glass-contrast`.
 
 ## 4. Component Index (`@asukacc/liquid-sc/<slug>`)
 

@@ -23,11 +23,15 @@ function Questionnaire({
 
 function QuestionnaireProgress({
   className,
+  "aria-label": ariaLabel,
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Progress>) {
+  const { messages } = useLiquidLocale()
+
   return (
     <QuestionnairePrimitive.Progress
       data-slot="questionnaire-progress"
+      aria-label={ariaLabel ?? messages.questionnaireProgress}
       className={cn(
         "min-h-[1lh] w-fit min-w-[14ch] text-xs font-medium text-muted-foreground tabular-nums",
         className
@@ -61,7 +65,7 @@ function QuestionnaireTitle({
     <QuestionnairePrimitive.Title
       data-slot="questionnaire-title"
       className={cn(
-        "font-heading text-base leading-snug font-medium text-pretty [&:not(:has(~[data-slot=questionnaire-description]))]:mb-4",
+        "mb-1 font-heading text-base leading-snug font-medium text-pretty [&:not(:has(~[data-slot=questionnaire-description]))]:mb-4",
         className
       )}
       {...props}
@@ -107,7 +111,7 @@ function QuestionnaireChoice({
     <QuestionnairePrimitive.Choice
       data-slot="questionnaire-choice"
       className={cn(
-        "group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-2.5 rounded-lg border border-input bg-transparent px-3 py-2.5 text-start text-sm transition-colors outline-none select-none hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-3 has-[>input:focus-visible]:ring-ring/50 data-invalid:border-destructive dark:bg-input/20 data-checked:border-primary/45 data-checked:bg-primary/8 dark:data-checked:bg-primary/14",
+        "group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-2.5 rounded-lg border border-input bg-transparent px-3 py-2.5 text-start text-sm transition-[color,background-color,border-color,box-shadow] outline-none select-none hover:bg-muted/50 has-[>input:focus-visible]:border-ring/65 has-[>input:focus-visible]:shadow-focus data-invalid:border-destructive/70 dark:bg-input/20 data-checked:border-primary/45 data-checked:bg-primary/8 dark:data-checked:bg-primary/14",
         "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className
       )}
@@ -126,7 +130,10 @@ function QuestionnaireChoice({
           data-slot="questionnaire-choice-indicator-dot"
           className="hidden size-2 rounded-full bg-primary-foreground group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
         />
-        <CheckIcon data-slot="questionnaire-choice-indicator-check" className="hidden size-3.5 group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block" />
+        <CheckIcon
+          data-slot="questionnaire-choice-indicator-check"
+          className="hidden size-3.5 group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
+        />
       </span>
       <QuestionnairePrimitive.ChoiceLabel
         data-slot="questionnaire-choice-label"
@@ -167,7 +174,7 @@ function QuestionnaireInput({
       <QuestionnairePrimitive.Input
         data-slot="questionnaire-input"
         className={cn(
-          "h-8 min-h-11 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-[color,box-shadow,background-color] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 sm:min-h-0 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+          "h-8 min-h-11 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base transition-[color,background-color,border-color,box-shadow] outline-none focus-visible:border-ring/65 focus-visible:shadow-focus disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive/70 aria-invalid:shadow-focus-destructive sm:min-h-0 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/60",
           "selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground",
           className
         )}
@@ -179,14 +186,19 @@ function QuestionnaireInput({
 
 function QuestionnaireError({
   className,
+  children,
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Error>) {
+  const { messages } = useLiquidLocale()
+
   return (
     <QuestionnairePrimitive.Error
       data-slot="questionnaire-error"
       className={cn("mt-2 text-sm text-destructive", className)}
       {...props}
-    />
+    >
+      {children ?? messages.questionnaireChooseError}
+    </QuestionnairePrimitive.Error>
   )
 }
 
@@ -314,6 +326,34 @@ function QuestionnaireSubmit({
   )
 }
 
+function QuestionnaireReset({
+  children,
+  className,
+  size = "default",
+  variant = "ghost",
+  ...props
+}: React.ComponentProps<"button"> &
+  Pick<React.ComponentProps<typeof Button>, "size" | "variant">) {
+  const { messages } = useLiquidLocale()
+
+  return (
+    <button
+      type="reset"
+      data-slot="questionnaire-reset"
+      data-size={size}
+      data-variant={variant}
+      className={cn(
+        buttonVariants({ size, variant }),
+        "min-h-11 sm:min-h-0",
+        className
+      )}
+      {...props}
+    >
+      {children ?? messages.reset}
+    </button>
+  )
+}
+
 export {
   Questionnaire,
   QuestionnaireActions,
@@ -327,6 +367,7 @@ export {
   QuestionnaireNext,
   QuestionnairePrevious,
   QuestionnaireProgress,
+  QuestionnaireReset,
   QuestionnaireSkip,
   QuestionnaireSubmit,
   QuestionnaireTitle,

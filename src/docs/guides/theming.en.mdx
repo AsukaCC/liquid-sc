@@ -35,7 +35,9 @@ Put your overrides after the library import:
 | `--muted`, `--muted-foreground` | Subtle backgrounds and secondary text. |
 | `--accent`, `--accent-foreground` | Hover and highlighted items in menus and lists. |
 | `--destructive` | Destructive actions and errors. |
+| `--success`, `--warning`, `--info` | Semantic status colors used by `Alert`, `Badge`, `Progress`, `Toast`, `AvatarBadge` and `AlertDialogMedia`. |
 | `--border`, `--input`, `--ring` | Borders, input borders and focus rings. |
+| `--focus-ring-glow`, `--focus-ring-glow-destructive` | Subtle diffused focus blur glow for form controls (mapped to `shadow-focus` and `shadow-focus-destructive`). |
 | `--radius` | Base corner radius. The `rounded-*` scale is derived from it. |
 
 ## Component-level `glass` prop
@@ -91,6 +93,7 @@ The same material is available as Tailwind utilities for your own layers:
 | `glass-sheen` | Top specular sheen on `default`, `secondary` and tinted controls. |
 | `glass-input` | Inputs, textareas and select triggers. |
 | `glass-bar` | Sticky navigation bars, menubars and sidebars. |
+| `liquid-shimmer`, `liquid-progress-indeterminate` | Shimmer skeleton and indeterminate progress animations (respecting `prefers-reduced-motion`). |
 
 ```tsx
 <header className="sticky top-0 z-40 glass-bar border-b">…</header>
