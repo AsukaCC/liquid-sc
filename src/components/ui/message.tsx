@@ -101,7 +101,7 @@ function MessageActions({
       className={cn(
         "flex items-center gap-0.5 text-muted-foreground group-data-[align=end]/message:justify-end",
         revealOnHover &&
-          "opacity-0 transition-opacity duration-150 group-focus-within/message:opacity-100 group-hover/message:opacity-100 motion-reduce:transition-none pointer-coarse:opacity-100",
+          "opacity-0 transition-opacity duration-150 ease-[var(--ease-liquid)] group-focus-within/message:opacity-100 group-hover/message:opacity-100 has-[[data-copied]]:opacity-100 motion-reduce:transition-none pointer-coarse:opacity-100 [@media(hover:none)]:opacity-100",
         className
       )}
       {...props}
@@ -117,43 +117,47 @@ function MessageCopyButton({
   onClick,
   ...props
 }: React.ComponentProps<typeof Button> & { value: string }) {
-  const [copied, setCopied] = React.useState(false)
+  const [copiedTick, setCopiedTick] = React.useState(0)
+  const copied = copiedTick > 0
   const { messages } = useLiquidLocale()
 
   React.useEffect(() => {
-    if (!copied) return
-    const timeout = setTimeout(() => setCopied(false), 2000)
+    if (!copiedTick) return
+    const timeout = setTimeout(() => setCopiedTick(0), 2000)
     return () => clearTimeout(timeout)
-  }, [copied])
+  }, [copiedTick])
 
   return (
-    <>
-      <Button
-        data-slot="message-copy-button"
-        data-copied={copied || undefined}
-        variant={variant}
-        size={size}
-        aria-label={copied ? messages.copied : messages.copy}
-        className={cn(className)}
-        onClick={(event) => {
-          onClick?.(event)
-          navigator.clipboard
-            ?.writeText(value)
-            .then(() => setCopied(true))
-            .catch(() => {})
-        }}
-        {...props}
-      >
-        {copied ? (
-          <CheckIcon aria-hidden="true" className="liquid-pop text-link" />
-        ) : (
-          <CopyIcon aria-hidden="true" />
-        )}
-      </Button>
+    <Button
+      data-slot="message-copy-button"
+      data-copied={copied || undefined}
+      variant={variant}
+      size={size}
+      aria-label={copied ? messages.copied : messages.copy}
+      className={cn("relative after:absolute after:-inset-1.5", className)}
+      onClick={(event) => {
+        onClick?.(event)
+        if (event.defaultPrevented) return
+        navigator.clipboard
+          ?.writeText(value)
+          .then(() => setCopiedTick((tick) => tick + 1))
+          .catch(() => {})
+      }}
+      {...props}
+    >
+      {copied ? (
+        <CheckIcon
+          key="copied"
+          aria-hidden="true"
+          className="liquid-pop text-success"
+        />
+      ) : (
+        <CopyIcon key="copy" aria-hidden="true" />
+      )}
       <span aria-live="polite" className="sr-only">
         {copied ? messages.copied : ""}
       </span>
-    </>
+    </Button>
   )
 }
 

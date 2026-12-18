@@ -36,7 +36,7 @@ function PaginationContent({
 }: React.ComponentProps<"ul"> & LiquidGlassProps) {
   const resolvedGlass = resolveLiquidGlass(glass, {
     surface: "bar",
-    glassClassName: "rounded-xl border border-transparent p-1",
+    glassClassName: "rounded-xl p-1",
   })
 
   return (
@@ -81,7 +81,7 @@ function PaginationLink({
       disabled={disabled}
       className={cn(
         isActive
-          ? "font-semibold shadow-xs hover:bg-primary/90 hover:text-primary-foreground"
+          ? "font-semibold shadow-xs hover:bg-(--primary-hover) hover:text-primary-foreground"
           : "text-muted-foreground hover:text-foreground",
         disabled && "pointer-events-none opacity-50",
         className

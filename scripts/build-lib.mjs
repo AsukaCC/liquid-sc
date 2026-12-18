@@ -79,7 +79,14 @@ for (const file of walk(dist)) {
 
 const require = createRequire(import.meta.url)
 copyFileSync(require.resolve("shadcn/tailwind.css"), join(dist, "shadcn.css"))
-copyFileSync(join(src, "styles/liquid-glass.css"), join(dist, "theme.css"))
+const styleParts = ["tokens.css", "glass.css", "motion.css", "base.css"]
+writeFileSync(
+  join(dist, "theme.css"),
+  styleParts
+    .map((part) => readFileSync(join(src, "styles", part), "utf8").trimEnd())
+    .join("\n\n") + "\n",
+)
+copyFileSync(join(src, "styles/tokens.css"), join(dist, "tokens.css"))
 writeFileSync(
   join(dist, "styles.css"),
   [

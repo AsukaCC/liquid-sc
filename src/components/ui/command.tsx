@@ -24,7 +24,7 @@ function Command({
   ...props
 }: React.ComponentProps<typeof CommandPrimitive> & LiquidGlassProps) {
   const resolvedGlass = resolveLiquidGlass(glass, {
-    solidClassName: "bg-popover",
+    solidClassName: "bg-popover in-data-[slot=dialog-content]:bg-transparent",
   })
 
   return (
@@ -32,7 +32,7 @@ function Command({
       data-slot="command"
       data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "flex size-full flex-col overflow-hidden rounded-xl! p-1 text-popover-foreground in-data-[slot=dialog-content]:bg-transparent",
+        "flex size-full flex-col overflow-hidden rounded-xl! p-1 text-popover-foreground",
         resolvedGlass.className,
         className
       )}
@@ -63,7 +63,10 @@ function CommandDialog({
     <Dialog {...props}>
       <DialogContent
         glass={glass}
-        className={cn("top-[38%] overflow-hidden rounded-2xl! p-0", className)}
+        className={cn(
+          "top-[42%] max-h-[min(74dvh,calc(100dvh-2rem))] overflow-hidden rounded-2xl! p-0",
+          className
+        )}
         showCloseButton={showCloseButton}
       >
         <DialogHeader className="sr-only">
@@ -100,7 +103,7 @@ function CommandInput({
 
   return (
     <div data-slot="command-input-wrapper" className="p-1 pb-0">
-      <InputGroup className="h-8! rounded-lg! border-input/30 bg-input/30 shadow-none! *:data-[slot=input-group-addon]:ps-2!">
+      <InputGroup className="rounded-lg! border-border/70 bg-foreground/4 focus-within:border-ring/65 focus-within:shadow-focus *:data-[slot=input-group-addon]:ps-2! dark:bg-foreground/6">
         <CommandPrimitive.Input
           ref={inputRef}
           data-slot="command-input"
@@ -110,13 +113,16 @@ function CommandInput({
             onValueChange?.(next)
           }}
           className={cn(
-            "w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
+            "w-full bg-transparent text-sm outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
             className
           )}
           {...props}
         />
         <InputGroupAddon>
-          <SearchIcon className="size-4 shrink-0 opacity-50" />
+          <SearchIcon
+            aria-hidden="true"
+            className="size-4 shrink-0 opacity-60"
+          />
         </InputGroupAddon>
         {(loading || showClear) && (
           <InputGroupAddon align="inline-end">
@@ -140,12 +146,17 @@ function CommandInput({
                   onValueChange?.("")
                   onClear?.()
                 }}
-                className="inline-flex size-5 liquid-press items-center justify-center rounded-sm text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/25"
+                className="relative inline-flex size-5 liquid-press items-center justify-center rounded-sm text-muted-foreground outline-none after:absolute after:-inset-2 hover:bg-foreground/8 hover:text-foreground focus-visible:shadow-focus"
               >
-                <XIcon className="size-3.5" />
+                <XIcon aria-hidden="true" className="size-3.5 liquid-pop" />
               </button>
             )}
-            {loading && <Spinner className="size-3.5 text-muted-foreground" />}
+            {loading && (
+              <Spinner
+                aria-hidden="true"
+                className="size-3.5 text-muted-foreground"
+              />
+            )}
           </InputGroupAddon>
         )}
       </InputGroup>
@@ -177,7 +188,7 @@ function CommandList({
     <CommandPrimitive.List
       data-slot="command-list"
       className={cn(
-        "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto overscroll-contain outline-none",
+        "scrollbar-thin max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto overscroll-contain outline-none",
         className
       )}
       {...props}
@@ -236,13 +247,16 @@ function CommandItem({
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "group/command-item relative flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-hidden transition-colors duration-150 select-none in-data-[slot=dialog-content]:rounded-lg! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 pointer-coarse:py-2 data-selected:bg-muted data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-selected:*:[svg]:text-foreground",
+        "group/command-item relative flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-hidden transition-colors duration-150 ease-[var(--ease-liquid)] select-none in-data-[slot=dialog-content]:rounded-lg! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 motion-reduce:transition-none pointer-coarse:py-2 data-selected:bg-(--glass-menu-hover) data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-selected:*:[svg]:text-foreground",
         className
       )}
       {...props}
     >
       {children}
-      <CheckIcon className="ms-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
+      <CheckIcon
+        aria-hidden="true"
+        className="ms-auto text-link opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100"
+      />
     </CommandPrimitive.Item>
   )
 }

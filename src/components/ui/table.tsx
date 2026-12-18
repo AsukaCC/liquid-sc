@@ -33,15 +33,20 @@ function Table({
       data-striped={striped ? "" : undefined}
       data-sticky-header={stickyHeader ? "" : undefined}
       data-density={density}
+      tabIndex={0}
       className={cn(
-        "group/table relative w-full overflow-x-auto",
+        "group/table relative w-full overflow-x-auto outline-none focus-visible:shadow-focus",
         resolvedGlass.className,
         containerClassName
       )}
     >
       <table
         data-slot="table"
-        className={cn("w-full caption-bottom text-sm", className)}
+        className={cn(
+          "w-full caption-bottom text-sm",
+          stickyHeader && "border-separate border-spacing-0",
+          className
+        )}
         {...props}
       />
     </div>
@@ -53,7 +58,7 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
     <thead
       data-slot="table-header"
       className={cn(
-        "group-data-sticky-header/table:sticky group-data-sticky-header/table:top-0 group-data-sticky-header/table:z-10 group-data-sticky-header/table:glass-bar [&_tr]:border-b",
+        "group-data-sticky-header/table:[&_th]:sticky group-data-sticky-header/table:[&_th]:top-0 group-data-sticky-header/table:[&_th]:z-10 group-data-sticky-header/table:[&_th]:border-b group-data-sticky-header/table:[&_th]:glass-bar group-data-sticky-header/table:[&_th]:[--glass-surface-fill:color-mix(in_oklch,var(--background)_88%,transparent)] [&_tr]:border-b",
         className
       )}
       {...props}
@@ -92,7 +97,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "border-b transition-colors hover:bg-muted/50 in-[thead]:hover:bg-transparent has-aria-expanded:bg-muted/50 data-[state=selected]:bg-primary/8 dark:data-[state=selected]:bg-primary/14",
+        "border-b transition-colors duration-150 ease-[var(--ease-liquid)] hover:bg-muted/50 group-data-[glass]/table:hover:bg-foreground/5 group-data-[glass=off]/table:hover:bg-muted/50 in-[thead]:hover:bg-transparent has-aria-expanded:bg-muted/50 data-[state=selected]:bg-primary/8 motion-reduce:transition-none dark:data-[state=selected]:bg-primary/14",
         className
       )}
       {...props}

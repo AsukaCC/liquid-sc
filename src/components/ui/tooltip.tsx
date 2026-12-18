@@ -6,7 +6,7 @@ import { cn } from "cn"
 import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
 
 function TooltipProvider({
-  delay = 0,
+  delay = 350,
   ...props
 }: TooltipPrimitive.Provider.Props) {
   return (
@@ -46,6 +46,7 @@ function TooltipContent({
     showArrow?: boolean
   }) {
   const resolvedGlass = resolveLiquidGlass(glass, {
+    defaultVariant: "thick",
     solidClassName: "rounded-md bg-foreground text-background",
     glassClassName: "rounded-xl text-popover-foreground",
   })
@@ -72,7 +73,14 @@ function TooltipContent({
         >
           {children}
           {shouldShowArrow && (
-            <TooltipPrimitive.Arrow className="z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground data-[side=bottom]:top-1 data-[side=inline-end]:-start-1 data-[side=inline-end]:top-1/2! data-[side=inline-end]:-translate-y-1/2 data-[side=inline-start]:-end-1 data-[side=inline-start]:top-1/2! data-[side=inline-start]:-translate-y-1/2 data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5" />
+            <TooltipPrimitive.Arrow
+              className={cn(
+                "z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] data-[side=bottom]:top-1 data-[side=inline-end]:-start-1 data-[side=inline-end]:top-1/2! data-[side=inline-end]:-translate-y-1/2 data-[side=inline-start]:-end-1 data-[side=inline-start]:top-1/2! data-[side=inline-start]:-translate-y-1/2 data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5",
+                resolvedGlass.enabled
+                  ? "border border-(--glass-edge) bg-popover fill-popover"
+                  : "bg-foreground fill-foreground"
+              )}
+            />
           )}
         </TooltipPrimitive.Popup>
       </TooltipPrimitive.Positioner>

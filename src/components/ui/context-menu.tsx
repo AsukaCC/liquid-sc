@@ -114,7 +114,7 @@ function ContextMenuItem({
       data-inset={inset}
       data-variant={variant}
       className={cn(
-        "group/context-menu-item relative flex cursor-default items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm outline-hidden transition-colors duration-150 select-none focus:bg-accent focus:text-accent-foreground data-inset:ps-7 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive motion-reduce:transition-none sm:py-1 dark:data-[variant=destructive]:focus:bg-destructive/20 pointer-coarse:py-2 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 not-data-[variant=destructive]:focus:*:[svg]:text-accent-foreground data-[variant=destructive]:*:[svg]:text-destructive",
+        "group/context-menu-item relative flex cursor-default items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm outline-hidden transition-colors duration-150 ease-[var(--ease-liquid)] select-none focus:bg-(--glass-menu-hover) focus:text-accent-foreground data-inset:ps-7 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive motion-reduce:transition-none sm:py-1 dark:data-[variant=destructive]:focus:bg-destructive/20 pointer-coarse:py-2 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 not-data-[variant=destructive]:focus:*:[svg]:text-accent-foreground data-[variant=destructive]:*:[svg]:text-destructive",
         className
       )}
       {...props}
@@ -141,7 +141,7 @@ function ContextMenuSubTrigger({
       data-slot="context-menu-sub-trigger"
       data-inset={inset}
       className={cn(
-        "flex cursor-default items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground data-inset:ps-7 data-popup-open:bg-accent data-popup-open:text-accent-foreground sm:py-1 pointer-coarse:py-2 data-open:bg-accent data-open:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "flex cursor-default items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm outline-hidden transition-colors duration-150 ease-[var(--ease-liquid)] select-none focus:bg-(--glass-menu-hover) focus:text-accent-foreground data-inset:ps-7 data-popup-open:bg-(--glass-menu-hover) data-popup-open:text-accent-foreground motion-reduce:transition-none sm:py-1 pointer-coarse:py-2 data-open:bg-(--glass-menu-hover) data-open:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -154,6 +154,7 @@ function ContextMenuSubTrigger({
 
 function ContextMenuSubContent({
   className,
+  alignOffset = -3,
   side = "inline-end",
   ...props
 }: React.ComponentProps<typeof ContextMenuContent>) {
@@ -161,6 +162,7 @@ function ContextMenuSubContent({
     <ContextMenuContent
       data-slot="context-menu-sub-content"
       className={cn(className)}
+      alignOffset={alignOffset}
       side={side}
       {...props}
     />
@@ -181,7 +183,7 @@ function ContextMenuCheckboxItem({
       data-slot="context-menu-checkbox-item"
       data-inset={inset}
       className={cn(
-        "relative flex cursor-default items-center gap-1.5 rounded-lg py-1.5 ps-2 pe-8 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground data-inset:ps-7 sm:py-1 pointer-coarse:py-2 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default items-center gap-1.5 rounded-lg py-1.5 ps-2 pe-8 text-sm outline-hidden transition-colors duration-150 ease-[var(--ease-liquid)] select-none focus:bg-(--glass-menu-hover) focus:text-accent-foreground data-inset:ps-7 motion-reduce:transition-none sm:py-1 pointer-coarse:py-2 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       checked={checked}
@@ -192,7 +194,7 @@ function ContextMenuCheckboxItem({
         className="pointer-events-none absolute end-2 flex items-center justify-center text-link"
       >
         <ContextMenuPrimitive.CheckboxItemIndicator>
-          <CheckIcon aria-hidden="true" />
+          <CheckIcon aria-hidden="true" className="liquid-pop" />
         </ContextMenuPrimitive.CheckboxItemIndicator>
       </span>
       {children}
@@ -224,7 +226,7 @@ function ContextMenuRadioItem({
       data-slot="context-menu-radio-item"
       data-inset={inset}
       className={cn(
-        "relative flex cursor-default items-center gap-1.5 rounded-lg py-1.5 ps-2 pe-8 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground data-inset:ps-7 sm:py-1 pointer-coarse:py-2 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default items-center gap-1.5 rounded-lg py-1.5 ps-2 pe-8 text-sm outline-hidden transition-colors duration-150 ease-[var(--ease-liquid)] select-none focus:bg-(--glass-menu-hover) focus:text-accent-foreground data-inset:ps-7 motion-reduce:transition-none sm:py-1 pointer-coarse:py-2 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -234,7 +236,7 @@ function ContextMenuRadioItem({
         className="pointer-events-none absolute end-2 flex items-center justify-center text-link"
       >
         <ContextMenuPrimitive.RadioItemIndicator>
-          <CheckIcon aria-hidden="true" />
+          <CheckIcon aria-hidden="true" className="liquid-pop" />
         </ContextMenuPrimitive.RadioItemIndicator>
       </span>
       {children}

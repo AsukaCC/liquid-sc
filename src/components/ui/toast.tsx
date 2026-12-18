@@ -63,6 +63,8 @@ const TOAST_VIEWPORT_POSITION: Record<ToastPosition, string> = {
     "top-[calc(1rem+env(safe-area-inset-top))] sm:inset-x-0 sm:mx-auto",
 }
 
+const ToastPositionContext = React.createContext<ToastPosition>("bottom-end")
+
 function ToastViewport({
   className,
   position = "bottom-end",
@@ -73,18 +75,20 @@ function ToastViewport({
   const { messages, dir } = useLiquidLocale()
 
   return (
-    <ToastPrimitive.Viewport
-      data-slot="toast-viewport"
-      data-position={position}
-      dir={dir}
-      aria-label={messages.notifications}
-      className={cn(
-        "pointer-events-none fixed inset-x-3 z-50 mx-auto w-auto max-w-sm outline-none sm:w-full",
-        TOAST_VIEWPORT_POSITION[position],
-        className
-      )}
-      {...props}
-    />
+    <ToastPositionContext.Provider value={position}>
+      <ToastPrimitive.Viewport
+        data-slot="toast-viewport"
+        data-position={position}
+        dir={dir}
+        aria-label={messages.notifications}
+        className={cn(
+          "pointer-events-none fixed inset-x-3 z-[100] mx-auto w-auto max-w-sm outline-none sm:w-full",
+          TOAST_VIEWPORT_POSITION[position],
+          className
+        )}
+        {...props}
+      />
+    </ToastPositionContext.Provider>
   )
 }
 
@@ -95,27 +99,45 @@ function Toast({
   ...props
 }: ToastPrimitive.Root.Props & LiquidGlassProps) {
   const { dir } = useLiquidLocale()
+  const position = React.useContext(ToastPositionContext)
+  const isTop = position.startsWith("top-")
+  const isStart = position.endsWith("-start")
+  const isCenter = position.endsWith("-center")
   const resolvedGlass = resolveLiquidGlass(glass, {
     defaultGlass: true,
     solidClassName: "bg-popover shadow-md ring-1 ring-foreground/10",
   })
+  const horizontalSwipe: "left" | "right" | undefined = isCenter
+    ? undefined
+    : isStart
+      ? dir === "rtl"
+        ? "right"
+        : "left"
+      : dir === "rtl"
+        ? "left"
+        : "right"
+  const verticalSwipe: "up" | "down" = isTop ? "up" : "down"
   const resolvedSwipeDirection =
-    swipeDirection ?? (dir === "rtl" ? ["down", "left"] : ["down", "right"])
+    swipeDirection ??
+    (horizontalSwipe ? [verticalSwipe, horizontalSwipe] : [verticalSwipe])
 
   return (
     <ToastPrimitive.Root
       data-slot="toast"
+      data-position={position}
       data-glass={resolvedGlass.dataGlass}
       swipeDirection={resolvedSwipeDirection}
       className={cn(
-        "group/toast pointer-events-auto absolute end-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-2xl text-popover-foreground will-change-transform outline-none select-none focus-visible:border-ring/65 focus-visible:shadow-focus",
+        "group/toast pointer-events-auto absolute end-0 z-[calc(1000-var(--toast-index))] w-full rounded-2xl text-popover-foreground will-change-transform outline-none select-none focus-visible:shadow-focus",
         resolvedGlass.className,
-        "[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]",
-        "h-(--height) [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms,height_150ms] motion-reduce:transition-none",
-        "after:absolute after:inset-x-0 after:top-full after:h-[calc(var(--gap)+1px)] after:content-['']",
+        "[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]",
+        isTop
+          ? "top-0 origin-top [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)+(var(--toast-index)*var(--peek))+(var(--shrink)*var(--height))))_scale(var(--scale))] [--offset-y:calc(var(--toast-offset-y)+calc(var(--toast-index)*var(--gap))+var(--toast-swipe-movement-y))] after:bottom-full data-starting-style:[transform:translateY(-150%)] [&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(-150%)]"
+          : "bottom-0 origin-bottom [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] after:top-full data-starting-style:[transform:translateY(150%)] [&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(150%)]",
+        "h-(--height) [transition:transform_460ms_var(--ease-liquid),opacity_320ms_var(--ease-liquid),height_180ms_var(--ease-liquid)] motion-reduce:transition-none",
+        "after:absolute after:inset-x-0 after:h-[calc(var(--gap)+1px)] after:content-['']",
         "data-expanded:h-(--toast-height) data-expanded:[transform:translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))]",
-        "data-limited:opacity-0 data-starting-style:[transform:translateY(150%)]",
-        "[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(150%)]",
+        "data-ending-style:opacity-0 data-limited:opacity-0 data-starting-style:opacity-0",
         "data-ending-style:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)+150%))]",
         "data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]",
         "data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]",
@@ -185,7 +207,7 @@ function ToastAction({
 function ToastClose({
   className,
   children,
-  render = <Button variant="ghost" size="icon-sm" />,
+  render = <Button variant="ghost" glass="regular" size="icon-sm" />,
   ...props
 }: ToastPrimitive.Close.Props) {
   const { messages } = useLiquidLocale()
@@ -196,7 +218,7 @@ function ToastClose({
       aria-label={messages.closeToast}
       render={render}
       className={cn(
-        "relative shrink-0 text-muted-foreground hover:text-foreground",
+        "relative shrink-0 text-muted-foreground after:absolute after:-inset-1 hover:text-foreground pointer-coarse:after:-inset-1.5",
         className
       )}
       {...props}
@@ -240,7 +262,7 @@ function ToastIcon({
   if (type === "loading") {
     icon = (
       <Loader2Icon
-        className="animate-spin text-muted-foreground motion-reduce:animate-[spin_1.8s_linear_infinite]"
+        className="animate-spin text-muted-foreground motion-reduce:animate-none"
         aria-hidden="true"
       />
     )
@@ -254,7 +276,7 @@ function ToastIcon({
   return (
     <span
       data-slot="toast-icon"
-      className="shrink-0 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
+      className="shrink-0 liquid-pop [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4"
     >
       {icon}
       {announceType && label ? <span className="sr-only">{label}</span> : null}

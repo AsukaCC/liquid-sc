@@ -12,7 +12,7 @@ import { useLiquidLocale } from "@/components/ui/locale"
 import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
 
 const attachmentVariants = cva(
-  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap overflow-hidden rounded-xl border text-card-foreground transition-[color,background-color,border-color,box-shadow] has-[>a,>button]:hover:bg-muted/50 has-[>a:focus-visible,>button:focus-visible]:border-ring/65 has-[>a:focus-visible,>button:focus-visible]:shadow-focus data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
+  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap overflow-hidden rounded-xl text-card-foreground transition-[color,background-color,border-color,box-shadow,transform] duration-150 ease-[var(--ease-liquid)] has-[>a:focus-visible,>button:focus-visible]:border-ring/65 has-[>a:focus-visible,>button:focus-visible]:shadow-focus motion-reduce:transition-none",
   {
     variants: {
       size: {
@@ -45,14 +45,20 @@ function Attachment({
     /** Optional determinate upload progress (0–100) displayed as a bottom hairline bar. */
     progress?: number
   }) {
+  const { messages } = useLiquidLocale()
   const resolvedGlass = resolveLiquidGlass(glass, {
-    solidClassName: "bg-card",
-    glassClassName: "border-transparent",
+    solidClassName:
+      "border bg-card has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
+    glassClassName:
+      "has-[>a,>button]:hover:bg-(--glass-control-hover-fill) data-[state=error]:[--glass-edge:color-mix(in_oklch,var(--destructive)_35%,transparent)]",
   })
   const clampedProgress =
     typeof progress === "number"
       ? Math.min(100, Math.max(0, progress))
       : undefined
+  const showIndeterminate =
+    state === "processing" ||
+    (state === "uploading" && clampedProgress === undefined)
 
   return (
     <div
@@ -70,18 +76,27 @@ function Attachment({
       {...props}
     >
       {children}
-      {clampedProgress !== undefined && state === "uploading" ? (
+      {(clampedProgress !== undefined && state === "uploading") ||
+      showIndeterminate ? (
         <span
           role="progressbar"
+          aria-label={messages.loading}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={clampedProgress}
           data-slot="attachment-progress"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-muted/60"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 overflow-hidden bg-muted/60"
         >
           <span
-            style={{ width: `${clampedProgress}%` }}
-            className="block h-full bg-primary transition-[width] duration-200 motion-reduce:transition-none"
+            style={
+              clampedProgress !== undefined
+                ? { width: `${clampedProgress}%` }
+                : undefined
+            }
+            className={cn(
+              "block h-full bg-primary transition-[width] duration-200 ease-[var(--ease-liquid)] motion-reduce:transition-none",
+              showIndeterminate && "liquid-progress-indeterminate"
+            )}
           />
         </span>
       ) : null}
@@ -96,7 +111,7 @@ const attachmentMediaVariants = cva(
       variant: {
         icon: "",
         image:
-          "opacity-60 group-data-[state=done]/attachment:opacity-100 group-data-[state=idle]/attachment:opacity-100 *:[img]:aspect-square *:[img]:w-full *:[img]:object-cover",
+          "opacity-60 transition-opacity duration-200 ease-[var(--ease-liquid)] group-data-[state=done]/attachment:opacity-100 group-data-[state=idle]/attachment:opacity-100 motion-reduce:transition-none *:[img]:aspect-square *:[img]:w-full *:[img]:object-cover",
       },
     },
     defaultVariants: {
@@ -160,7 +175,7 @@ function AttachmentDescription({
     <span
       data-slot="attachment-description"
       className={cn(
-        "mt-0.5 block max-w-full min-w-0 truncate text-xs text-muted-foreground group-data-[state=error]/attachment:text-destructive/80",
+        "mt-0.5 block max-w-full min-w-0 truncate text-xs text-muted-foreground group-data-[state=error]/attachment:text-destructive",
         className
       )}
       {...props}
@@ -217,7 +232,7 @@ function AttachmentRemove({
       size={size}
       aria-label={ariaLabel ?? messages.remove}
       className={cn(
-        "group-data-[orientation=vertical]/attachment:rounded-full group-data-[orientation=vertical]/attachment:bg-background/80 group-data-[orientation=vertical]/attachment:backdrop-blur-xs",
+        "relative group-data-[orientation=vertical]/attachment:glass-control group-data-[orientation=vertical]/attachment:rounded-full group-data-[orientation=vertical]/attachment:border after:absolute after:-inset-2",
         className
       )}
       {...props}
@@ -262,8 +277,8 @@ function AttachmentGroup({
       data-layout={layout}
       className={cn(
         layout === "wrap"
-          ? "flex min-w-0 flex-wrap gap-2.5 py-1"
-          : "flex min-w-0 scroll-fade-x snap-x snap-mandatory scroll-px-1 scrollbar-none gap-3 overflow-x-auto overscroll-x-contain py-1 *:data-[slot=attachment]:flex-none *:data-[slot=attachment]:snap-start",
+          ? "flex min-w-0 flex-wrap gap-2.5 py-2"
+          : "no-scrollbar flex min-w-0 scroll-fade-x snap-x snap-mandatory scroll-px-1 gap-3 overflow-x-auto overscroll-x-contain py-2 *:data-[slot=attachment]:flex-none *:data-[slot=attachment]:snap-start",
         className
       )}
       {...props}

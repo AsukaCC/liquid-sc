@@ -107,6 +107,7 @@ import {
 } from "@/components/ui/context-menu.tsx"
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -116,6 +117,7 @@ import {
 } from "@/components/ui/dialog.tsx"
 import {
   Drawer,
+  DrawerClose,
   DrawerContent,
   DrawerDescription,
   DrawerFooter,
@@ -473,7 +475,8 @@ const COPY: Record<LiquidLocale, CopyPack> = {
   },
   ko: {
     title: "리퀴드 글래스 효과",
-    subtitle: "Apple 스타일 광학 글래스 소재. 속성 하나로 켜기/끄기 및 투과도를 조절합니다.",
+    subtitle:
+      "Apple 스타일 광학 글래스 소재. 속성 하나로 켜기/끄기 및 투과도를 조절합니다.",
     action: "적용",
     outlineAction: "아웃라인",
     secondaryAction: "보조 버튼",
@@ -500,7 +503,8 @@ const COPY: Record<LiquidLocale, CopyPack> = {
     brightness: "광학 깊이",
     wifi: "Wi-Fi",
     notifications: "알림 요약",
-    sampleMessage: "메시지 말풍선도 필요에 따라 리퀴드 글래스를 적용할 수 있습니다.",
+    sampleMessage:
+      "메시지 말풍선도 필요에 따라 리퀴드 글래스를 적용할 수 있습니다.",
     emptyTitle: "항목 없음",
     emptyDesc: "위 glass 속성을 전환해 불투명과 글래스 효과를 비교해 보세요.",
     fileName: "LiquidGlass-Spec.pdf",
@@ -511,7 +515,8 @@ const COPY: Record<LiquidLocale, CopyPack> = {
     toastDesc: "알림이 현재 언어와 glass 속성에 맞춰 즉시 반영됩니다.",
     showToast: "알림 표시",
     accordionQ: "리퀴드 글래스는 어떻게 전환하나요?",
-    accordionA: 'glass={false}로 끄거나 glass / glass="clear" / glass="thick"로 투과도를 선택하세요.',
+    accordionA:
+      'glass={false}로 끄거나 glass / glass="clear" / glass="thick"로 투과도를 선택하세요.',
     tableName: "밀도",
     tableState: "광학 특성",
     sidebarHint: "사이드바 글래스 영역",
@@ -526,7 +531,8 @@ const COPY: Record<LiquidLocale, CopyPack> = {
   },
   es: {
     title: "Efecto Vidrio Líquido",
-    subtitle: "Material óptico estilo Apple con niveles de densidad ajustables.",
+    subtitle:
+      "Material óptico estilo Apple con niveles de densidad ajustables.",
     action: "Aplicar",
     outlineAction: "Contorno",
     secondaryAction: "Secundario",
@@ -553,18 +559,22 @@ const COPY: Record<LiquidLocale, CopyPack> = {
     brightness: "Profundidad óptica",
     wifi: "Wi-Fi",
     notifications: "Resumen de notificaciones",
-    sampleMessage: "Las burbujas de mensaje también admiten vidrio líquido bajo demanda.",
+    sampleMessage:
+      "Las burbujas de mensaje también admiten vidrio líquido bajo demanda.",
     emptyTitle: "Sin elementos",
-    emptyDesc: "Cambia la prop glass arriba para comparar superficies sólidas y translúcidas.",
+    emptyDesc:
+      "Cambia la prop glass arriba para comparar superficies sólidas y translúcidas.",
     fileName: "LiquidGlass-Spec.pdf",
     fileMeta: "2,4 MB · Sincronizado",
     navOverview: "Resumen",
     navGlass: "Refracción",
     toastTitle: "Material actualizado",
-    toastDesc: "Las notificaciones se adaptan al idioma y a la prop glass activa.",
+    toastDesc:
+      "Las notificaciones se adaptan al idioma y a la prop glass activa.",
     showToast: "Mostrar notificación",
     accordionQ: "¿Cómo alternar el Vidrio Líquido?",
-    accordionA: 'Pasa glass={false} para desactivar o glass / glass="clear" / glass="thick" para elegir densidad.',
+    accordionA:
+      'Pasa glass={false} para desactivar o glass / glass="clear" / glass="thick" para elegir densidad.',
     tableName: "Densidad",
     tableState: "Perfil óptico",
     sidebarHint: "Barra lateral translúcida",
@@ -606,18 +616,22 @@ const COPY: Record<LiquidLocale, CopyPack> = {
     brightness: "Profondeur optique",
     wifi: "Wi-Fi",
     notifications: "Résumé des notifications",
-    sampleMessage: "Les bulles de message peuvent activer le verre liquide à la demande.",
+    sampleMessage:
+      "Les bulles de message peuvent activer le verre liquide à la demande.",
     emptyTitle: "Aucun élément",
-    emptyDesc: "Changez la prop glass ci-dessus pour comparer opaque et verre liquide.",
+    emptyDesc:
+      "Changez la prop glass ci-dessus pour comparer opaque et verre liquide.",
     fileName: "LiquidGlass-Spec.pdf",
     fileMeta: "2,4 Mo · Synchronisé",
     navOverview: "Aperçu",
     navGlass: "Réfraction",
     toastTitle: "Matériau mis à jour",
-    toastDesc: "Les notifications suivent immédiatement la langue et la prop glass.",
+    toastDesc:
+      "Les notifications suivent immédiatement la langue et la prop glass.",
     showToast: "Afficher la notification",
     accordionQ: "Comment activer ou désactiver le verre liquide ?",
-    accordionA: 'Utilisez glass={false} pour désactiver ou glass / glass="clear" / glass="thick".',
+    accordionA:
+      'Utilisez glass={false} pour désactiver ou glass / glass="clear" / glass="thick".',
     tableName: "Densité",
     tableState: "Profil optique",
     sidebarHint: "Barre latérale en verre",
@@ -632,7 +646,8 @@ const COPY: Record<LiquidLocale, CopyPack> = {
   },
   de: {
     title: "Liquid-Glass-Effekt",
-    subtitle: "Optisches Glasmaterial nach Apple-Vorbild mit umschaltbarer Dichte.",
+    subtitle:
+      "Optisches Glasmaterial nach Apple-Vorbild mit umschaltbarer Dichte.",
     action: "Anwenden",
     outlineAction: "Kontur",
     secondaryAction: "Sekundär",
@@ -659,18 +674,22 @@ const COPY: Record<LiquidLocale, CopyPack> = {
     brightness: "Optische Tiefe",
     wifi: "WLAN",
     notifications: "Mitteilungsübersicht",
-    sampleMessage: "Nachrichtenblasen unterstützen Liquid Glass auf Wunsch per Prop.",
+    sampleMessage:
+      "Nachrichtenblasen unterstützen Liquid Glass auf Wunsch per Prop.",
     emptyTitle: "Keine Einträge",
-    emptyDesc: "Schalte oben die glass-Prop um und vergleiche deckend mit Liquid Glass.",
+    emptyDesc:
+      "Schalte oben die glass-Prop um und vergleiche deckend mit Liquid Glass.",
     fileName: "LiquidGlass-Spec.pdf",
     fileMeta: "2,4 MB · Synchronisiert",
     navOverview: "Übersicht",
     navGlass: "Lichtbrechung",
     toastTitle: "Material aktualisiert",
-    toastDesc: "Benachrichtigungen reagieren sofort auf Sprache und glass-Prop.",
+    toastDesc:
+      "Benachrichtigungen reagieren sofort auf Sprache und glass-Prop.",
     showToast: "Benachrichtigung zeigen",
     accordionQ: "Wie schalte ich Liquid Glass um?",
-    accordionA: 'Mit glass={false} ausschalten oder mit glass / glass="clear" / glass="thick" anpassen.',
+    accordionA:
+      'Mit glass={false} ausschalten oder mit glass / glass="clear" / glass="thick" anpassen.',
     tableName: "Dichte",
     tableState: "Optisches Profil",
     sidebarHint: "Seitenleiste aus Glas",
@@ -685,7 +704,8 @@ const COPY: Record<LiquidLocale, CopyPack> = {
   },
   ar: {
     title: "تأثير الزجاج السائل",
-    subtitle: "مادة زجاجية بصرية مستوحاة من أبل مع إمكانية التبديل وتعديل الشفافية.",
+    subtitle:
+      "مادة زجاجية بصرية مستوحاة من أبل مع إمكانية التبديل وتعديل الشفافية.",
     action: "تطبيق",
     outlineAction: "محيطي",
     secondaryAction: "ثانوي",
@@ -723,7 +743,8 @@ const COPY: Record<LiquidLocale, CopyPack> = {
     toastDesc: "تتزامن الإشعارات فوراً مع اللغة الحالية وخاصية glass.",
     showToast: "عرض إشعار زجاجي",
     accordionQ: "كيف أتحكم في تشغيل الزجاج السائل؟",
-    accordionA: 'مرّر glass={false} للإيقاف، أو glass / glass="clear" / glass="thick" لتحديد الكثافة.',
+    accordionA:
+      'مرّر glass={false} للإيقاف، أو glass / glass="clear" / glass="thick" لتحديد الكثافة.',
     tableName: "الكثافة",
     tableState: "الخصائص البصرية",
     sidebarHint: "شريط جانبي زجاجي",
@@ -808,7 +829,7 @@ const GLASS_OPTIONS: {
 
 function formatGlassAttr(glass: LiquidGlassProp, defaultGlass: boolean) {
   if (glass === false) return defaultGlass ? " glass={false}" : ""
-  if (glass === "regular") return defaultGlass ? "" : " glass"
+  if (glass === "regular" && !defaultGlass) return " glass"
   return ` glass="${glass}"`
 }
 
@@ -823,6 +844,43 @@ function backdropClass(backdrop: BackdropKind) {
   if (backdrop === "wallpaper") return WALLPAPER_BACKDROP_CLASS
   if (backdrop === "grid") return GRID_BACKDROP_CLASS
   return "bg-background"
+}
+
+function GlassOptions({
+  value,
+  onChange,
+}: {
+  value: LiquidGlassProp
+  onChange: (value: LiquidGlassProp) => void
+}) {
+  const { t } = useLocale()
+
+  return (
+    <Tabs
+      className="w-full sm:w-auto"
+      value={String(value)}
+      onValueChange={(next) => {
+        const option = GLASS_OPTIONS.find((item) => String(item.value) === next)
+        if (option) onChange(option.value)
+      }}
+    >
+      <TabsList
+        aria-label={t("glass prop")}
+        className="w-full border border-border/60 bg-muted/75 p-0.5"
+      >
+        {GLASS_OPTIONS.map((option) => (
+          <TabsTrigger
+            key={String(option.value)}
+            value={String(option.value)}
+            title={option.code}
+            className="px-1.5 text-xs sm:px-2.5"
+          >
+            {t(option.labelKey)}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+    </Tabs>
+  )
 }
 
 export function LiquidGlassPlayground({ slug }: { slug: string }) {
@@ -869,33 +927,10 @@ export function LiquidGlassPlayground({ slug }: { slug: string }) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 sm:ms-auto">
-          <Tabs
-            value={String(glass)}
-            onValueChange={(next) => {
-              const matched = GLASS_OPTIONS.find(
-                (o) => String(o.value) === next
-              )
-              if (matched) setGlass(matched.value)
-            }}
-          >
-            <TabsList
-              aria-label={t("glass prop")}
-              className="h-8 border border-border/60 bg-muted/75 p-0.5 sm:h-7"
-            >
-              {GLASS_OPTIONS.map((option) => (
-                <TabsTrigger
-                  key={String(option.value)}
-                  value={String(option.value)}
-                  className="shrink-0 px-2.5 text-xs"
-                >
-                  {t(option.labelKey)}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
+        <div className="flex max-w-full min-w-0 flex-wrap items-center justify-between gap-2 sm:ms-auto sm:justify-start">
+          <GlassOptions value={glass} onChange={setGlass} />
 
-          <div className="inline-flex items-center rounded-lg border bg-background/85 p-0.5">
+          <div className="inline-flex h-8 items-center rounded-lg border bg-background/85 p-0.5 pointer-coarse:h-10">
             <BackdropButton
               active={backdrop === "wallpaper"}
               title={t("Wallpaper")}
@@ -949,7 +984,7 @@ export function LiquidGlassPlayground({ slug }: { slug: string }) {
         <div
           key="preview"
           className={cn(
-            "flex min-h-52 items-center justify-center overflow-x-auto overscroll-x-contain p-4 transition-colors duration-300 liquid-panel-enter sm:min-h-56 sm:p-10",
+            "flex min-h-52 liquid-panel-enter items-center justify-center-safe overflow-x-auto overscroll-x-contain p-4 transition-colors duration-300 sm:min-h-56 sm:p-10",
             backdropClass(backdrop)
           )}
         >
@@ -989,7 +1024,7 @@ export function LiquidGlassPlayground({ slug }: { slug: string }) {
           onClick={() =>
             setTab((cur) => (cur === "preview" ? "code" : "preview"))
           }
-          className="rounded-xs font-medium text-link liquid-press outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/50"
+          className="liquid-press rounded-xs font-medium text-link outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/50"
         >
           {tab === "preview" ? t("View code") : t("Back to preview")}
         </button>
@@ -1017,7 +1052,7 @@ function BackdropButton({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "inline-flex size-7 items-center justify-center rounded-md liquid-press outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:size-6",
+        "inline-flex size-6 liquid-press items-center justify-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/50 pointer-coarse:size-8",
         active
           ? "bg-primary/12 text-link shadow-2xs"
           : "text-muted-foreground hover:text-foreground"
@@ -1108,7 +1143,9 @@ function DemoRenderer({
               <DialogDescription>{copy.subtitle}</DialogDescription>
             </DialogHeader>
             <DialogFooter showCloseButton>
-              <Button glass={glass}>{copy.confirm}</Button>
+              <DialogClose render={<Button glass={glass} />}>
+                {copy.confirm}
+              </DialogClose>
             </DialogFooter>
           </DialogContent>
         </Dialog>
@@ -1116,7 +1153,9 @@ function DemoRenderer({
     case "alert-dialog":
       return (
         <AlertDialog>
-          <AlertDialogTrigger render={<Button variant="outline" glass={glass} />}>
+          <AlertDialogTrigger
+            render={<Button variant="outline" glass={glass} />}
+          >
             {copy.open}
           </AlertDialogTrigger>
           <AlertDialogContent glass={glass}>
@@ -1157,7 +1196,9 @@ function DemoRenderer({
               <DrawerDescription>{copy.subtitle}</DrawerDescription>
             </DrawerHeader>
             <DrawerFooter>
-              <Button glass={glass}>{copy.confirm}</Button>
+              <DrawerClose render={<Button glass={glass} />}>
+                {copy.confirm}
+              </DrawerClose>
             </DrawerFooter>
           </DrawerContent>
         </Drawer>
@@ -1256,9 +1297,7 @@ function DemoRenderer({
     case "hover-card":
       return (
         <HoverCard>
-          <HoverCardTrigger
-            render={<Button variant="outline" glass={glass} />}
-          >
+          <HoverCardTrigger render={<Button variant="outline" glass={glass} />}>
             {copy.hoverMe}
           </HoverCardTrigger>
           <HoverCardContent glass={glass}>
@@ -1452,7 +1491,7 @@ function DemoRenderer({
             glass === false
               ? "border bg-sidebar"
               : cn(
-                  "glass-bar border border-transparent",
+                  "border border-transparent glass-bar",
                   glass === "clear" && "glass-clear",
                   glass === "thick" && "glass-thick"
                 )
@@ -1525,8 +1564,12 @@ function DemoRenderer({
       return (
         <NativeSelect glass={glass} defaultValue="clear">
           <NativeSelectOption value="clear">{copy.itemOne}</NativeSelectOption>
-          <NativeSelectOption value="regular">{copy.itemTwo}</NativeSelectOption>
-          <NativeSelectOption value="thick">{copy.itemThree}</NativeSelectOption>
+          <NativeSelectOption value="regular">
+            {copy.itemTwo}
+          </NativeSelectOption>
+          <NativeSelectOption value="thick">
+            {copy.itemThree}
+          </NativeSelectOption>
         </NativeSelect>
       )
     case "accordion":
@@ -1773,7 +1816,7 @@ function generateSnippet(
     case "card":
       return `import { Card, CardContent, CardDescription, CardHeader, CardTitle } from ${from}\n\nexport function Example() {\n  return (\n    <Card${prop}>\n      <CardHeader>\n        <CardTitle>${copy.title}</CardTitle>\n        <CardDescription>${copy.subtitle}</CardDescription>\n      </CardHeader>\n      <CardContent>${localizedDensityLabel(glass, copy)}</CardContent>\n    </Card>\n  )\n}`
     case "dialog":
-      return `import { Button } from "${packageName}/button"\nimport { LiquidLocaleProvider } from "${packageName}/locale"\nimport { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from ${from}\n\nexport function Example() {\n  return (\n    <LiquidLocaleProvider locale="${locale}">\n      <Dialog>\n        <DialogTrigger render={<Button variant="outline"${prop} />}>${copy.open}</DialogTrigger>\n        <DialogContent${prop}>\n          <DialogHeader>\n            <DialogTitle>${copy.title}</DialogTitle>\n            <DialogDescription>${copy.subtitle}</DialogDescription>\n          </DialogHeader>\n          <DialogFooter showCloseButton>\n            <Button${prop}>${copy.confirm}</Button>\n          </DialogFooter>\n        </DialogContent>\n      </Dialog>\n    </LiquidLocaleProvider>\n  )\n}`
+      return `import { Button } from "${packageName}/button"\nimport { LiquidLocaleProvider } from "${packageName}/locale"\nimport { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from ${from}\n\nexport function Example() {\n  return (\n    <LiquidLocaleProvider locale="${locale}">\n      <Dialog>\n        <DialogTrigger render={<Button variant="outline"${prop} />}>${copy.open}</DialogTrigger>\n        <DialogContent${prop}>\n          <DialogHeader>\n            <DialogTitle>${copy.title}</DialogTitle>\n            <DialogDescription>${copy.subtitle}</DialogDescription>\n          </DialogHeader>\n          <DialogFooter showCloseButton>\n            <DialogClose render={<Button${prop} />}>${copy.confirm}</DialogClose>\n          </DialogFooter>\n        </DialogContent>\n      </Dialog>\n    </LiquidLocaleProvider>\n  )\n}`
     case "pagination":
       return `import { LiquidLocaleProvider } from "${packageName}/locale"\nimport { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from ${from}\n\nexport function Example() {\n  return (\n    <LiquidLocaleProvider locale="${locale}">\n      <Pagination>\n        <PaginationContent${prop}>\n          <PaginationItem><PaginationPrevious href="#"${prop} /></PaginationItem>\n          <PaginationItem><PaginationLink href="#" isActive${prop}>1</PaginationLink></PaginationItem>\n          <PaginationItem><PaginationNext href="#"${prop} /></PaginationItem>\n        </PaginationContent>\n      </Pagination>\n    </LiquidLocaleProvider>\n  )\n}`
     case "popover":
@@ -1857,28 +1900,8 @@ export function ControlCenterDemo() {
           <SparklesIcon className="size-3.5 shrink-0 text-link" />
           {t("Interactive Liquid Glass Showcase")}
         </span>
-        <div className="flex flex-wrap items-center gap-2 sm:ms-auto">
-          <Tabs
-            value={String(glass)}
-            onValueChange={(next) => {
-              const matched = GLASS_OPTIONS.find(
-                (o) => String(o.value) === next
-              )
-              if (matched) setGlass(matched.value)
-            }}
-          >
-            <TabsList className="h-8 border border-border/60 bg-muted/75 p-0.5 sm:h-7">
-              {GLASS_OPTIONS.map((option) => (
-                <TabsTrigger
-                  key={String(option.value)}
-                  value={String(option.value)}
-                  className="shrink-0 px-2.5 text-xs"
-                >
-                  {t(option.labelKey)}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
+        <div className="flex max-w-full min-w-0 flex-wrap items-center justify-between gap-2 sm:ms-auto sm:justify-start">
+          <GlassOptions value={glass} onChange={setGlass} />
           <Tabs
             value={tab}
             onValueChange={(next) => {
@@ -1909,7 +1932,7 @@ export function ControlCenterDemo() {
         <div
           key="preview"
           className={cn(
-            "flex items-center justify-center overflow-x-auto overscroll-x-contain p-4 liquid-panel-enter sm:p-10",
+            "flex liquid-panel-enter items-center justify-center overflow-x-auto overscroll-x-contain p-4 sm:p-10",
             WALLPAPER_BACKDROP_CLASS
           )}
         >

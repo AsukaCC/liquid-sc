@@ -73,7 +73,7 @@ function MenubarTrigger({
     <DropdownMenuTrigger
       data-slot="menubar-trigger"
       className={cn(
-        "flex items-center rounded-sm px-1.5 py-[2px] text-sm font-medium outline-hidden select-none hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring/25 aria-expanded:bg-muted",
+        "flex items-center rounded-sm px-1.5 py-[2px] text-sm font-medium outline-hidden transition-[color,background-color,box-shadow] duration-150 ease-[var(--ease-liquid)] select-none hover:bg-(--glass-menu-hover) focus-visible:bg-(--glass-menu-hover) focus-visible:shadow-focus aria-expanded:bg-(--glass-menu-hover) motion-reduce:transition-none pointer-coarse:px-2.5 pointer-coarse:py-1.5",
         className
       )}
       {...props}
@@ -114,12 +114,9 @@ function MenubarItem({
   return (
     <DropdownMenuItem
       data-slot="menubar-item"
-      data-inset={inset}
-      data-variant={variant}
-      className={cn(
-        "group/menubar-item gap-1.5 rounded-lg px-2 py-1.5 text-sm focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:ps-7 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive sm:py-1 dark:data-[variant=destructive]:focus:bg-destructive/20 pointer-coarse:py-2 data-disabled:opacity-50 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-destructive!",
-        className
-      )}
+      inset={inset}
+      variant={variant}
+      className={cn("group/menubar-item", className)}
       {...props}
     />
   )
@@ -139,7 +136,7 @@ function MenubarCheckboxItem({
       data-slot="menubar-checkbox-item"
       data-inset={inset}
       className={cn(
-        "relative flex cursor-default items-center gap-1.5 rounded-lg py-1.5 ps-7 pe-2 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 sm:py-1 pointer-coarse:py-2 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default items-center gap-1.5 rounded-lg py-1.5 ps-7 pe-2 text-sm outline-hidden transition-colors duration-150 ease-[var(--ease-liquid)] select-none focus:bg-(--glass-menu-hover) focus:text-accent-foreground data-inset:ps-7 motion-reduce:transition-none sm:py-1 pointer-coarse:py-2 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       checked={checked}
@@ -147,7 +144,7 @@ function MenubarCheckboxItem({
     >
       <span className="pointer-events-none absolute start-1.5 flex size-4 items-center justify-center text-link [&_svg:not([class*='size-'])]:size-4">
         <MenuPrimitive.CheckboxItemIndicator>
-          <CheckIcon aria-hidden="true" />
+          <CheckIcon aria-hidden="true" className="liquid-pop" />
         </MenuPrimitive.CheckboxItemIndicator>
       </span>
       {children}
@@ -174,14 +171,14 @@ function MenubarRadioItem({
       data-slot="menubar-radio-item"
       data-inset={inset}
       className={cn(
-        "relative flex cursor-default items-center gap-1.5 rounded-lg py-1.5 ps-7 pe-2 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 sm:py-1 pointer-coarse:py-2 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default items-center gap-1.5 rounded-lg py-1.5 ps-7 pe-2 text-sm outline-hidden transition-colors duration-150 ease-[var(--ease-liquid)] select-none focus:bg-(--glass-menu-hover) focus:text-accent-foreground data-inset:ps-7 motion-reduce:transition-none sm:py-1 pointer-coarse:py-2 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
     >
       <span className="pointer-events-none absolute start-1.5 flex size-4 items-center justify-center text-link [&_svg:not([class*='size-'])]:size-4">
         <MenuPrimitive.RadioItemIndicator>
-          <CheckIcon aria-hidden="true" />
+          <CheckIcon aria-hidden="true" className="liquid-pop" />
         </MenuPrimitive.RadioItemIndicator>
       </span>
       {children}
@@ -199,11 +196,8 @@ function MenubarLabel({
   return (
     <DropdownMenuLabel
       data-slot="menubar-label"
-      data-inset={inset}
-      className={cn(
-        "px-1.5 py-1 text-sm font-medium data-inset:ps-7",
-        className
-      )}
+      inset={inset}
+      className={cn("px-1.5 py-1 text-xs font-medium", className)}
       {...props}
     />
   )
@@ -254,11 +248,8 @@ function MenubarSubTrigger({
   return (
     <DropdownMenuSubTrigger
       data-slot="menubar-sub-trigger"
-      data-inset={inset}
-      className={cn(
-        "gap-1.5 rounded-lg px-2 py-1.5 text-sm focus:bg-accent focus:text-accent-foreground data-inset:ps-7 sm:py-1 pointer-coarse:py-2 data-open:bg-accent data-open:text-accent-foreground [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
+      inset={inset}
+      className={cn(className)}
       {...props}
     />
   )

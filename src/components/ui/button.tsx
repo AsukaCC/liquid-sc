@@ -13,20 +13,21 @@ import {
 import { createLiquidPointerHandlers } from "@/lib/liquid-motion"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow,translate,scale,filter,opacity] duration-260 ease-[var(--ease-liquid)] outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border bg-clip-padding text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow,translate,scale,filter,opacity] duration-200 ease-[var(--ease-liquid)] outline-none select-none focus-visible:border-ring/65 focus-visible:shadow-focus disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive/70 aria-invalid:shadow-focus-destructive motion-reduce:transition-none dark:aria-invalid:border-destructive/60 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/85",
+        default:
+          "border-transparent bg-primary text-primary-foreground hover:bg-(--primary-hover) active:bg-(--primary-pressed)",
         outline:
-          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "border-transparent bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] active:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_9%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:
-          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+          "border-transparent hover:bg-muted hover:text-foreground active:bg-muted/80 aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
-        link: "text-link underline-offset-4 hover:underline",
+          "border-destructive/20 bg-[color-mix(in_oklch,var(--destructive)_8%,var(--background))] text-destructive hover:bg-[color-mix(in_oklch,var(--destructive)_12%,var(--background))] focus-visible:border-destructive/60 focus-visible:shadow-focus-destructive active:bg-[color-mix(in_oklch,var(--destructive)_16%,var(--background))]",
+        link: "border-transparent text-link underline-offset-4 hover:underline",
       },
       size: {
         default:
@@ -59,6 +60,7 @@ function Button({
   spinnerPlacement = "start",
   disabled,
   children,
+  onPointerEnter,
   onPointerMove,
   onPointerDown,
   onPointerUp,
@@ -76,51 +78,27 @@ function Button({
     /** Position of the spinner relative to button text while `loading` is true. */
     spinnerPlacement?: "start" | "end"
   }) {
-  const isExplicitVariant = isLiquidGlassVariant(glass)
-  const resolvedGlass = (() => {
-    if (glass === false) {
-      return resolveLiquidGlass(false)
+  const explicit = isLiquidGlassVariant(glass)
+  const isControl =
+    glass !== false &&
+    (variant === "outline" || (explicit && variant === "secondary"))
+  const hasSheen =
+    variant === "default" ||
+    variant === "secondary" ||
+    (explicit && variant === "destructive")
+  const resolvedGlass = resolveLiquidGlass(
+    isControl || hasSheen || glass === false ? glass : undefined,
+    {
+      surface: isControl ? "control" : "sheen",
+      glassClassName: isControl ? "text-foreground" : undefined,
     }
-    if (isExplicitVariant) {
-      if (variant === "link") {
-        return resolveLiquidGlass(undefined)
-      }
-      if (variant === "ghost") {
-        return {
-          enabled: true,
-          variant: glass,
-          dataGlass: glass,
-          className:
-            "hover:bg-(--glass-control-hover-fill) aria-expanded:bg-(--glass-control-hover-fill)",
-        }
-      }
-      if (variant === "default" || variant === "destructive") {
-        return resolveLiquidGlass(glass, {
-          surface: "sheen",
-          glassClassName:
-            variant === "default"
-              ? "bg-primary/85 backdrop-blur-md backdrop-saturate-180"
-              : "bg-destructive/15 backdrop-blur-md backdrop-saturate-180 dark:bg-destructive/25",
-        })
-      }
-      return resolveLiquidGlass(glass, {
-        surface: "control",
-        glassClassName: "border",
-      })
-    }
-    if (variant === "outline") {
-      return resolveLiquidGlass(true, { surface: "control" })
-    }
-    if (variant === "default" || variant === "secondary") {
-      return resolveLiquidGlass(true, { surface: "sheen" })
-    }
-    return resolveLiquidGlass(undefined)
-  })()
+  )
 
   const isDisabled = Boolean(disabled || loading)
   const isIconSize = typeof size === "string" && size.startsWith("icon")
   const liquidEnabled = glass !== false && variant !== "link" && !isDisabled
   const liquidHandlers = createLiquidPointerHandlers(liquidEnabled, {
+    onPointerEnter,
     onPointerMove,
     onPointerDown,
     onPointerUp,
@@ -131,12 +109,12 @@ function Button({
 
   const content = loading ? (
     isIconSize ? (
-      <Spinner />
+      <Spinner aria-hidden="true" />
     ) : (
       <>
-        {spinnerPlacement === "start" && <Spinner />}
+        {spinnerPlacement === "start" && <Spinner aria-hidden="true" />}
         {loadingText ?? children}
-        {spinnerPlacement === "end" && <Spinner />}
+        {spinnerPlacement === "end" && <Spinner aria-hidden="true" />}
       </>
     )
   ) : (
@@ -146,14 +124,21 @@ function Button({
   return (
     <ButtonPrimitive
       data-slot="button"
-      data-glass={resolvedGlass.dataGlass}
+      data-glass={
+        explicit && variant === "ghost" ? glass : resolvedGlass.dataGlass
+      }
       data-loading={loading ? "" : undefined}
       aria-busy={loading || undefined}
       disabled={isDisabled}
+      focusableWhenDisabled={loading || undefined}
       className={cn(
-        buttonVariants({ variant, size }),
-        liquidEnabled && "liquid-btn",
+        // Let the glass fill own every state, including dark mode.
+        buttonVariants({ variant: isControl ? null : variant, size }),
+        liquidEnabled
+          ? "liquid-btn"
+          : variant !== "link" && "motion-safe:active:scale-[0.98]",
         resolvedGlass.className,
+        explicit && variant === "ghost" && "glass-ghost",
         className
       )}
       {...props}

@@ -6,15 +6,30 @@ import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
 import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
-import { consumeLiquidDialogOffset } from "@/lib/liquid-motion"
+import {
+  consumeLiquidDialogOffset,
+  recordLiquidOrigin,
+} from "@/lib/liquid-motion"
 
 function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />
 }
 
-function AlertDialogTrigger({ ...props }: AlertDialogPrimitive.Trigger.Props) {
+function AlertDialogTrigger({
+  onPointerDown,
+  ...props
+}: AlertDialogPrimitive.Trigger.Props) {
   return (
-    <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />
+    <AlertDialogPrimitive.Trigger
+      data-slot="alert-dialog-trigger"
+      onPointerDown={(event) => {
+        if (event.isPrimary && event.button === 0) {
+          recordLiquidOrigin(event.currentTarget, event.clientX, event.clientY)
+        }
+        onPointerDown?.(event)
+      }}
+      {...props}
+    />
   )
 }
 
@@ -38,7 +53,7 @@ function AlertDialogOverlay({
     <AlertDialogPrimitive.Backdrop
       data-slot="alert-dialog-overlay"
       className={cn(
-        "fixed inset-0 isolate z-50 bg-(--overlay-scrim) liquid-overlay supports-backdrop-filter:backdrop-blur-xs",
+        "fixed inset-0 isolate z-50 bg-(--overlay-scrim) liquid-overlay glass-scrim",
         className
       )}
       {...props}
@@ -56,21 +71,23 @@ function AlertDialogContent({
   LiquidGlassProps & {
     size?: "default" | "sm"
   }) {
-  const [originOffset] = React.useState(() => consumeLiquidDialogOffset())
   const resolvedGlass = resolveLiquidGlass(glass, {
     defaultGlass: true,
     defaultVariant: "thick",
     solidClassName: "bg-popover shadow-lg ring-1 ring-foreground/10",
   })
 
-  const originVars = {
-    "--liquid-from-x": `${originOffset.x}px`,
-    "--liquid-from-y": `${originOffset.y}px`,
-  } as React.CSSProperties
-  const mergedStyle: AlertDialogPrimitive.Popup.Props["style"] =
-    typeof style === "function"
-      ? (state) => ({ ...originVars, ...style(state) })
-      : { ...originVars, ...style }
+  // The content can mount long before the trigger is pressed.
+  const mergedStyle: AlertDialogPrimitive.Popup.Props["style"] = (state) => {
+    const customStyle = typeof style === "function" ? style(state) : style
+    if (state.transitionStatus !== "starting") return customStyle ?? {}
+    const { x, y } = consumeLiquidDialogOffset()
+    return {
+      "--liquid-from-x": `${x}px`,
+      "--liquid-from-y": `${y}px`,
+      ...customStyle,
+    } as React.CSSProperties
+  }
 
   return (
     <AlertDialogPortal>
@@ -81,7 +98,7 @@ function AlertDialogContent({
         data-glass={resolvedGlass.dataGlass}
         style={mergedStyle}
         className={cn(
-          "group/alert-dialog-content liquid-dialog fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] gap-4 overflow-x-hidden overflow-y-auto overscroll-contain rounded-2xl p-4 text-popover-foreground outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm",
+          "group/alert-dialog-content liquid-dialog fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] grid-cols-1 gap-4 overflow-x-hidden overflow-y-auto overscroll-contain rounded-2xl p-4 text-sm text-popover-foreground outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm",
           resolvedGlass.className,
           className
         )}
@@ -99,7 +116,7 @@ function AlertDialogHeader({
     <div
       data-slot="alert-dialog-header"
       className={cn(
-        "grid grid-rows-[auto_1fr] place-items-center gap-1.5 text-center has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-4 sm:group-data-[size=default]/alert-dialog-content:place-items-start sm:group-data-[size=default]/alert-dialog-content:text-start sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-cols-[auto_1fr] sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]",
+        "grid place-items-center gap-1 text-center wrap-anywhere has-data-[slot=alert-dialog-media]:gap-x-4 sm:group-data-[size=default]/alert-dialog-content:place-items-start sm:group-data-[size=default]/alert-dialog-content:text-start sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-cols-[auto_1fr]",
         className
       )}
       {...props}
@@ -115,7 +132,7 @@ function AlertDialogFooter({
     <div
       data-slot="alert-dialog-footer"
       className={cn(
-        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-2xl border-t bg-muted/40 p-4 group-data-[glass]/alert-dialog-content:bg-muted/20 group-data-[glass=off]/alert-dialog-content:bg-muted/40 group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end",
+        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-2xl border-t bg-muted/40 p-4 *:h-auto *:min-h-8 *:max-w-full *:py-1 *:text-balance *:wrap-anywhere *:whitespace-normal group-data-[glass]/alert-dialog-content:bg-muted/20 group-data-[glass=off]/alert-dialog-content:bg-muted/40 group-data-[size=sm]/alert-dialog-content:flex-row group-data-[size=sm]/alert-dialog-content:flex-wrap group-data-[size=sm]/alert-dialog-content:*:grow sm:flex-row sm:flex-wrap sm:justify-end pointer-coarse:*:h-auto pointer-coarse:*:min-h-10",
         className
       )}
       {...props}
@@ -124,9 +141,10 @@ function AlertDialogFooter({
 }
 
 const ALERT_DIALOG_MEDIA_VARIANT = {
-  default: "bg-muted text-foreground",
+  default:
+    "bg-muted text-foreground group-data-[glass]/alert-dialog-content:bg-foreground/6 group-data-[glass=off]/alert-dialog-content:bg-muted dark:group-data-[glass]/alert-dialog-content:bg-foreground/10",
   destructive: "bg-destructive/12 text-destructive dark:bg-destructive/20",
-  warning: "bg-warning/15 text-warning dark:bg-warning/20",
+  warning: "bg-warning/12 text-warning dark:bg-warning/20",
   info: "bg-info/12 text-info dark:bg-info/20",
   success: "bg-success/12 text-success dark:bg-success/20",
 } as const
@@ -143,7 +161,7 @@ function AlertDialogMedia({
       data-slot="alert-dialog-media"
       data-variant={variant}
       className={cn(
-        "mb-2 inline-flex size-10 items-center justify-center rounded-md sm:group-data-[size=default]/alert-dialog-content:row-span-2 *:[svg:not([class*='size-'])]:size-6",
+        "mb-2 inline-flex size-10 items-center justify-center rounded-md sm:group-data-[size=default]/alert-dialog-content:row-span-2 sm:group-data-[size=default]/alert-dialog-content:mb-0 *:[svg:not([class*='size-'])]:size-6",
         ALERT_DIALOG_MEDIA_VARIANT[variant],
         className
       )}
@@ -160,7 +178,7 @@ function AlertDialogTitle({
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
       className={cn(
-        "font-heading text-base font-medium sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
+        "font-heading text-base leading-snug font-medium sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
         className
       )}
       {...props}
@@ -184,15 +202,18 @@ function AlertDialogDescription({
   )
 }
 
-function AlertDialogAction({
-  className,
-  ...props
-}: React.ComponentProps<typeof Button>) {
+function AlertDialogAction(props: React.ComponentProps<typeof Button>) {
+  const action = <Button data-slot="alert-dialog-action" {...props} />
+
+  // Custom actions and forms control dismissal after validation or async work.
+  if (props.onClick || props.type === "submit" || props.type === "reset") {
+    return action
+  }
+
   return (
-    <Button
-      data-slot="alert-dialog-action"
-      className={cn(className)}
-      {...props}
+    <AlertDialogPrimitive.Close
+      disabled={props.disabled || props.loading}
+      render={action}
     />
   )
 }

@@ -17,6 +17,7 @@ function RadioGroup({
     <RadioGroupPrimitive
       data-slot="radio-group"
       data-orientation={orientation}
+      aria-orientation={orientation}
       className={cn(
         orientation === "horizontal"
           ? "flex flex-wrap items-center gap-4"
@@ -35,7 +36,8 @@ function RadioGroupItem({
 }: RadioPrimitive.Root.Props & LiquidGlassProps) {
   const resolvedGlass = resolveLiquidGlass(glass, {
     surface: "control",
-    solidClassName: "border-input dark:bg-input/30",
+    solidClassName:
+      "border-input hover:border-foreground/30 group-has-[:focus-visible]/field-label:not-data-checked:border-input dark:bg-input/30",
     glassClassName: "data-checked:glass-sheen",
   })
 
@@ -44,7 +46,7 @@ function RadioGroupItem({
       data-slot="radio-group-item"
       data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "group/radio-group-item peer relative flex aspect-square size-4 shrink-0 items-center justify-center rounded-full border transition-all duration-150 ease-[var(--ease-liquid)] outline-none group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring/65 focus-visible:shadow-focus aria-invalid:border-destructive/70 aria-invalid:shadow-focus-destructive aria-invalid:aria-checked:border-primary motion-safe:active:scale-90 motion-reduce:transition-none dark:aria-invalid:border-destructive/60 pointer-coarse:after:-inset-3.5 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "group/radio-group-item peer relative flex aspect-square size-4 shrink-0 items-center justify-center rounded-full border transition-[color,background-color,border-color,box-shadow,scale] duration-150 ease-[var(--ease-liquid)] outline-none group-has-[:focus-visible]/field-label:shadow-none group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring/65 focus-visible:shadow-focus aria-invalid:border-destructive/70 aria-invalid:shadow-focus-destructive aria-invalid:aria-checked:border-primary motion-safe:active:scale-90 motion-reduce:transition-none dark:aria-invalid:border-destructive/60 pointer-coarse:after:-inset-3.5 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50",
         resolvedGlass.className,
         className
       )}

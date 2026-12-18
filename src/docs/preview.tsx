@@ -11,12 +11,15 @@ import {
 import {
   CheckIcon,
   Code2Icon,
+  ContrastIcon,
   CopyIcon,
   EyeIcon,
   ImageIcon,
 } from "lucide-react"
 
+import { Button } from "@/components/ui/button.tsx"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx"
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard.ts"
 import { useLocale } from "@/docs/locale.tsx"
 import {
   localizeCode,
@@ -31,6 +34,8 @@ const exampleLoaders = import.meta.glob("./examples/*.tsx") as Record<
   string,
   () => Promise<{ default: ComponentType }>
 >
+const exampleModuleCache = new Map<string, ComponentType>()
+const exampleSourceCache = new Map<string, string>()
 const exampleSources = import.meta.glob("./examples/*.tsx", {
   query: "?raw",
   import: "default",
@@ -86,14 +91,20 @@ export function ComponentPreview({
   caption?: string
 }) {
   const exampleKey = `./examples/${name}.tsx`
-  const [Example, setExample] = useState<ComponentType | null>(null)
+  const [Example, setExample] = useState<ComponentType | null>(
+    () => exampleModuleCache.get(exampleKey) ?? null
+  )
   const [missing, setMissing] = useState(() => !exampleLoaders[exampleKey])
   const [source, setSource] = useState(
-    () => skippedSources[`./skipped/${name}.txt`] ?? ""
+    () =>
+      exampleSourceCache.get(exampleKey) ??
+      skippedSources[`./skipped/${name}.txt`] ??
+      ""
   )
   const [tab, setTab] = useState<"preview" | "code">("preview")
   const [wallpaper, setWallpaper] = useState(false)
-  const [copied, setCopied] = useState(false)
+  const [reducedTransparency, setReducedTransparency] = useState(false)
+  const { isCopied: copied, copyToClipboard } = useCopyToClipboard(1500)
   const previewRef = useRef<HTMLDivElement>(null)
   const { locale, t } = useLocale()
 
@@ -109,18 +120,36 @@ export function ComponentPreview({
     const loadSource = exampleSources[exampleKey]
     if (!loadExample) return
 
-    loadExample()
-      .then((mod) => {
-        if (!cancelled) setExample(() => mod.default)
+    const cachedMod = exampleModuleCache.get(exampleKey)
+    const modPromise = cachedMod
+      ? Promise.resolve(cachedMod)
+      : loadExample().then((mod) => {
+          exampleModuleCache.set(exampleKey, mod.default)
+          return mod.default
+        })
+
+    modPromise
+      .then((comp) => {
+        if (!cancelled) setExample(() => comp)
       })
       .catch(() => {
         if (!cancelled) setMissing(true)
       })
 
-    loadSource?.().then((code) => {
-      if (!cancelled) {
-        setSource(toPackageImports(code.replace(/^"use client"\n+/, "")))
-      }
+    const cachedSrc = exampleSourceCache.get(exampleKey)
+    const srcPromise =
+      cachedSrc !== undefined
+        ? Promise.resolve(cachedSrc)
+        : loadSource?.().then((code) => {
+            const formatted = toPackageImports(
+              code.replace(/^"use client"\n+/, "")
+            )
+            exampleSourceCache.set(exampleKey, formatted)
+            return formatted
+          })
+
+    srcPromise?.then((code) => {
+      if (!cancelled) setSource(code)
     })
 
     return () => {
@@ -169,45 +198,69 @@ export function ComponentPreview({
 
         <div className="ms-auto flex flex-wrap items-center gap-1.5">
           {tab === "preview" ? (
-            <button
-              type="button"
-              onClick={() => setWallpaper((value) => !value)}
-              title={t("Toggle wallpaper backdrop")}
-              className={cn(
-                "inline-flex h-8 items-center gap-1.5 rounded-lg border px-2 text-xs font-medium liquid-press outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:h-7",
-                wallpaper
-                  ? "border-primary/40 bg-primary/10 text-link"
-                  : "bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
-              )}
-            >
-              <ImageIcon className="size-3.5" />
-              <span className="hidden sm:inline">{t("Wallpaper")}</span>
-            </button>
+            <>
+              <Button
+                type="button"
+                variant="outline"
+                size="xs"
+                glass={false}
+                onClick={() => setWallpaper((value) => !value)}
+                title={t("Toggle wallpaper backdrop")}
+                aria-pressed={wallpaper}
+                className={cn(
+                  "h-8 gap-1.5 px-2 sm:h-7",
+                  wallpaper
+                    ? "border-primary/40 bg-primary/10 text-link hover:bg-primary/15"
+                    : "text-muted-foreground"
+                )}
+              >
+                <ImageIcon className="size-3.5" />
+                <span className="hidden sm:inline">{t("Wallpaper")}</span>
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="xs"
+                glass={false}
+                onClick={() => setReducedTransparency((value) => !value)}
+                title={t("Toggle reduced transparency fallback")}
+                aria-pressed={reducedTransparency}
+                className={cn(
+                  "h-8 gap-1.5 px-2 sm:h-7",
+                  reducedTransparency
+                    ? "border-primary/40 bg-primary/10 text-link hover:bg-primary/15"
+                    : "text-muted-foreground"
+                )}
+              >
+                <ContrastIcon className="size-3.5" />
+                <span className="hidden md:inline">
+                  {t("Reduce Transparency")}
+                </span>
+              </Button>
+            </>
           ) : null}
 
           {!hideCode && displaySource ? (
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="xs"
+              glass={false}
+              aria-label={copied ? t("Copied") : t("Copy")}
               onClick={() => {
-                void navigator.clipboard.writeText(displaySource).then(() => {
-                  setCopied(true)
-                  window.setTimeout(() => setCopied(false), 1500)
-                })
+                void copyToClipboard(displaySource)
               }}
-              className="inline-flex h-8 items-center gap-1 rounded-lg border bg-background px-2 text-xs font-medium text-muted-foreground liquid-press outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:h-7"
+              className="h-8 gap-1 px-2 text-muted-foreground sm:h-7"
             >
               {copied ? (
-                <CheckIcon
-                  key="ok"
-                  className="size-3.5 text-link liquid-pop"
-                />
+                <CheckIcon key="ok" className="size-3.5 liquid-pop text-link" />
               ) : (
                 <CopyIcon className="size-3.5" />
               )}
               <span className="hidden min-[380px]:inline">
                 {copied ? t("Copied") : t("Copy")}
               </span>
-            </button>
+            </Button>
           ) : null}
         </div>
       </div>
@@ -217,12 +270,13 @@ export function ComponentPreview({
           key="preview"
           ref={previewRef}
           dir={direction}
+          data-reduced-transparency={reducedTransparency ? "true" : undefined}
           className={cn(
-            "flex min-h-48 overflow-x-auto overscroll-x-contain p-4 transition-colors duration-300 liquid-panel-enter sm:min-h-52 sm:p-8",
+            "flex min-h-48 liquid-panel-enter overflow-x-auto overscroll-x-contain p-4 transition-colors duration-300 sm:min-h-52 sm:p-8",
             wallpaper ? WALLPAPER_BACKDROP_CLASS : GRID_BACKDROP_CLASS,
             align === "start"
               ? "h-auto items-start justify-start"
-              : "items-center justify-center"
+              : "items-center justify-center-safe"
           )}
         >
           {missing ? (
@@ -327,7 +381,25 @@ export function componentImport(name: string) {
 function inferLanguage(lang?: string, title?: string): string {
   if (lang) return lang
   const ext = title?.split(".").pop()?.toLowerCase()
-  if (ext && ["tsx", "ts", "jsx", "js", "css", "html", "json", "bash", "sh", "md", "mdx", "yaml", "yml", "diff"].includes(ext)) {
+  if (
+    ext &&
+    [
+      "tsx",
+      "ts",
+      "jsx",
+      "js",
+      "css",
+      "html",
+      "json",
+      "bash",
+      "sh",
+      "md",
+      "mdx",
+      "yaml",
+      "yml",
+      "diff",
+    ].includes(ext)
+  ) {
     return ext === "mdx" ? "markdown" : ext
   }
   return "tsx"
@@ -346,7 +418,7 @@ export function CodeBlock({
   localize?: boolean
   framed?: boolean
 }) {
-  const [copied, setCopied] = useState(false)
+  const { isCopied: copied, copyToClipboard } = useCopyToClipboard(1500)
   const [highlighted, setHighlighted] = useState<{
     key: string
     lines: ReactNode[]
@@ -387,16 +459,13 @@ export function CodeBlock({
           </span>
           <button
             type="button"
-            className="ms-auto inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 font-medium liquid-press outline-none hover:bg-background hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 sm:py-0.5"
+            className="ms-auto inline-flex shrink-0 liquid-press items-center gap-1 rounded-md px-2 py-1 font-medium outline-none hover:bg-background hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 sm:py-0.5"
             onClick={() => {
-              void navigator.clipboard.writeText(displayCode).then(() => {
-                setCopied(true)
-                window.setTimeout(() => setCopied(false), 1500)
-              })
+              void copyToClipboard(displayCode)
             }}
           >
             {copied ? (
-              <CheckIcon key="ok" className="size-3.5 text-link liquid-pop" />
+              <CheckIcon key="ok" className="size-3.5 liquid-pop text-link" />
             ) : (
               <CopyIcon className="size-3.5" />
             )}
@@ -404,7 +473,7 @@ export function CodeBlock({
           </button>
         </div>
       ) : null}
-      <pre className="max-h-[26rem] overflow-auto overscroll-x-contain scrollbar-thin p-3 font-mono text-xs leading-relaxed text-foreground sm:max-h-[32rem] sm:p-4 sm:text-[13px]">
+      <pre className="scrollbar-thin max-h-[26rem] overflow-auto overscroll-x-contain p-3 font-mono text-xs leading-relaxed text-foreground sm:max-h-[32rem] sm:p-4 sm:text-[13px]">
         <code>
           {lines
             ? lines.map((line, index) => (

@@ -156,7 +156,8 @@ function Textarea({
 
   const resolvedGlass = resolveLiquidGlass(glass, {
     surface: "input",
-    solidClassName: "border-input bg-transparent dark:bg-input/30",
+    solidClassName:
+      "border-input bg-transparent hover:border-foreground/25 disabled:bg-input/50 has-[[data-slot=textarea-control]:disabled]:bg-input/50 dark:bg-input/30 dark:disabled:bg-input/80 dark:has-[[data-slot=textarea-control]:disabled]:bg-input/80",
   })
 
   if (!hasDecorations) {
@@ -175,7 +176,8 @@ function Textarea({
         data-slot={dataSlot ?? "textarea"}
         data-glass={resolvedGlass.dataGlass}
         className={cn(
-          "flex field-sizing-content min-h-16 w-full rounded-lg border px-2.5 py-2 text-base transition-[color,background-color,border-color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring/65 focus-visible:shadow-focus disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive/70 aria-invalid:shadow-focus-destructive md:text-sm dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/60",
+          "flex min-h-16 w-full rounded-lg border px-2.5 py-2 text-base transition-[color,background-color,border-color,box-shadow] duration-200 ease-[var(--ease-liquid)] outline-none placeholder:text-muted-foreground focus-visible:border-ring/65 focus-visible:shadow-focus disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive/70 aria-invalid:shadow-focus-destructive motion-reduce:transition-none md:text-sm dark:aria-invalid:border-destructive/60",
+          autoResize && "field-sizing-content resize-none",
           resolvedGlass.className,
           className
         )}
@@ -200,7 +202,7 @@ function Textarea({
         textareaRef.current?.focus()
       }}
       className={cn(
-        "group/textarea relative flex w-full min-w-0 flex-col rounded-lg border text-base transition-[color,background-color,border-color,box-shadow] outline-none has-[[data-slot=textarea-control]:disabled]:pointer-events-none has-[[data-slot=textarea-control]:disabled]:cursor-not-allowed has-[[data-slot=textarea-control]:disabled]:bg-input/50 has-[[data-slot=textarea-control]:disabled]:opacity-50 has-[[data-slot=textarea-control]:focus-visible]:border-ring/65 has-[[data-slot=textarea-control]:focus-visible]:shadow-focus has-[[data-slot=textarea-control][aria-invalid=true]]:border-destructive/70 has-[[data-slot=textarea-control][aria-invalid=true]]:shadow-focus-destructive md:text-sm dark:has-[[data-slot=textarea-control]:disabled]:bg-input/80 dark:has-[[data-slot=textarea-control][aria-invalid=true]]:border-destructive/60",
+        "group/textarea relative flex w-full min-w-0 flex-col rounded-lg border text-base transition-[color,background-color,border-color,box-shadow] duration-200 ease-[var(--ease-liquid)] outline-none has-[[data-slot=textarea-control]:disabled]:pointer-events-none has-[[data-slot=textarea-control]:disabled]:cursor-not-allowed has-[[data-slot=textarea-control]:disabled]:opacity-50 has-[[data-slot=textarea-control]:focus-visible]:border-ring/65 has-[[data-slot=textarea-control]:focus-visible]:shadow-focus has-[[data-slot=textarea-control][aria-invalid]:not([aria-invalid=false])]:border-destructive/70 has-[[data-slot=textarea-control][aria-invalid]:not([aria-invalid=false])]:shadow-focus-destructive motion-reduce:transition-none md:text-sm dark:has-[[data-slot=textarea-control][aria-invalid]:not([aria-invalid=false])]:border-destructive/60",
         resolvedGlass.className,
         className
       )}
@@ -216,7 +218,8 @@ function Textarea({
         {...(defaultValue !== undefined ? { defaultValue } : {})}
         data-slot="textarea-control"
         className={cn(
-          "flex field-sizing-content min-h-16 w-full resize-y bg-transparent px-2.5 py-2 text-inherit outline-none placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed",
+          "flex min-h-16 w-full resize-y bg-transparent px-2.5 py-2 text-inherit outline-none placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed",
+          autoResize && "field-sizing-content resize-none",
           showClearButton && "pe-8",
           hasFooter && "pb-1",
           textareaClassName
@@ -232,9 +235,9 @@ function Textarea({
           title={messages.clearInput}
           onMouseDown={(event) => event.preventDefault()}
           onClick={handleClear}
-          className="absolute end-1.5 top-1.5 inline-flex size-6 liquid-press items-center justify-center rounded-[calc(var(--radius)-4px)] text-muted-foreground transition-colors outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring/25 dark:hover:bg-foreground/12 pointer-coarse:size-8 [&_svg]:pointer-events-none [&_svg]:size-3.5 pointer-coarse:[&_svg]:size-4"
+          className="absolute end-1.5 top-1.5 inline-flex size-6 liquid-press items-center justify-center rounded-[calc(var(--radius)-4px)] text-muted-foreground outline-none after:absolute after:-inset-1.5 hover:bg-foreground/8 hover:text-foreground focus-visible:text-foreground focus-visible:shadow-focus dark:hover:bg-foreground/12 pointer-coarse:size-8 [&_svg]:pointer-events-none [&_svg]:size-3.5 pointer-coarse:[&_svg]:size-4"
         >
-          <XIcon className="liquid-pop" />
+          <XIcon aria-hidden="true" className="liquid-pop" />
         </button>
       ) : null}
 

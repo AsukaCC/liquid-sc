@@ -16,7 +16,8 @@ function InputGroup({
 }: React.ComponentProps<"div"> & LiquidGlassProps) {
   const resolvedGlass = resolveLiquidGlass(glass, {
     surface: "input",
-    solidClassName: "border-input dark:bg-input/30",
+    solidClassName:
+      "border-input hover:border-foreground/25 has-[[data-slot=input-group-control]:disabled]:bg-input/50 has-[[data-slot=input-control]:disabled]:bg-input/50 has-[[data-slot=textarea-control]:disabled]:bg-input/50 dark:bg-input/30 dark:has-[[data-slot=input-group-control]:disabled]:bg-input/80 dark:has-[[data-slot=input-control]:disabled]:bg-input/80 dark:has-[[data-slot=textarea-control]:disabled]:bg-input/80",
   })
 
   return (
@@ -25,7 +26,7 @@ function InputGroup({
       data-glass={resolvedGlass.dataGlass}
       role="group"
       className={cn(
-        "group/input-group relative flex h-8 w-full min-w-0 items-center rounded-lg border transition-[color,background-color,border-color,box-shadow] outline-none in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:shadow-none in-data-[slot=combobox-content]:focus-within:ring-0 has-disabled:bg-input/50 has-disabled:opacity-50 has-[[data-slot=input-group-control]_[data-slot=input-control]:focus-visible]:border-ring/65 has-[[data-slot=input-group-control]_[data-slot=input-control]:focus-visible]:shadow-focus has-[[data-slot=input-group-control]_[data-slot=textarea-control]:focus-visible]:border-ring/65 has-[[data-slot=input-group-control]_[data-slot=textarea-control]:focus-visible]:shadow-focus has-[[data-slot=input-group-control]:focus-visible]:border-ring/65 has-[[data-slot=input-group-control]:focus-visible]:shadow-focus has-[[data-slot][aria-invalid=true]]:border-destructive/70 has-[[data-slot][aria-invalid=true]]:shadow-focus-destructive has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-slot=input-group-control]>[data-slot=textarea-control]]:h-auto has-[>textarea]:h-auto dark:has-disabled:bg-input/80 dark:has-[[data-slot][aria-invalid=true]]:border-destructive/60 pointer-coarse:h-10 has-[>[data-align=inline-end]]:[&>[data-slot=input-group-control]]:pe-1.5 has-[>[data-align=inline-start]]:[&>[data-slot=input-group-control]]:ps-1.5 has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pe-1.5 has-[>[data-align=inline-start]]:[&>input]:ps-1.5",
+        "group/input-group relative flex h-8 w-full min-w-0 items-center rounded-lg border transition-[color,background-color,border-color,box-shadow] duration-200 ease-[var(--ease-liquid)] outline-none in-data-[slot=combobox-content]:focus-within:border-inherit! in-data-[slot=combobox-content]:focus-within:shadow-none! in-data-[slot=combobox-content]:focus-within:ring-0! has-[[data-slot=input-control]:disabled]:opacity-50 has-[[data-slot=input-group-control]_[data-slot=input-control]:focus-visible]:border-ring/65 has-[[data-slot=input-group-control]_[data-slot=input-control]:focus-visible]:shadow-focus has-[[data-slot=input-group-control]_[data-slot=textarea-control]:focus-visible]:border-ring/65 has-[[data-slot=input-group-control]_[data-slot=textarea-control]:focus-visible]:shadow-focus has-[[data-slot=input-group-control]:disabled]:opacity-50 has-[[data-slot=input-group-control]:focus-visible]:border-ring/65 has-[[data-slot=input-group-control]:focus-visible]:shadow-focus has-[[data-slot=textarea-control]:disabled]:opacity-50 has-[[data-slot][aria-invalid=true]]:border-destructive/70 has-[[data-slot][aria-invalid=true]]:shadow-focus-destructive has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>[data-slot=input-group-control]>[data-slot=textarea-control]]:h-auto has-[>textarea]:h-auto motion-reduce:transition-none dark:has-[[data-slot][aria-invalid=true]]:border-destructive/60 pointer-coarse:h-10 has-[>[data-align=block-end]]:[&>[data-slot=input-group-control]]:pt-3 has-[>[data-align=block-start]]:[&>[data-slot=input-group-control]]:pb-3 has-[>[data-align=inline-end]]:[&>[data-slot=input-group-control]]:pe-1.5 has-[>[data-align=inline-start]]:[&>[data-slot=input-group-control]]:ps-1.5 has-[>[data-align=inline-end]]:[&>input]:pe-1.5 has-[>[data-align=inline-start]]:[&>input]:ps-1.5",
         resolvedGlass.className,
         className
       )}
@@ -40,9 +41,9 @@ const inputGroupAddonVariants = cva(
     variants: {
       align: {
         "inline-start":
-          "order-first ps-2 has-[>button]:ms-[-0.3rem] has-[>kbd]:ms-[-0.15rem]",
+          "order-first py-0 ps-2 has-[>button]:ps-1 has-[>kbd]:ms-[-0.15rem]",
         "inline-end":
-          "order-last pe-2 has-[>button]:me-[-0.3rem] has-[>kbd]:me-[-0.15rem]",
+          "order-last py-0 pe-2 has-[>button]:pe-1 has-[>kbd]:me-[-0.15rem]",
         "block-start":
           "order-first w-full justify-start px-2.5 pt-2 group-has-[>input]/input-group:pt-2 [.border-b]:pb-2",
         "block-end":
@@ -87,8 +88,8 @@ const inputGroupButtonVariants = cva(
         xs: "h-6 gap-1 rounded-[calc(var(--radius)-3px)] px-1.5 [&>svg:not([class*='size-'])]:size-3.5",
         sm: "",
         "icon-xs":
-          "size-6 rounded-[calc(var(--radius)-3px)] p-0 has-[>svg]:p-0",
-        "icon-sm": "size-8 p-0 has-[>svg]:p-0",
+          "rounded-[calc(var(--radius)-3px)] [&_svg:not([class*='size-'])]:size-3.5",
+        "icon-sm": "",
       },
     },
     defaultVariants: {
@@ -110,6 +111,7 @@ function InputGroupButton({
   return (
     <Button
       type={type}
+      size={size ?? "xs"}
       data-size={size}
       variant={variant}
       className={cn(inputGroupButtonVariants({ size }), className)}

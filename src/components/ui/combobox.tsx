@@ -54,7 +54,7 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
       className={cn(className)}
       {...props}
     >
-      <XIcon className="pointer-events-none" />
+      <XIcon aria-hidden="true" className="pointer-events-none liquid-pop" />
     </ComboboxPrimitive.Clear>
   )
 }
@@ -75,14 +75,21 @@ function ComboboxInput({
     showClear?: boolean
   }) {
   return (
-    <InputGroup glass={glass} className={cn("w-auto", className)}>
+    <InputGroup
+      glass={glass}
+      aria-busy={loading || undefined}
+      className={cn("w-auto", className)}
+    >
       <ComboboxPrimitive.Input
         render={<InputGroupInput disabled={disabled} />}
         {...props}
       />
       <InputGroupAddon align="inline-end">
         {loading && (
-          <Spinner className="pointer-events-none size-3.5 text-muted-foreground" />
+          <Spinner
+            aria-hidden="true"
+            className="pointer-events-none size-3.5 text-muted-foreground"
+          />
         )}
         {showTrigger && !loading && (
           <InputGroupButton
@@ -169,7 +176,7 @@ function ComboboxItem({
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
       className={cn(
-        "relative flex w-full cursor-default items-center gap-2 rounded-lg py-1.5 ps-2 pe-8 text-sm outline-hidden transition-colors duration-150 select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground sm:py-1 pointer-coarse:py-2 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex w-full cursor-default items-center gap-2 rounded-lg py-1.5 ps-2 pe-8 text-sm outline-hidden transition-colors duration-150 ease-[var(--ease-liquid)] select-none data-highlighted:bg-(--glass-menu-hover) data-highlighted:text-accent-foreground motion-reduce:transition-none sm:py-1 pointer-coarse:py-2 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -180,7 +187,10 @@ function ComboboxItem({
           <span className="pointer-events-none absolute end-2 flex size-4 items-center justify-center text-link" />
         }
       >
-        <CheckIcon className="pointer-events-none" />
+        <CheckIcon
+          aria-hidden="true"
+          className="pointer-events-none liquid-pop"
+        />
       </ComboboxPrimitive.ItemIndicator>
     </ComboboxPrimitive.Item>
   )
@@ -250,7 +260,8 @@ function ComboboxChips({
   LiquidGlassProps) {
   const resolvedGlass = resolveLiquidGlass(glass, {
     surface: "input",
-    solidClassName: "border-input bg-transparent dark:bg-input/30",
+    solidClassName:
+      "border-input bg-transparent hover:border-foreground/25 dark:bg-input/30",
   })
 
   return (
@@ -258,7 +269,7 @@ function ComboboxChips({
       data-slot="combobox-chips"
       data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "flex min-h-8 flex-wrap items-center gap-1 rounded-lg border bg-clip-padding px-2.5 py-1 text-sm transition-[color,background-color,border-color,box-shadow] focus-within:border-ring/65 focus-within:shadow-focus has-aria-invalid:border-destructive/70 has-aria-invalid:shadow-focus-destructive has-data-[slot=combobox-chip]:px-1 dark:has-aria-invalid:border-destructive/60 pointer-coarse:min-h-10",
+        "flex min-h-8 flex-wrap items-center gap-1 rounded-lg border bg-clip-padding px-2.5 py-1 text-sm transition-[color,background-color,border-color,box-shadow] duration-200 ease-[var(--ease-liquid)] focus-within:border-ring/65 focus-within:shadow-focus has-disabled:opacity-50 has-aria-invalid:border-destructive/70 has-aria-invalid:shadow-focus-destructive has-data-[slot=combobox-chip]:px-1 motion-reduce:transition-none dark:has-aria-invalid:border-destructive/60 pointer-coarse:min-h-10",
         resolvedGlass.className,
         className
       )}
@@ -289,7 +300,7 @@ function ComboboxChip({
       data-slot="combobox-chip"
       data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "flex h-[calc(--spacing(5.25))] w-fit items-center justify-center gap-1 rounded-sm px-1.5 text-xs font-medium whitespace-nowrap text-foreground has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pe-0.5",
+        "flex h-[calc(--spacing(5.25))] w-fit liquid-pop items-center justify-center gap-1 rounded-sm px-1.5 text-xs font-medium whitespace-nowrap text-foreground has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pe-0.5",
         resolvedGlass.className,
         className
       )}
@@ -300,10 +311,10 @@ function ComboboxChip({
         <ComboboxPrimitive.ChipRemove
           aria-label={messages.remove}
           render={<Button variant="ghost" size="icon-xs" />}
-          className="-ms-0.5 size-4.5 opacity-60 hover:opacity-100 pointer-coarse:size-5"
+          className="relative -ms-0.5 size-5 opacity-65 after:absolute after:-inset-2 hover:opacity-100 pointer-coarse:size-6"
           data-slot="combobox-chip-remove"
         >
-          <XIcon className="pointer-events-none size-3" />
+          <XIcon aria-hidden="true" className="pointer-events-none size-3" />
         </ComboboxPrimitive.ChipRemove>
       )}
     </ComboboxPrimitive.Chip>
@@ -317,7 +328,10 @@ function ComboboxChipsInput({
   return (
     <ComboboxPrimitive.Input
       data-slot="combobox-chip-input"
-      className={cn("min-w-16 flex-1 outline-none", className)}
+      className={cn(
+        "min-w-16 flex-1 bg-transparent outline-none placeholder:text-muted-foreground",
+        className
+      )}
       {...props}
     />
   )

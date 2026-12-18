@@ -21,7 +21,7 @@ function NativeSelect({
   const resolvedGlass = resolveLiquidGlass(glass, {
     surface: "input",
     solidClassName:
-      "border-input bg-transparent dark:bg-input/30 dark:hover:bg-input/50",
+      "border-input bg-transparent hover:border-foreground/25 disabled:bg-input/50 dark:bg-input/30 dark:hover:bg-input/50 dark:disabled:bg-input/80",
   })
 
   return (
@@ -38,7 +38,7 @@ function NativeSelect({
         data-size={size}
         data-glass={resolvedGlass.dataGlass}
         className={cn(
-          "h-8 w-full min-w-0 appearance-none rounded-lg border py-1 ps-2.5 pe-8 text-sm transition-[color,background-color,border-color,box-shadow] outline-none select-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:border-ring/65 focus-visible:shadow-focus disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 aria-invalid:border-destructive/70 aria-invalid:shadow-focus-destructive data-[size=lg]:h-9 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] data-[size=sm]:py-0.5 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/60 pointer-coarse:h-10 data-[size=lg]:pointer-coarse:h-11 data-[size=sm]:pointer-coarse:h-9",
+          "h-8 w-full min-w-0 appearance-none rounded-lg border py-1 ps-2.5 pe-8 text-sm transition-[color,background-color,border-color,box-shadow] duration-200 ease-[var(--ease-liquid)] outline-none select-none focus-visible:border-ring/65 focus-visible:shadow-focus disabled:pointer-events-none disabled:cursor-not-allowed aria-invalid:border-destructive/70 aria-invalid:shadow-focus-destructive data-[size=lg]:h-9 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] data-[size=sm]:py-0.5 motion-reduce:transition-none dark:aria-invalid:border-destructive/60 pointer-coarse:h-10 data-[size=lg]:pointer-coarse:h-11 data-[size=sm]:pointer-coarse:h-9",
           resolvedGlass.className,
           selectClassName
         )}

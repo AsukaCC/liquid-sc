@@ -10,14 +10,14 @@ import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
 import { CheckIcon, CopyIcon } from "lucide-react"
 
 const codeBlockVariants = cva(
-  "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-lg text-sm has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/50 data-[size=sm]:text-xs",
+  "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-lg text-sm transition-[border-color,box-shadow] duration-200 ease-[var(--ease-liquid)] has-[>[data-slot=code-block-content]:focus-visible]:shadow-focus data-[size=sm]:text-xs motion-reduce:transition-none",
   {
     variants: {
       variant: {
         default:
-          "border border-input text-foreground has-[>[data-slot=code-block-content]:focus-visible]:border-ring dark:bg-input/30",
+          "text-foreground has-[>[data-slot=code-block-content]:focus-visible]:border-ring/65",
         destructive:
-          "border border-destructive/30 text-destructive dark:border-destructive/40",
+          "text-destructive has-[>[data-slot=code-block-content]:focus-visible]:border-destructive/70",
       },
     },
     defaultVariants: {
@@ -36,7 +36,14 @@ function CodeBlock({
   VariantProps<typeof codeBlockVariants> &
   LiquidGlassProps & { size?: "default" | "sm" }) {
   const resolvedGlass = resolveLiquidGlass(glass, {
-    glassClassName: "rounded-xl border-transparent",
+    solidClassName:
+      variant === "destructive"
+        ? "border border-destructive/30 dark:border-destructive/40"
+        : "border border-input dark:bg-input/30",
+    glassClassName:
+      variant === "destructive"
+        ? "rounded-xl [--glass-edge:color-mix(in_oklch,var(--destructive)_35%,transparent)]"
+        : "rounded-xl",
   })
 
   return (
@@ -89,7 +96,7 @@ function CodeBlockActions({
     <div
       data-slot="code-block-actions"
       className={cn(
-        "-my-1 ms-auto -me-1.5 flex shrink-0 items-center gap-1 [[data-slot=code-block]>&]:absolute [[data-slot=code-block]>&]:end-2 [[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:z-10 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:opacity-0 [[data-slot=code-block]>&]:transition-opacity [[data-slot=code-block]>&]:group-focus-within/code-block:opacity-100 [[data-slot=code-block]>&]:group-hover/code-block:opacity-100 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:end-1.5 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:top-1.5 [[data-slot=code-block]>&]:pointer-coarse:opacity-100 [[data-slot=code-block]>&]:*:[button]:bg-background [[data-slot=code-block]>&]:*:[button]:ring-1 [[data-slot=code-block]>&]:*:[button]:ring-foreground/10",
+        "-my-1 ms-auto -me-1.5 flex shrink-0 items-center gap-1 [[data-slot=code-block]>&]:absolute [[data-slot=code-block]>&]:end-2 [[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:z-10 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:opacity-0 [[data-slot=code-block]>&]:transition-opacity [[data-slot=code-block]>&]:duration-150 [[data-slot=code-block]>&]:ease-[var(--ease-liquid)] [[data-slot=code-block]>&]:group-focus-within/code-block:opacity-100 [[data-slot=code-block]>&]:group-hover/code-block:opacity-100 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:end-1.5 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:top-1.5 [[data-slot=code-block]>&]:has-[[data-copied]]:opacity-100 [[data-slot=code-block]>&]:motion-reduce:transition-none [[data-slot=code-block]>&]:pointer-coarse:opacity-100 [[data-slot=code-block]>&]:*:[button]:bg-background [[data-slot=code-block]>&]:*:[button]:ring-1 [[data-slot=code-block]>&]:*:[button]:ring-foreground/10 group-data-[glass]/code-block:[[data-slot=code-block]>&]:*:[button]:bg-(--glass-nested-control-fill)",
         className
       )}
       {...props}
@@ -118,29 +125,36 @@ function CodeBlockCopyButton({
   }, [copied])
 
   return (
-    <>
-      <Button
-        data-slot="code-block-copy-button"
-        data-copied={copied || undefined}
-        variant={variant}
-        size={size}
-        aria-label={copied ? messages.copied : messages.copy}
-        className={cn(className)}
-        onClick={(event) => {
-          onClick?.(event)
-          navigator.clipboard
-            ?.writeText(value)
-            .then(() => setCopied(true))
-            .catch(() => {})
-        }}
-        {...props}
-      >
-        {copied ? <CheckIcon /> : <CopyIcon />}
-      </Button>
+    <Button
+      data-slot="code-block-copy-button"
+      data-copied={copied || undefined}
+      variant={variant}
+      size={size}
+      aria-label={copied ? messages.copied : messages.copy}
+      className={cn("relative after:absolute after:-inset-1.5", className)}
+      onClick={(event) => {
+        onClick?.(event)
+        if (event.defaultPrevented) return
+        navigator.clipboard
+          ?.writeText(value)
+          .then(() => setCopied(true))
+          .catch(() => {})
+      }}
+      {...props}
+    >
+      {copied ? (
+        <CheckIcon
+          key="copied"
+          aria-hidden="true"
+          className="liquid-pop text-success"
+        />
+      ) : (
+        <CopyIcon key="copy" aria-hidden="true" />
+      )}
       <span aria-live="polite" className="sr-only">
         {copied ? messages.copied : ""}
       </span>
-    </>
+    </Button>
   )
 }
 
@@ -196,7 +210,8 @@ const codeBlockLineVariants = cva(
         default: "",
         added:
           "bg-success/10 after:text-success after:content-['+'] dark:bg-success/15",
-        removed: "bg-destructive/10 after:text-destructive after:content-['−']",
+        removed:
+          "bg-destructive/10 after:text-destructive after:content-['−'] dark:bg-destructive/15",
         highlighted: "bg-muted",
       },
     },

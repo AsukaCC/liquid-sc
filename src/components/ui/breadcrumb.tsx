@@ -33,7 +33,7 @@ function BreadcrumbList({
 }: React.ComponentProps<"ol"> & LiquidGlassProps) {
   const resolvedGlass = resolveLiquidGlass(glass, {
     surface: "bar",
-    glassClassName: "w-fit rounded-full border border-transparent px-3 py-1",
+    glassClassName: "w-fit rounded-full px-3 py-1",
   })
 
   return (
@@ -70,7 +70,7 @@ function BreadcrumbLink({
     props: mergeProps<"a">(
       {
         className: cn(
-          "rounded-xs transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/25",
+          "rounded-sm transition-[color,box-shadow,opacity] duration-150 ease-[var(--ease-liquid)] outline-none hover:text-foreground focus-visible:shadow-focus active:opacity-75 motion-reduce:transition-none",
           className
         ),
       },

@@ -25,6 +25,7 @@ import {
   SelectValue,
 } from "@/components/ui/select.tsx"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx"
+import { useScrolled } from "@/hooks/use-scrolled.ts"
 import { appPath, isAppPathname, withBase } from "@/docs/base.ts"
 import { localizedComponentName } from "@/docs/component-names.ts"
 import {
@@ -36,7 +37,12 @@ import {
   type ComponentCategory,
 } from "@/docs/glass-meta.ts"
 import { LiquidGlassPlayground } from "@/docs/glass-playground.tsx"
-import { isLocale, localeOptions, LocaleProvider, useLocale } from "@/docs/locale.tsx"
+import {
+  isLocale,
+  localeOptions,
+  LocaleProvider,
+  useLocale,
+} from "@/docs/locale.tsx"
 import { useLocalizedPortals } from "@/docs/localize-code.ts"
 import { loadDoc, Mdx, rewriteHref } from "@/docs/mdx.tsx"
 import { componentImport, hasComponentSource } from "@/docs/preview.tsx"
@@ -79,27 +85,66 @@ function BrandLogo({ className }: { className?: string }) {
       viewBox="0 0 64 64"
       fill="none"
       aria-hidden="true"
-      className={cn("size-6 shrink-0 drop-shadow-[0_1px_2px_oklch(0_0_0/0.18)]", className)}
+      className={cn(
+        "size-6 shrink-0 drop-shadow-[0_1px_2px_oklch(0_0_0/0.18)]",
+        className
+      )}
     >
       <defs>
-        <linearGradient id={bgId} x1="10" y1="4" x2="54" y2="60" gradientUnits="userSpaceOnUse">
+        <linearGradient
+          id={bgId}
+          x1="10"
+          y1="4"
+          x2="54"
+          y2="60"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop offset="0%" stopColor="#389BFF" />
           <stop offset="52%" stopColor="#0068EE" />
           <stop offset="100%" stopColor="#004FC4" />
         </linearGradient>
-        <linearGradient id={sheenId} x1="32" y1="2" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+        <linearGradient
+          id={sheenId}
+          x1="32"
+          y1="2"
+          x2="32"
+          y2="34"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.42" />
           <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
         </linearGradient>
-        <linearGradient id={rimId} x1="32" y1="1" x2="32" y2="63" gradientUnits="userSpaceOnUse">
+        <linearGradient
+          id={rimId}
+          x1="32"
+          y1="1"
+          x2="32"
+          y2="63"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.6" />
           <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.14" />
           <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.28" />
         </linearGradient>
       </defs>
       <rect x="2" y="2" width="60" height="60" rx="15" fill={`url(#${bgId})`} />
-      <rect x="3" y="3" width="58" height="30" rx="14" fill={`url(#${sheenId})`} />
-      <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke={`url(#${rimId})`} strokeWidth="1.5" />
+      <rect
+        x="3"
+        y="3"
+        width="58"
+        height="30"
+        rx="14"
+        fill={`url(#${sheenId})`}
+      />
+      <rect
+        x="2.75"
+        y="2.75"
+        width="58.5"
+        height="58.5"
+        rx="14.25"
+        stroke={`url(#${rimId})`}
+        strokeWidth="1.5"
+      />
       <path
         d="M22 17.5C22 15.8431 23.3431 14.5 25 14.5H28C29.6569 14.5 31 15.8431 31 17.5V39.5C31 40.3284 31.6716 41 32.5 41H42.5C44.1569 41 45.5 42.3431 45.5 44V46C45.5 47.6569 44.1569 49 42.5 49H25C23.3431 49 22 47.6569 22 46V17.5Z"
         fill="#FFFFFF"
@@ -182,13 +227,18 @@ function DocsFrame() {
     }
   }, [open])
 
+  const scrolled = useScrolled(4)
+
   return (
     <div className="min-h-dvh bg-background text-foreground">
-      <header className="sticky top-0 z-40 border-b glass-bar glass-bar-edge pt-[env(safe-area-inset-top)]">
+      <header
+        data-scrolled={scrolled ? "true" : "false"}
+        className="glass-bar-edge sticky top-0 z-40 border-b glass-bar pt-[env(safe-area-inset-top)]"
+      >
         <div className="flex h-14 items-center gap-2 px-3 sm:gap-2.5 sm:px-4">
           <button
             type="button"
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background/75 liquid-press outline-none hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
+            className="inline-flex size-9 shrink-0 liquid-press items-center justify-center rounded-lg border bg-background/75 outline-none hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:hidden"
             aria-label={open ? t("Close menu") : t("Open menu")}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
@@ -202,7 +252,7 @@ function DocsFrame() {
 
           <a
             href={withBase("/docs")}
-            className="inline-flex min-w-0 shrink-0 items-center gap-2 rounded-lg font-semibold tracking-tight liquid-press outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="inline-flex min-w-0 shrink-0 liquid-press items-center gap-2 rounded-lg font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <BrandLogo className="size-6.5" />
             <span className="hidden min-[360px]:inline">liquid-sc</span>
@@ -226,7 +276,7 @@ function DocsFrame() {
                   key={item.href}
                   href={withBase(item.href)}
                   className={cn(
-                    "rounded-lg px-2.5 py-1 liquid-press outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "liquid-press rounded-lg px-2.5 py-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                     active
                       ? "bg-muted font-medium text-foreground"
                       : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
@@ -246,7 +296,7 @@ function DocsFrame() {
                   href={link.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-lg px-2 py-1 text-muted-foreground liquid-press outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="liquid-press rounded-lg px-2 py-1 text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
                   {link.label}
                 </a>
@@ -262,7 +312,7 @@ function DocsFrame() {
             >
               <SelectTrigger
                 aria-label={t("Language")}
-                className="min-w-0 max-w-[9.5rem] gap-1.5 rounded-lg border-border bg-background/80 py-0 pe-2 ps-2.5 text-xs font-medium text-foreground liquid-press hover:bg-muted data-[size=default]:h-9 sm:max-w-none sm:data-[size=default]:h-8 dark:bg-background/80 dark:hover:bg-muted/70 [&_svg]:size-3.5"
+                className="max-w-[9.5rem] min-w-0 liquid-press gap-1.5 rounded-lg border-border bg-background/80 py-0 ps-2.5 pe-2 text-xs font-medium text-foreground hover:bg-muted data-[size=default]:h-9 sm:max-w-none sm:data-[size=default]:h-8 dark:bg-background/80 dark:hover:bg-muted/70 [&_svg]:size-3.5"
               >
                 <GlobeIcon className="size-3.5 shrink-0 text-muted-foreground" />
                 <SelectValue className="truncate" />
@@ -289,7 +339,7 @@ function DocsFrame() {
 
             <button
               type="button"
-              className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border bg-background/80 liquid-press outline-none hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:size-8"
+              className="inline-flex size-9 shrink-0 liquid-press items-center justify-center rounded-lg border bg-background/80 outline-none hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:size-8"
               aria-label={t("Toggle theme")}
               title={`${t("Toggle theme")} (D)`}
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -310,10 +360,7 @@ function DocsFrame() {
           <Page path={path} />
         </div>
       </div>
-      <Toaster
-        dir={dir}
-        theme={theme === "system" ? "system" : theme}
-      />
+      <Toaster dir={dir} theme={theme === "system" ? "system" : theme} />
     </div>
   )
 }
@@ -383,15 +430,17 @@ function Sidebar({
         onClick={onClose}
         className={cn(
           "fixed inset-0 z-40 bg-(--overlay-scrim) backdrop-blur-xs transition-opacity duration-250 ease-[var(--ease-apple)] md:hidden",
-          open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+          open
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0"
         )}
       />
       <aside
         className={cn(
-          "fixed inset-y-0 start-0 z-50 flex h-dvh w-[min(86vw,20rem)] flex-col overflow-hidden border-e max-md:glass max-md:glass-thick pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] transition-transform duration-300 ease-[var(--ease-apple)] md:sticky md:top-14 md:z-auto md:h-[calc(100svh-3.5rem)] md:w-auto md:translate-x-0 md:bg-sidebar/75 md:pt-0 md:pb-0",
+          "fixed inset-y-0 start-0 z-50 flex h-dvh w-[min(86vw,20rem)] flex-col overflow-hidden border-e pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] transition-transform duration-300 ease-[var(--ease-apple)] max-md:glass max-md:glass-thick md:sticky md:top-14 md:z-auto md:h-[calc(100svh-3.5rem)] md:w-auto md:translate-x-0 md:bg-sidebar/75 md:pt-0 md:pb-0",
           open
             ? "translate-x-0"
-            : "pointer-events-none -translate-x-full rtl:translate-x-full md:pointer-events-auto md:translate-x-0 md:rtl:translate-x-0"
+            : "pointer-events-none -translate-x-full md:pointer-events-auto md:translate-x-0 rtl:translate-x-full md:rtl:translate-x-0"
         )}
       >
         <div className="flex items-center justify-between gap-2 border-b px-4 py-3 md:hidden">
@@ -409,7 +458,7 @@ function Sidebar({
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-md border bg-background/70 px-2 py-1 text-xs font-medium text-muted-foreground liquid-press hover:text-foreground"
+                className="liquid-press rounded-md border bg-background/70 px-2 py-1 text-xs font-medium text-muted-foreground hover:text-foreground"
               >
                 {link.label}
               </a>
@@ -418,7 +467,7 @@ function Sidebar({
               type="button"
               onClick={onClose}
               aria-label={t("Close menu")}
-              className="inline-flex size-8 items-center justify-center rounded-lg border bg-background/70 liquid-press hover:bg-muted"
+              className="inline-flex size-8 liquid-press items-center justify-center rounded-lg border bg-background/70 hover:bg-muted"
             >
               <XIcon className="size-4" />
             </button>
@@ -434,14 +483,14 @@ function Sidebar({
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t("Press / to search")}
               aria-label={t("Search components")}
-              className="h-9 w-full rounded-lg border bg-muted/40 pe-8 ps-8 text-base outline-none transition-all duration-200 focus:border-ring/65 focus:bg-background focus:shadow-focus md:h-8 md:text-sm"
+              className="h-9 w-full rounded-lg border bg-muted/40 ps-8 pe-8 text-base transition-all duration-200 outline-none focus:border-ring/65 focus:bg-background focus:shadow-focus md:h-8 md:text-sm"
             />
             {query ? (
               <button
                 type="button"
                 aria-label={t("Clear search")}
                 onClick={() => setQuery("")}
-                className="absolute end-2 text-muted-foreground liquid-press hover:text-foreground"
+                className="absolute end-2 liquid-press text-muted-foreground hover:text-foreground"
               >
                 <XIcon className="size-3.5" />
               </button>
@@ -449,7 +498,7 @@ function Sidebar({
           </div>
         </div>
 
-        <nav className="flex flex-1 flex-col gap-6 overflow-y-auto overscroll-contain scrollbar-thin px-4 py-5 text-sm">
+        <nav className="flex scrollbar-thin flex-1 flex-col gap-6 overflow-y-auto overscroll-contain px-4 py-5 text-sm">
           {!filtered ? (
             <section className="flex flex-col gap-0.5">
               <p className="px-2 pb-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
@@ -470,7 +519,7 @@ function Sidebar({
 
           {filtered ? (
             <section className="flex flex-col gap-0.5">
-              <p className="px-2 pb-1.5 text-xs font-semibold tracking-wide text-muted-foreground tabular-nums uppercase">
+              <p className="px-2 pb-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase tabular-nums">
                 {t("Components")} ({filtered.length})
               </p>
               {filtered.length === 0 ? (
@@ -539,7 +588,7 @@ function NavLink({
       href={withBase(href)}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 liquid-press outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:px-2 md:py-1.5",
+        "flex liquid-press items-center justify-between gap-2 rounded-lg px-2.5 py-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:px-2 md:py-1.5",
         active
           ? "bg-primary/12 font-medium text-link"
           : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
@@ -579,7 +628,8 @@ function Page({ path }: { path: string }) {
       />
     )
   }
-  if (path === "/docs/rtl") return <DocFile file="content/rtl.mdx" path={path} />
+  if (path === "/docs/rtl")
+    return <DocFile file="content/rtl.mdx" path={path} />
   if (path === "/docs/components") return <Catalog />
   if (path.startsWith("/docs/components/")) {
     const slug = path.slice("/docs/components/".length)
@@ -660,13 +710,14 @@ function DocFile({
 
   if (!doc) return <Missing />
 
-  const importCode = slug && hasComponentSource(slug) ? componentImport(slug) : ""
+  const importCode =
+    slug && hasComponentSource(slug) ? componentImport(slug) : ""
 
   return (
     <div className="min-w-0 xl:grid xl:grid-cols-[minmax(0,1fr)_14.5rem]">
       <article
         key={path}
-        className="mx-auto flex w-full min-w-0 max-w-5xl flex-col gap-5 px-3.5 py-5 pb-[calc(2rem+env(safe-area-inset-bottom))] liquid-enter sm:gap-6 sm:px-6 sm:py-7 md:px-8 md:py-8"
+        className="mx-auto flex w-full max-w-5xl min-w-0 liquid-enter flex-col gap-5 px-3.5 py-5 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:gap-6 sm:px-6 sm:py-7 md:px-8 md:py-8"
       >
         <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
           <a
@@ -713,7 +764,7 @@ function DocFile({
                 <a
                   href="#liquid-glass-prop"
                   className={cn(
-                    "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium liquid-press outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:h-7 sm:px-2.5",
+                    "inline-flex h-8 liquid-press items-center gap-1.5 rounded-full border px-3 text-xs font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:h-7 sm:px-2.5",
                     glassMeta.defaultGlass
                       ? "border-primary/30 bg-primary/10 text-link hover:bg-primary/15"
                       : "bg-muted/60 text-foreground hover:bg-muted"
@@ -737,12 +788,12 @@ function DocFile({
                       window.setTimeout(() => setCopiedImport(false), 1500)
                     })
                   }}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full border bg-background px-3 text-xs font-medium text-muted-foreground liquid-press outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:h-7 sm:px-2.5"
+                  className="inline-flex h-8 liquid-press items-center gap-1.5 rounded-full border bg-background px-3 text-xs font-medium text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:h-7 sm:px-2.5"
                 >
                   {copiedImport ? (
                     <CheckIcon
                       key="ok"
-                      className="size-3 text-link liquid-pop"
+                      className="size-3 liquid-pop text-link"
                     />
                   ) : (
                     <CopyIcon className="size-3" />
@@ -757,7 +808,8 @@ function DocFile({
                   const prompt = buildComponentAiPrompt(
                     slug,
                     title,
-                    importCode || `import { ${title.replace(/\s+/g, "")} } from "@asukacc/liquid-sc/${slug}"`,
+                    importCode ||
+                      `import { ${title.replace(/\s+/g, "")} } from "@asukacc/liquid-sc/${slug}"`,
                     locale
                   )
                   void navigator.clipboard.writeText(prompt).then(() => {
@@ -765,13 +817,10 @@ function DocFile({
                     window.setTimeout(() => setCopiedPrompt(false), 1800)
                   })
                 }}
-                className="inline-flex h-8 items-center gap-1.5 rounded-full border bg-background px-3 text-xs font-medium text-muted-foreground liquid-press outline-none hover:border-primary/40 hover:bg-primary/5 hover:text-link focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:h-7 sm:px-2.5"
+                className="inline-flex h-8 liquid-press items-center gap-1.5 rounded-full border bg-background px-3 text-xs font-medium text-muted-foreground outline-none hover:border-primary/40 hover:bg-primary/5 hover:text-link focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:h-7 sm:px-2.5"
               >
                 {copiedPrompt ? (
-                  <CheckIcon
-                    key="ok"
-                    className="size-3 text-link liquid-pop"
-                  />
+                  <CheckIcon key="ok" className="size-3 liquid-pop text-link" />
                 ) : (
                   <BotIcon className="size-3" />
                 )}
@@ -794,10 +843,10 @@ function DocFile({
             {neighbors.prev ? (
               <a
                 href={withBase(neighbors.prev.href)}
-                className="group flex flex-col gap-1 rounded-xl border bg-card/80 p-4 liquid-hover-lift outline-none hover:border-primary/35 hover:bg-muted/40 hover:shadow-xs focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:shadow-[inset_0_1px_0_0_oklch(1_0_0/0.05)]"
+                className="group flex liquid-hover-lift flex-col gap-1 rounded-xl border bg-card/80 p-4 outline-none hover:border-primary/35 hover:bg-muted/40 hover:shadow-xs focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:shadow-[inset_0_1px_0_0_oklch(1_0_0/0.05)]"
               >
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                  <ChevronLeftIcon className="size-3.5 transition-transform duration-200 ease-[var(--ease-liquid)] rtl:rotate-180 motion-safe:group-hover:-translate-x-0.5 motion-safe:rtl:group-hover:translate-x-0.5" />
+                  <ChevronLeftIcon className="size-3.5 transition-transform duration-200 ease-[var(--ease-liquid)] motion-safe:group-hover:-translate-x-0.5 rtl:rotate-180 motion-safe:rtl:group-hover:translate-x-0.5" />
                   {t("Previous page")}
                 </span>
                 <span className="font-medium transition-colors group-hover:text-link">
@@ -815,11 +864,11 @@ function DocFile({
             {neighbors.next ? (
               <a
                 href={withBase(neighbors.next.href)}
-                className="group flex flex-col items-end gap-1 rounded-xl border bg-card/80 p-4 text-end liquid-hover-lift outline-none hover:border-primary/35 hover:bg-muted/40 hover:shadow-xs focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:shadow-[inset_0_1px_0_0_oklch(1_0_0/0.05)]"
+                className="group flex liquid-hover-lift flex-col items-end gap-1 rounded-xl border bg-card/80 p-4 text-end outline-none hover:border-primary/35 hover:bg-muted/40 hover:shadow-xs focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:shadow-[inset_0_1px_0_0_oklch(1_0_0/0.05)]"
               >
                 <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                   {t("Next page")}
-                  <ChevronRightIcon className="size-3.5 transition-transform duration-200 ease-[var(--ease-liquid)] rtl:rotate-180 motion-safe:group-hover:translate-x-0.5 motion-safe:rtl:group-hover:-translate-x-0.5" />
+                  <ChevronRightIcon className="size-3.5 transition-transform duration-200 ease-[var(--ease-liquid)] motion-safe:group-hover:translate-x-0.5 rtl:rotate-180 motion-safe:rtl:group-hover:-translate-x-0.5" />
                 </span>
                 <span className="font-medium transition-colors group-hover:text-link">
                   {neighbors.next.label}
@@ -835,7 +884,7 @@ function DocFile({
         ) : null}
       </article>
 
-      <aside className="sticky top-18 hidden h-fit max-h-[calc(100svh-5rem)] overflow-y-auto scrollbar-thin px-4 py-8 xl:block">
+      <aside className="sticky top-18 hidden scrollbar-thin h-fit max-h-[calc(100svh-5rem)] overflow-y-auto px-4 py-8 xl:block">
         <p className="mb-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
           {t("On This Page")}
         </p>
@@ -885,7 +934,7 @@ function Catalog() {
   }, [category, glassFilter, locale, query, t])
 
   return (
-    <article className="mx-auto flex w-full min-w-0 max-w-5xl flex-col gap-5 px-3.5 py-5 pb-[calc(2rem+env(safe-area-inset-bottom))] liquid-enter sm:gap-6 sm:px-6 sm:py-7 md:px-8 md:py-8">
+    <article className="mx-auto flex w-full max-w-5xl min-w-0 liquid-enter flex-col gap-5 px-3.5 py-5 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:gap-6 sm:px-6 sm:py-7 md:px-8 md:py-8">
       <header className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
           {t("Components")}
@@ -904,14 +953,14 @@ function Catalog() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t("Search components")}
-            className="h-10 w-full rounded-xl border bg-background pe-9 ps-9 text-base outline-none transition-all duration-200 focus:border-ring focus:ring-2 focus:ring-ring/30 sm:h-9 sm:text-sm"
+            className="h-10 w-full rounded-xl border bg-background ps-9 pe-9 text-base transition-all duration-200 outline-none focus:border-ring focus:ring-2 focus:ring-ring/30 sm:h-9 sm:text-sm"
           />
           {query ? (
             <button
               type="button"
               aria-label={t("Clear search")}
               onClick={() => setQuery("")}
-              className="absolute end-2.5 text-muted-foreground liquid-press hover:text-foreground"
+              className="absolute end-2.5 liquid-press text-muted-foreground hover:text-foreground"
             >
               <XIcon className="size-4" />
             </button>
@@ -919,14 +968,14 @@ function Catalog() {
         </div>
 
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-          <div className="flex max-w-full gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
+          <div className="no-scrollbar flex max-w-full gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {(["all", ...CATEGORY_ORDER] as const).map((item) => (
               <button
                 key={item}
                 type="button"
                 onClick={() => setCategory(item)}
                 className={cn(
-                  "shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-medium whitespace-nowrap liquid-press outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:py-1",
+                  "shrink-0 liquid-press rounded-lg px-2.5 py-1.5 text-xs font-medium whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:py-1",
                   category === item
                     ? "bg-primary text-primary-foreground shadow-2xs"
                     : "bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -974,7 +1023,7 @@ function Catalog() {
               <a
                 key={item.slug}
                 href={rewriteHref(`/docs/components/${item.slug}`)}
-                className="group flex flex-col justify-between gap-2 rounded-2xl border bg-card p-3.5 liquid-hover-lift outline-none hover:border-primary/35 hover:shadow-sm focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:p-4 dark:shadow-[inset_0_1px_0_0_oklch(1_0_0/0.06)]"
+                className="group flex liquid-hover-lift flex-col justify-between gap-2 rounded-2xl border bg-card p-3.5 outline-none hover:border-primary/35 hover:shadow-sm focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:p-4 dark:shadow-[inset_0_1px_0_0_oklch(1_0_0/0.06)]"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">

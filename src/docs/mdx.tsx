@@ -63,14 +63,17 @@ function BlockView({
         )
       }
       return (
-        <h4 id={block.id} className="scroll-mt-24 text-base font-semibold sm:text-lg">
+        <h4
+          id={block.id}
+          className="scroll-mt-24 text-base font-semibold sm:text-lg"
+        >
           {renderInline(t(block.text))}
         </h4>
       )
     }
     case "paragraph":
       return (
-        <p className="break-words leading-7">{renderInline(t(block.text))}</p>
+        <p className="leading-7 break-words">{renderInline(t(block.text))}</p>
       )
     case "list": {
       const ListTag = block.ordered ? "ol" : "ul"
@@ -90,7 +93,7 @@ function BlockView({
     }
     case "quote":
       return (
-        <blockquote className="rounded-e-xl border-s-2 border-link/45 bg-muted/35 py-2.5 pe-4 ps-4 text-muted-foreground break-words">
+        <blockquote className="rounded-e-xl border-s-2 border-link/45 bg-muted/35 py-2.5 ps-4 pe-4 break-words text-muted-foreground">
           {renderInline(t(block.text))}
         </blockquote>
       )
@@ -104,7 +107,7 @@ function BlockView({
       )
     case "table":
       return (
-        <div className="overflow-x-auto overscroll-x-contain scrollbar-thin rounded-xl border bg-card/50">
+        <div className="scrollbar-thin overflow-x-auto overscroll-x-contain rounded-xl border bg-card/50">
           <table className="w-full text-start text-xs sm:text-sm">
             <thead className="border-b bg-muted/45">
               <tr>
@@ -124,7 +127,7 @@ function BlockView({
               {block.rows.map((row) => (
                 <tr
                   key={row.join("|")}
-                  className="border-b transition-colors hover:bg-muted/30 last:border-0"
+                  className="border-b transition-colors last:border-0 hover:bg-muted/30"
                 >
                   {row.map((cell, cellIndex) => (
                     <td
@@ -224,7 +227,7 @@ function InstallBlock({ name }: { name: string }) {
           <summary className="cursor-pointer px-4 py-2.5 text-sm font-medium transition-colors outline-none select-none hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset">
             {t("View component source")}
           </summary>
-          <div className="border-t p-2.5 liquid-enter sm:p-3">
+          <div className="liquid-enter border-t p-2.5 sm:p-3">
             <ComponentSource name={name} />
           </div>
         </details>

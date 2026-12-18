@@ -1,0 +1,349 @@
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC", "Hiragino Sans", 'Geist Variable', system-ui, sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-info: var(--info);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-link: var(--link);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+    --shadow-focus: var(--focus-ring-glow);
+    --shadow-focus-destructive: var(--focus-ring-glow-destructive);
+}
+
+:root {
+    color-scheme: light;
+    --background: oklch(0.985 0.002 260);
+    --foreground: oklch(0.2 0.005 260);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.2 0.005 260);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.2 0.005 260);
+    --primary: oklch(0.545 0.22 257.4);
+    --primary-hover: color-mix(in srgb, var(--primary) 88%, var(--foreground));
+    --primary-pressed: color-mix(in srgb, var(--primary) 79%, var(--foreground));
+    --primary-foreground: oklch(1 0 0);
+    --link: oklch(0.545 0.22 257.4);
+    --secondary: oklch(0.938 0.004 260);
+    --secondary-foreground: oklch(0.2 0.005 260);
+    --muted: oklch(0.938 0.004 260);
+    --muted-foreground: oklch(0.495 0.01 260);
+    --accent: oklch(0.938 0.004 260);
+    --accent-foreground: oklch(0.2 0.005 260);
+    --destructive: oklch(0.525 0.218 25);
+    --success: oklch(0.48 0.165 148);
+    --warning: oklch(0.535 0.16 62);
+    --info: oklch(0.51 0.2 252);
+    --border: oklch(0.905 0.004 260);
+    --input: oklch(0.875 0.005 260);
+    --ring: oklch(0.545 0.22 257.4);
+    --focus-ring-glow:
+        0 0 0 1px color-mix(in oklch, var(--ring) 18%, transparent),
+        0 0 10px 1px color-mix(in oklch, var(--ring) 26%, transparent);
+    --focus-ring-glow-destructive:
+        0 0 0 1px color-mix(in oklch, var(--destructive) 18%, transparent),
+        0 0 10px 1px color-mix(in oklch, var(--destructive) 22%, transparent);
+
+    /* Apple Liquid Glass tokens (Light) */
+    --glass-fill: oklch(0.992 0.003 260 / 66%);
+    --glass-fill-clear: oklch(1 0 0 / 42%);
+    --glass-fill-strong: oklch(0.995 0.002 260 / 82%);
+    --glass-control-fill: oklch(1 0 0 / 60%);
+    --glass-control-hover-fill: oklch(1 0 0 / 78%);
+    --glass-nested-control-fill: oklch(1 0 0 / 54%);
+    --glass-nested-control-hover-fill: oklch(1 0 0 / 76%);
+    --glass-menu-hover: oklch(0.2 0.015 260 / 6.5%);
+    --glass-input-fill: oklch(1 0 0 / 54%);
+    --glass-nested-input-fill: oklch(1 0 0 / 48%);
+    --glass-edge: oklch(0.2 0.015 260 / 12%);
+    --glass-highlight: oklch(1 0 0 / 68%);
+    --glass-rim-side: oklch(1 0 0 / 58%);
+    --glass-rim-bottom: oklch(1 0 0 / 44%);
+    --glass-top-glow: oklch(1 0 0 / 56%);
+    --glass-bottom-glow: oklch(0.72 0.06 255 / 12%);
+    --glass-specular-top: oklch(1 0 0 / 46%);
+    --glass-specular-mid: oklch(1 0 0 / 12%);
+    --glass-specular-bottom: oklch(0.78 0.04 255 / 10%);
+    --glass-sheen: oklch(1 0 0 / 18%);
+    --glass-sheen-edge: oklch(1 0 0 / 24%);
+    --glass-shadow:
+        0 18px 42px -14px oklch(0.2 0.025 260 / 22%),
+        0 6px 16px -6px oklch(0.2 0.02 260 / 10%),
+        0 1px 2px oklch(0.2 0.015 260 / 6%);
+    --glass-control-shadow:
+        0 4px 14px -4px oklch(0.2 0.02 260 / 12%),
+        0 1px 2px oklch(0.2 0.015 260 / 6%);
+    --glass-control-hover-shadow:
+        0 8px 22px -6px oklch(0.2 0.025 260 / 16%),
+        0 2px 6px -2px oklch(0.2 0.02 260 / 8%);
+    --glass-input-inset: oklch(0.2 0.015 260 / 6%);
+    --glass-tab-pill-fill: oklch(1 0 0 / 86%);
+    --glass-tab-pill-ring: oklch(1 0 0 / 80%);
+    --glass-tab-pill-shadow:
+        0 4px 14px -4px oklch(0.2 0.025 260 / 20%),
+        0 1px 2px oklch(0.2 0.02 260 / 8%);
+    --overlay-scrim: oklch(0.18 0.012 260 / 24%);
+    --scrollbar-track: transparent;
+    --scrollbar-thumb: oklch(0.45 0.008 260 / 26%);
+    --scrollbar-thumb-hover: oklch(0.38 0.01 260 / 46%);
+    --scrollbar-thumb-active: oklch(0.32 0.012 260 / 62%);
+    --glass-blur: 24px;
+    --glass-blur-clear: 14px;
+    --glass-blur-thick: 36px;
+    --glass-saturate: 150%;
+    --glass-saturate-clear: 165%;
+    --glass-brightness: 1.03;
+    --glass-contrast: 1.02;
+
+    /* Apple iOS 26 Liquid Motion timing & optical ripple tokens */
+    --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-liquid-spring: cubic-bezier(0.22, 1.06, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+    --duration-fast: 150ms;
+    --duration-normal: 240ms;
+    --duration-slow: 360ms;
+    --liquid-lens: oklch(1 0 0 / 11%);
+    --liquid-lens-tint: oklch(0.545 0.18 257.4 / 12%);
+    --liquid-ripple-core: oklch(1 0 0 / 15%);
+    --liquid-ripple-ring: oklch(0.62 0.15 255 / 18%);
+
+    --chart-1: oklch(0.545 0.22 257.4);
+    --chart-2: oklch(0.60 0.16 195);
+    --chart-3: oklch(0.54 0.2 285);
+    --chart-4: oklch(0.62 0.17 155);
+    --chart-5: oklch(0.66 0.18 55);
+    --radius: 0.75rem;
+    --sidebar: oklch(0.975 0.003 260);
+    --sidebar-foreground: oklch(0.2 0.005 260);
+    --sidebar-primary: oklch(0.545 0.22 257.4);
+    --sidebar-primary-foreground: oklch(1 0 0);
+    --sidebar-accent: oklch(0.925 0.005 260);
+    --sidebar-accent-foreground: oklch(0.2 0.005 260);
+    --sidebar-border: oklch(0.905 0.004 260);
+    --sidebar-ring: oklch(0.545 0.22 257.4);
+}
+
+.dark {
+    color-scheme: dark;
+    --background: oklch(0.14 0.003 260);
+    --foreground: oklch(0.97 0.002 260);
+    --card: oklch(0.2 0.004 260);
+    --card-foreground: oklch(0.97 0.002 260);
+    --popover: oklch(0.23 0.005 260);
+    --popover-foreground: oklch(0.97 0.002 260);
+    --primary: oklch(0.568 0.205 255);
+    --primary-hover: color-mix(in srgb, var(--primary) 88%, var(--background));
+    --primary-pressed: color-mix(in srgb, var(--primary) 79%, var(--background));
+    --primary-foreground: oklch(1 0 0);
+    --link: oklch(0.71 0.175 252);
+    --secondary: oklch(0.265 0.005 260);
+    --secondary-foreground: oklch(0.97 0.002 260);
+    --muted: oklch(0.265 0.005 260);
+    --muted-foreground: oklch(0.72 0.008 260);
+    --accent: oklch(0.265 0.005 260);
+    --accent-foreground: oklch(0.97 0.002 260);
+    --destructive: oklch(0.69 0.2 23);
+    --success: oklch(0.7 0.165 150);
+    --warning: oklch(0.78 0.155 74);
+    --info: oklch(0.71 0.175 252);
+    --border: oklch(1 0 0 / 12%);
+    --input: oklch(1 0 0 / 18%);
+    --ring: oklch(0.67 0.19 254);
+    --focus-ring-glow:
+        0 0 0 1px color-mix(in oklch, var(--ring) 24%, transparent),
+        0 0 12px 1px color-mix(in oklch, var(--ring) 32%, transparent);
+    --focus-ring-glow-destructive:
+        0 0 0 1px color-mix(in oklch, var(--destructive) 24%, transparent),
+        0 0 12px 1px color-mix(in oklch, var(--destructive) 30%, transparent);
+
+    /* Apple Liquid Glass tokens (Dark) */
+    --glass-fill: oklch(0.235 0.008 260 / 62%);
+    --glass-fill-clear: oklch(0.275 0.01 260 / 40%);
+    --glass-fill-strong: oklch(0.215 0.006 260 / 80%);
+    --glass-control-fill: oklch(1 0 0 / 11%);
+    --glass-control-hover-fill: oklch(1 0 0 / 17%);
+    --glass-nested-control-fill: oklch(1 0 0 / 10%);
+    --glass-nested-control-hover-fill: oklch(1 0 0 / 17%);
+    --glass-menu-hover: oklch(1 0 0 / 12%);
+    --glass-input-fill: oklch(1 0 0 / 9%);
+    --glass-nested-input-fill: oklch(0 0 0 / 24%);
+    --glass-edge: oklch(1 0 0 / 16%);
+    --glass-highlight: oklch(1 0 0 / 28%);
+    --glass-rim-side: oklch(1 0 0 / 13%);
+    --glass-rim-bottom: oklch(1 0 0 / 9%);
+    --glass-top-glow: oklch(1 0 0 / 12%);
+    --glass-bottom-glow: oklch(0.7 0.08 255 / 10%);
+    --glass-specular-top: oklch(1 0 0 / 14%);
+    --glass-specular-mid: oklch(1 0 0 / 4%);
+    --glass-specular-bottom: oklch(0.72 0.06 255 / 8%);
+    --glass-sheen: oklch(1 0 0 / 18%);
+    --glass-sheen-edge: oklch(1 0 0 / 10%);
+    --glass-shadow:
+        0 20px 48px -12px oklch(0 0 0 / 62%),
+        0 6px 18px -6px oklch(0 0 0 / 36%),
+        0 1px 2px oklch(0 0 0 / 24%);
+    --glass-control-shadow:
+        0 6px 18px -6px oklch(0 0 0 / 42%),
+        0 1px 2px oklch(0 0 0 / 24%);
+    --glass-control-hover-shadow:
+        0 10px 26px -6px oklch(0 0 0 / 54%),
+        0 2px 8px -2px oklch(0 0 0 / 32%);
+    --glass-input-inset: oklch(0 0 0 / 28%);
+    --glass-tab-pill-fill: oklch(1 0 0 / 19%);
+    --glass-tab-pill-ring: oklch(1 0 0 / 26%);
+    --glass-tab-pill-shadow:
+        0 6px 18px -4px oklch(0 0 0 / 50%),
+        0 1px 2px oklch(0 0 0 / 28%);
+    --overlay-scrim: oklch(0 0 0 / 54%);
+    --scrollbar-track: transparent;
+    --scrollbar-thumb: oklch(0.86 0.006 260 / 22%);
+    --scrollbar-thumb-hover: oklch(0.92 0.006 260 / 38%);
+    --scrollbar-thumb-active: oklch(0.96 0.004 260 / 54%);
+    --glass-brightness: 1.07;
+    --glass-contrast: 1.04;
+    --liquid-lens: oklch(1 0 0 / 9%);
+    --liquid-lens-tint: oklch(0.72 0.15 255 / 14%);
+    --liquid-ripple-core: oklch(1 0 0 / 13%);
+    --liquid-ripple-ring: oklch(0.74 0.14 255 / 22%);
+
+    --chart-1: oklch(0.67 0.2 255);
+    --chart-2: oklch(0.72 0.14 195);
+    --chart-3: oklch(0.68 0.19 290);
+    --chart-4: oklch(0.74 0.16 155);
+    --chart-5: oklch(0.78 0.16 62);
+    --sidebar: oklch(0.17 0.004 260);
+    --sidebar-foreground: oklch(0.97 0.002 260);
+    --sidebar-primary: oklch(0.568 0.205 255);
+    --sidebar-primary-foreground: oklch(1 0 0);
+    --sidebar-accent: oklch(0.255 0.005 260);
+    --sidebar-accent-foreground: oklch(0.97 0.002 260);
+    --sidebar-border: oklch(1 0 0 / 12%);
+    --sidebar-ring: oklch(0.67 0.19 254);
+}
+
+/*
+ * Apple HIG Increased Contrast adaptation (Light & Dark).
+ * Raises text contrast toward 7:1+, strengthens borders & focus rings,
+ * and replaces translucent surfaces with crisp opaque layers.
+ */
+@media (prefers-contrast: more) {
+    :root {
+        --background: oklch(1 0 0);
+        --foreground: oklch(0.12 0.004 260);
+        --card: oklch(1 0 0);
+        --card-foreground: oklch(0.12 0.004 260);
+        --popover: oklch(1 0 0);
+        --popover-foreground: oklch(0.12 0.004 260);
+        --primary: oklch(0.45 0.23 257.4);
+        --link: oklch(0.45 0.23 257.4);
+        --secondary: oklch(0.92 0.005 260);
+        --secondary-foreground: oklch(0.12 0.004 260);
+        --muted: oklch(0.92 0.005 260);
+        --muted-foreground: oklch(0.38 0.01 260);
+        --accent: oklch(0.9 0.006 260);
+        --accent-foreground: oklch(0.12 0.004 260);
+        --destructive: oklch(0.45 0.22 25);
+        --success: oklch(0.4 0.16 148);
+        --warning: oklch(0.43 0.15 62);
+        --info: oklch(0.43 0.22 257.4);
+        --glass-menu-hover: oklch(0.9 0.006 260);
+        --border: oklch(0.6 0.008 260);
+        --input: oklch(0.52 0.008 260);
+        --ring: oklch(0.45 0.23 257.4);
+        --focus-ring-glow:
+            0 0 0 2px color-mix(in oklch, var(--ring) 42%, transparent),
+            0 0 6px 0 color-mix(in oklch, var(--ring) 30%, transparent);
+        --focus-ring-glow-destructive:
+            0 0 0 2px color-mix(in oklch, var(--destructive) 42%, transparent),
+            0 0 6px 0 color-mix(in oklch, var(--destructive) 30%, transparent);
+        --glass-edge: oklch(0.42 0.01 260 / 65%);
+        --scrollbar-thumb: oklch(0.36 0.01 260 / 55%);
+        --scrollbar-thumb-hover: oklch(0.26 0.01 260 / 75%);
+        --sidebar-foreground: oklch(0.12 0.004 260);
+        --sidebar-accent: oklch(0.9 0.006 260);
+        --sidebar-accent-foreground: oklch(0.12 0.004 260);
+        --sidebar-border: oklch(0.6 0.008 260);
+        --sidebar-primary: oklch(0.45 0.23 257.4);
+        --sidebar-ring: oklch(0.45 0.23 257.4);
+    }
+
+    .dark {
+        --background: oklch(0.08 0.002 260);
+        --foreground: oklch(0.995 0 0);
+        --card: oklch(0.14 0.003 260);
+        --card-foreground: oklch(0.995 0 0);
+        --popover: oklch(0.17 0.004 260);
+        --popover-foreground: oklch(0.995 0 0);
+        --primary: oklch(0.51 0.21 256);
+        --link: oklch(0.8 0.15 252);
+        --secondary: oklch(0.24 0.005 260);
+        --secondary-foreground: oklch(0.995 0 0);
+        --muted: oklch(0.22 0.004 260);
+        --muted-foreground: oklch(0.85 0.006 260);
+        --accent: oklch(0.28 0.006 260);
+        --accent-foreground: oklch(0.995 0 0);
+        --destructive: oklch(0.76 0.19 23);
+        --success: oklch(0.78 0.16 150);
+        --warning: oklch(0.84 0.15 74);
+        --info: oklch(0.8 0.15 252);
+        --glass-menu-hover: oklch(0.28 0.006 260);
+        --border: oklch(1 0 0 / 34%);
+        --input: oklch(1 0 0 / 42%);
+        --ring: oklch(0.78 0.17 252);
+        --focus-ring-glow:
+            0 0 0 2px color-mix(in oklch, var(--ring) 44%, transparent),
+            0 0 6px 0 color-mix(in oklch, var(--ring) 32%, transparent);
+        --focus-ring-glow-destructive:
+            0 0 0 2px color-mix(in oklch, var(--destructive) 44%, transparent),
+            0 0 6px 0 color-mix(in oklch, var(--destructive) 32%, transparent);
+        --glass-edge: oklch(1 0 0 / 44%);
+        --scrollbar-thumb: oklch(0.92 0.004 260 / 48%);
+        --scrollbar-thumb-hover: oklch(0.98 0.002 260 / 72%);
+        --sidebar: oklch(0.11 0.003 260);
+        --sidebar-foreground: oklch(0.995 0 0);
+        --sidebar-accent: oklch(0.26 0.006 260);
+        --sidebar-accent-foreground: oklch(0.995 0 0);
+        --sidebar-border: oklch(1 0 0 / 34%);
+        --sidebar-primary: oklch(0.51 0.21 256);
+        --sidebar-ring: oklch(0.78 0.17 252);
+    }
+}

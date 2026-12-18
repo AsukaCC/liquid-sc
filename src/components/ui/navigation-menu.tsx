@@ -70,7 +70,7 @@ function NavigationMenuItem({
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted"
+  "group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-[color,background-color,box-shadow] duration-150 ease-[var(--ease-liquid)] outline-none hover:bg-(--glass-menu-hover) focus:bg-(--glass-menu-hover) focus-visible:shadow-focus disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-(--glass-menu-hover) motion-reduce:transition-none data-open:bg-(--glass-menu-hover)"
 )
 
 function NavigationMenuTrigger({
@@ -101,7 +101,7 @@ function NavigationMenuContent({
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
       className={cn(
-        "h-full w-auto p-1 transition-[opacity,transform,translate] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:opacity-0 data-starting-style:opacity-0 data-ending-style:data-[activation-direction=left]:translate-x-[50%] data-starting-style:data-[activation-direction=left]:translate-x-[-50%] data-ending-style:data-[activation-direction=right]:translate-x-[-50%] data-starting-style:data-[activation-direction=right]:translate-x-[50%] motion-reduce:transition-none",
+        "h-full w-auto p-1 transition-[opacity,transform,translate] duration-[0.32s] ease-[var(--ease-liquid)] data-ending-style:opacity-0 data-instant:transition-none data-starting-style:opacity-0 data-ending-style:data-[activation-direction=left]:translate-x-[50%] data-starting-style:data-[activation-direction=left]:translate-x-[-50%] data-ending-style:data-[activation-direction=right]:translate-x-[-50%] data-starting-style:data-[activation-direction=right]:translate-x-[50%] motion-reduce:transition-none",
         className
       )}
       {...props}
@@ -131,7 +131,7 @@ function NavigationMenuPositioner({
         align={align}
         alignOffset={alignOffset}
         className={cn(
-          "isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] data-instant:transition-none data-[side=bottom]:before:top-[-10px] data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0 motion-reduce:transition-none",
+          "isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom] duration-[0.32s] ease-[var(--ease-liquid)] data-instant:transition-none data-[side=bottom]:before:absolute data-[side=bottom]:before:top-[-10px] data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0 data-[side=bottom]:before:h-[10px] data-[side=bottom]:before:content-[''] motion-reduce:transition-none",
           className
         )}
         {...props}
@@ -139,7 +139,7 @@ function NavigationMenuPositioner({
         <NavigationMenuPrimitive.Popup
           data-glass={resolvedGlass.dataGlass}
           className={cn(
-            "relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-xl text-popover-foreground transition-[opacity,transform,width,height,scale,translate] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] outline-none data-ending-style:scale-90 data-ending-style:opacity-0 data-ending-style:duration-150 data-ending-style:ease-in-out data-starting-style:scale-90 data-starting-style:opacity-0 motion-reduce:transition-none",
+            "relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-xl text-popover-foreground transition-[opacity,transform,width,height,scale,translate] duration-[0.28s] ease-[var(--ease-liquid-spring)] outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-150 data-ending-style:ease-[var(--ease-liquid)] data-instant:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
             resolvedGlass.className
           )}
         >
@@ -158,7 +158,7 @@ function NavigationMenuLink({
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "flex items-center gap-2 rounded-lg p-2 text-sm transition-colors duration-150 outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-lg data-active:bg-primary/10 data-active:font-medium data-active:text-link data-active:hover:bg-primary/15 data-active:focus:bg-primary/15 dark:data-active:bg-primary/18 [&_svg:not([class*='size-'])]:size-4",
+        "flex items-center gap-2 rounded-lg p-2 text-sm transition-[color,background-color,box-shadow] duration-150 ease-[var(--ease-liquid)] outline-none hover:bg-(--glass-menu-hover) focus:bg-(--glass-menu-hover) focus-visible:shadow-focus in-data-[slot=navigation-menu-content]:rounded-lg motion-reduce:transition-none data-active:bg-primary/10 data-active:font-medium data-active:text-link data-active:hover:bg-primary/15 data-active:focus:bg-primary/15 dark:data-active:bg-primary/18 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -174,7 +174,7 @@ function NavigationMenuIndicator({
     <NavigationMenuPrimitive.Icon
       data-slot="navigation-menu-indicator"
       className={cn(
-        "top-full z-1 flex h-1.5 items-end justify-center overflow-hidden data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:animate-in data-[state=visible]:fade-in",
+        "top-full z-1 flex h-1.5 items-end justify-center overflow-hidden transition-opacity duration-150 ease-[var(--ease-liquid)] motion-reduce:transition-none",
         className
       )}
       {...props}

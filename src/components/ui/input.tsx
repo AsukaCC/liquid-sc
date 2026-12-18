@@ -37,7 +37,7 @@ type InputProps = React.ComponentProps<"input"> &
   }
 
 const INPUT_ACTION_BUTTON_CLASS =
-  "inline-flex size-6 shrink-0 items-center justify-center rounded-[calc(var(--radius)-4px)] text-muted-foreground transition-colors liquid-press outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring/25 disabled:pointer-events-none disabled:opacity-50 pointer-coarse:size-8 dark:hover:bg-foreground/12 [&_svg]:pointer-events-none [&_svg]:size-3.5 pointer-coarse:[&_svg]:size-4"
+  "relative inline-flex size-6 shrink-0 items-center justify-center rounded-[calc(var(--radius)-4px)] text-muted-foreground liquid-press outline-none after:absolute after:-inset-1.5 hover:bg-foreground/8 hover:text-foreground focus-visible:text-foreground focus-visible:shadow-focus disabled:pointer-events-none disabled:opacity-50 pointer-coarse:size-8 pointer-coarse:after:-inset-1.5 dark:hover:bg-foreground/12 [&_svg]:pointer-events-none [&_svg]:size-3.5 pointer-coarse:[&_svg]:size-4"
 
 function Input({
   className,
@@ -92,6 +92,7 @@ function Input({
       : 0
     : internalLength
 
+  const [hasToggledPassword, setHasToggledPassword] = React.useState(false)
   const [internalPasswordVisible, setInternalPasswordVisible] =
     React.useState(false)
   const isPasswordControlled = passwordVisible !== undefined
@@ -175,6 +176,7 @@ function Input({
     const selectionStart = wasFocused ? input.selectionStart : null
     const selectionEnd = wasFocused ? input.selectionEnd : null
 
+    setHasToggledPassword(true)
     if (!isPasswordControlled) {
       setInternalPasswordVisible(next)
     }
@@ -196,7 +198,8 @@ function Input({
 
   const resolvedGlass = resolveLiquidGlass(glass, {
     surface: "input",
-    solidClassName: "border-input bg-transparent dark:bg-input/30",
+    solidClassName:
+      "border-input bg-transparent hover:border-foreground/25 disabled:bg-input/50 has-[[data-slot=input-control]:disabled]:bg-input/50 dark:bg-input/30 dark:disabled:bg-input/80 dark:has-[[data-slot=input-control]:disabled]:bg-input/80",
   })
 
   if (!hasDecorations) {
@@ -216,7 +219,7 @@ function Input({
         data-slot={dataSlot ?? "input"}
         data-glass={resolvedGlass.dataGlass}
         className={cn(
-          "h-8 w-full min-w-0 rounded-lg border px-2.5 py-1 text-base transition-[color,background-color,border-color,box-shadow] outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring/65 focus-visible:shadow-focus disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive/70 aria-invalid:shadow-focus-destructive md:text-sm dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/60 pointer-coarse:h-10",
+          "h-8 w-full min-w-0 rounded-lg border px-2.5 py-1 text-base transition-[color,background-color,border-color,box-shadow] duration-200 ease-[var(--ease-liquid)] outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring/65 focus-visible:shadow-focus disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive/70 aria-invalid:shadow-focus-destructive motion-reduce:transition-none md:text-sm dark:aria-invalid:border-destructive/60 pointer-coarse:h-10",
           resolvedGlass.className,
           className
         )}
@@ -243,7 +246,7 @@ function Input({
         inputRef.current?.focus()
       }}
       className={cn(
-        "group/input relative flex h-8 w-full min-w-0 items-center gap-1.5 rounded-lg border ps-2.5 text-base transition-[color,background-color,border-color,box-shadow] outline-none has-[[data-slot=input-control]:disabled]:pointer-events-none has-[[data-slot=input-control]:disabled]:cursor-not-allowed has-[[data-slot=input-control]:disabled]:bg-input/50 has-[[data-slot=input-control]:disabled]:opacity-50 has-[[data-slot=input-control]:focus-visible]:border-ring/65 has-[[data-slot=input-control]:focus-visible]:shadow-focus has-[[data-slot=input-control][aria-invalid=true]]:border-destructive/70 has-[[data-slot=input-control][aria-invalid=true]]:shadow-focus-destructive md:text-sm dark:has-[[data-slot=input-control]:disabled]:bg-input/80 dark:has-[[data-slot=input-control][aria-invalid=true]]:border-destructive/60 pointer-coarse:h-10",
+        "group/input relative flex h-8 w-full min-w-0 items-center gap-1.5 rounded-lg border ps-2.5 text-base transition-[color,background-color,border-color,box-shadow] duration-200 ease-[var(--ease-liquid)] outline-none has-[[data-slot=input-control]:disabled]:pointer-events-none has-[[data-slot=input-control]:disabled]:cursor-not-allowed has-[[data-slot=input-control]:disabled]:opacity-50 has-[[data-slot=input-control]:focus-visible]:border-ring/65 has-[[data-slot=input-control]:focus-visible]:shadow-focus has-[[data-slot=input-control][aria-invalid]:not([aria-invalid=false])]:border-destructive/70 has-[[data-slot=input-control][aria-invalid]:not([aria-invalid=false])]:shadow-focus-destructive motion-reduce:transition-none md:text-sm dark:has-[[data-slot=input-control][aria-invalid]:not([aria-invalid=false])]:border-destructive/60 pointer-coarse:h-10",
         endAddon == null && hasEndActionButtons ? "pe-1" : "pe-2.5",
         resolvedGlass.className,
         className
@@ -294,7 +297,7 @@ function Input({
               onClick={handleClear}
               className={INPUT_ACTION_BUTTON_CLASS}
             >
-              <XIcon className="liquid-pop" />
+              <XIcon aria-hidden="true" className="liquid-pop" />
             </button>
           ) : null}
 
@@ -345,9 +348,17 @@ function Input({
               className={INPUT_ACTION_BUTTON_CLASS}
             >
               {isPasswordVisible ? (
-                <EyeOffIcon key="hide" className="liquid-pop" />
+                <EyeOffIcon
+                  key="hide"
+                  aria-hidden="true"
+                  className={hasToggledPassword ? "liquid-pop" : undefined}
+                />
               ) : (
-                <EyeIcon key="show" className="liquid-pop" />
+                <EyeIcon
+                  key="show"
+                  aria-hidden="true"
+                  className={hasToggledPassword ? "liquid-pop" : undefined}
+                />
               )}
             </button>
           ) : null}

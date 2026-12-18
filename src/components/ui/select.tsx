@@ -47,7 +47,7 @@ function SelectTrigger({
   const resolvedGlass = resolveLiquidGlass(glass, {
     surface: "input",
     solidClassName:
-      "border-input bg-transparent dark:bg-input/30 dark:hover:bg-input/50",
+      "border-input bg-transparent hover:border-foreground/25 dark:bg-input/30 dark:hover:bg-input/50",
   })
 
   return (
@@ -59,7 +59,7 @@ function SelectTrigger({
       aria-busy={loading || undefined}
       disabled={Boolean(disabled || loading)}
       className={cn(
-        "group/select-trigger flex w-fit items-center justify-between gap-1.5 rounded-lg border py-2 ps-2.5 pe-2 text-sm whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-150 outline-none select-none focus-visible:border-ring/65 focus-visible:shadow-focus disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive/70 aria-invalid:shadow-focus-destructive data-placeholder:text-muted-foreground data-[size=default]:h-8 data-[size=lg]:h-9 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:aria-invalid:border-destructive/60 data-[size=default]:pointer-coarse:h-10 data-[size=lg]:pointer-coarse:h-11 data-[size=sm]:pointer-coarse:h-9 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "group/select-trigger flex w-fit items-center justify-between gap-1.5 rounded-lg border py-2 ps-2.5 pe-2 text-sm whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-200 ease-[var(--ease-liquid)] outline-none select-none focus-visible:border-ring/65 focus-visible:shadow-focus disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive/70 aria-invalid:shadow-focus-destructive data-placeholder:text-muted-foreground data-[size=default]:h-8 data-[size=lg]:h-9 data-[size=sm]:h-7 data-[size=sm]:rounded-[min(var(--radius-md),10px)] *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 motion-reduce:transition-none dark:aria-invalid:border-destructive/60 data-[size=default]:pointer-coarse:h-10 data-[size=lg]:pointer-coarse:h-11 data-[size=sm]:pointer-coarse:h-9 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         resolvedGlass.className,
         className
       )}
@@ -69,9 +69,15 @@ function SelectTrigger({
       <SelectPrimitive.Icon
         render={
           loading ? (
-            <Spinner className="pointer-events-none size-3.5 text-muted-foreground" />
+            <Spinner
+              aria-hidden="true"
+              className="pointer-events-none size-3.5 text-muted-foreground"
+            />
           ) : (
-            <ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground transition-transform duration-200 ease-[var(--ease-liquid)] group-data-popup-open/select-trigger:rotate-180 motion-reduce:transition-none" />
+            <ChevronDownIcon
+              aria-hidden="true"
+              className="pointer-events-none size-4 text-muted-foreground transition-transform duration-200 ease-[var(--ease-liquid)] group-data-popup-open/select-trigger:rotate-180 motion-reduce:transition-none"
+            />
           )
         }
       />
@@ -152,7 +158,7 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-default items-center gap-1.5 rounded-lg py-1.5 ps-2 pe-8 text-sm outline-hidden transition-colors duration-150 select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground sm:py-1 pointer-coarse:py-2 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        "relative flex w-full cursor-default items-center gap-1.5 rounded-lg py-1.5 ps-2 pe-8 text-sm outline-hidden transition-colors duration-150 ease-[var(--ease-liquid)] select-none focus:bg-(--glass-menu-hover) focus:text-accent-foreground data-highlighted:bg-(--glass-menu-hover) data-highlighted:text-accent-foreground motion-reduce:transition-none sm:py-1 pointer-coarse:py-2 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         className
       )}
       {...props}
@@ -165,7 +171,10 @@ function SelectItem({
           <span className="pointer-events-none absolute end-2 flex size-4 items-center justify-center text-link" />
         }
       >
-        <CheckIcon className="pointer-events-none" />
+        <CheckIcon
+          aria-hidden="true"
+          className="pointer-events-none liquid-pop"
+        />
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   )
@@ -192,12 +201,12 @@ function SelectScrollUpButton({
     <SelectPrimitive.ScrollUpArrow
       data-slot="select-scroll-up-button"
       className={cn(
-        "top-0 z-10 flex w-full cursor-default items-center justify-center py-1 text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
+        "sticky top-0 z-10 flex w-full cursor-default items-center justify-center bg-gradient-to-b from-popover/90 to-transparent py-1 text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
     >
-      <ChevronUpIcon />
+      <ChevronUpIcon aria-hidden="true" />
     </SelectPrimitive.ScrollUpArrow>
   )
 }
@@ -210,12 +219,12 @@ function SelectScrollDownButton({
     <SelectPrimitive.ScrollDownArrow
       data-slot="select-scroll-down-button"
       className={cn(
-        "bottom-0 z-10 flex w-full cursor-default items-center justify-center py-1 text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
+        "sticky bottom-0 z-10 flex w-full cursor-default items-center justify-center bg-gradient-to-t from-popover/90 to-transparent py-1 text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
     >
-      <ChevronDownIcon />
+      <ChevronDownIcon aria-hidden="true" />
     </SelectPrimitive.ScrollDownArrow>
   )
 }

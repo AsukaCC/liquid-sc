@@ -1,8 +1,8 @@
 import * as React from "react"
 
 export function useMediaQuery(query: string) {
-  const [matches, setMatches] = React.useState(() =>
-    window.matchMedia(query).matches,
+  const [matches, setMatches] = React.useState(
+    () => window.matchMedia(query).matches
   )
 
   React.useEffect(() => {

@@ -36,13 +36,13 @@ function ItemSeparator({
 }
 
 const itemVariants = cva(
-  "group/item flex w-full flex-wrap items-center rounded-lg border text-sm transition-colors duration-100 outline-none focus-visible:border-ring/65 focus-visible:shadow-focus [a,button]:transition-colors [a,button]:hover:bg-muted",
+  "group/item flex w-full flex-wrap items-center rounded-lg border text-sm transition-[color,background-color,border-color,box-shadow,scale] duration-150 ease-[var(--ease-liquid)] outline-none focus-visible:border-ring/65 focus-visible:shadow-focus motion-reduce:transition-none motion-safe:[a,button]:active:scale-[0.99]",
   {
     variants: {
       variant: {
-        default: "border-transparent",
-        outline: "border-border",
-        muted: "border-transparent bg-muted/50",
+        default: "border-transparent [a,button]:hover:bg-muted",
+        outline: "border-border [a,button]:hover:bg-muted",
+        muted: "border-transparent bg-muted/50 [a,button]:hover:bg-muted",
       },
       size: {
         default: "gap-2.5 px-3 py-2.5",
@@ -68,7 +68,8 @@ function Item({
   VariantProps<typeof itemVariants> &
   LiquidGlassProps) {
   const resolvedGlass = resolveLiquidGlass(glass, {
-    glassClassName: "rounded-xl border-transparent",
+    glassClassName:
+      "rounded-xl border-0 [a,button]:hover:bg-(--glass-control-hover-fill)",
   })
 
   return useRender({
@@ -76,7 +77,10 @@ function Item({
     props: mergeProps<"div">(
       {
         className: cn(
-          itemVariants({ variant, size }),
+          itemVariants({
+            variant: resolvedGlass.enabled ? null : variant,
+            size,
+          }),
           resolvedGlass.className,
           className
         ),
@@ -156,7 +160,7 @@ function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="item-description"
       className={cn(
-        "line-clamp-2 text-start text-sm leading-normal font-normal text-muted-foreground group-data-[size=xs]/item:text-xs [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+        "line-clamp-2 text-start text-sm leading-normal font-normal text-muted-foreground group-data-[size=xs]/item:text-xs [&>a]:underline [&>a]:underline-offset-4 [&>a]:transition-colors [&>a]:duration-150 motion-reduce:[&>a]:transition-none [&>a:hover]:text-link",
         className
       )}
       {...props}

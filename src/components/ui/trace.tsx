@@ -36,7 +36,7 @@ function TraceLine({
       data-status={status}
       aria-busy={status === "running" || undefined}
       className={cn(
-        "flex w-fit max-w-full min-w-0 items-center gap-2 text-sm text-muted-foreground transition-colors in-[a,button]:cursor-pointer in-[a:hover,button:hover]:text-foreground data-[status=error]:text-destructive data-[status=error]:in-[a:hover,button:hover]:text-destructive data-[status=pending]:opacity-60 data-[status=running]:*:data-[slot=trace-title]:shimmer data-[status=success]:text-success data-[status=success]:in-[a:hover,button:hover]:text-success",
+        "flex w-fit max-w-full min-w-0 items-center gap-2 text-sm text-muted-foreground transition-colors duration-150 ease-[var(--ease-liquid)] in-[a,button]:cursor-pointer in-[a:hover,button:hover]:text-foreground data-[status=error]:text-destructive data-[status=error]:in-[a:hover,button:hover]:text-destructive data-[status=pending]:opacity-80 data-[status=running]:*:data-[slot=trace-title]:shimmer data-[status=success]:text-success data-[status=success]:in-[a:hover,button:hover]:text-success motion-reduce:transition-none",
         className
       )}
       {...props}
@@ -75,10 +75,7 @@ function TraceDescription({
   return (
     <span
       data-slot="trace-description"
-      className={cn(
-        "shrink-0 text-muted-foreground/70 tabular-nums",
-        className
-      )}
+      className={cn("shrink-0 text-muted-foreground tabular-nums", className)}
       {...props}
     />
   )
@@ -115,13 +112,13 @@ function TraceCollapsibleTrigger({
     <CollapsibleTrigger
       data-slot="trace-collapsible-trigger"
       className={cn(
-        "group/trace-collapsible-trigger flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-1 rounded-md text-start text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:shadow-focus has-[[data-status=error]]:text-destructive",
+        "group/trace-collapsible-trigger flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-1 rounded-md py-0.5 text-start text-muted-foreground transition-colors duration-150 ease-[var(--ease-liquid)] outline-none hover:text-foreground focus-visible:shadow-focus has-[[data-status=error]]:text-destructive has-[[data-status=error]]:hover:text-destructive has-[[data-status=success]]:text-success has-[[data-status=success]]:hover:text-success motion-reduce:transition-none pointer-coarse:py-2",
         className
       )}
       {...props}
     >
       {children}
-      <TraceIcon className="transition-transform group-aria-expanded/trace-collapsible-trigger:rotate-90 motion-reduce:transition-none rtl:rotate-180 rtl:group-aria-expanded/trace-collapsible-trigger:rotate-90">
+      <TraceIcon className="transition-transform duration-240 ease-[var(--ease-liquid)] group-aria-expanded/trace-collapsible-trigger:rotate-90 motion-reduce:transition-none rtl:rotate-180 rtl:group-aria-expanded/trace-collapsible-trigger:rotate-90">
         <ChevronRightIcon />
       </TraceIcon>
     </CollapsibleTrigger>
@@ -142,7 +139,7 @@ function TraceCollapsibleContent({
       <div
         data-slot="trace-collapsible-content-inner"
         className={cn(
-          "ms-[calc(--spacing(2)-1px)] mt-2 mb-1 min-w-0 border-s ps-4 pe-1 leading-relaxed wrap-break-word text-muted-foreground",
+          "ms-[calc(--spacing(2)-1px)] min-w-0 border-s ps-4 pe-1 pt-2 pb-1 leading-relaxed wrap-break-word text-muted-foreground",
           className
         )}
       >

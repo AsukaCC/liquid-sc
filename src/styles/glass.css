@@ -1,0 +1,461 @@
+/*
+ * Apple Liquid Glass materials.
+ * Every surface starts from an opaque fallback and upgrades to multi-layered
+ * backdrop filtration, Fresnel specular rim highlights, and caustic depth
+ * when backdrop-filter is supported and transparency is enabled.
+ */
+@utility glass {
+    background-color: var(--popover);
+    --tw-inset-shadow:
+        inset 0 1px 0 0 var(--glass-highlight),
+        inset 1px 0 0 0 var(--glass-rim-side),
+        inset -1px 0 0 0 var(--glass-rim-side),
+        inset 0 -1px 0 0 var(--glass-rim-bottom),
+        inset 0 12px 24px -14px var(--glass-top-glow),
+        inset 0 -10px 20px -14px var(--glass-bottom-glow);
+    --tw-ring-shadow: 0 0 0 1px var(--glass-edge);
+    box-shadow:
+        var(--tw-inset-shadow),
+        var(--tw-inset-ring-shadow, 0 0 #0000),
+        var(--tw-ring-offset-shadow, 0 0 #0000),
+        var(--tw-ring-shadow),
+        var(--glass-shadow),
+        var(--tw-shadow, 0 0 #0000);
+
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        background-color: var(--glass-surface-fill, var(--glass-fill));
+        background-image: linear-gradient(
+            155deg in oklch,
+            var(--glass-specular-top) 0%,
+            var(--glass-specular-mid) 28%,
+            transparent 58%,
+            var(--glass-specular-bottom) 100%
+        );
+        -webkit-backdrop-filter:
+            blur(var(--glass-surface-blur, var(--glass-blur)))
+            saturate(var(--glass-surface-saturate, var(--glass-saturate)))
+            brightness(var(--glass-surface-brightness, var(--glass-brightness)))
+            contrast(var(--glass-surface-contrast, var(--glass-contrast)));
+        backdrop-filter:
+            blur(var(--glass-surface-blur, var(--glass-blur)))
+            saturate(var(--glass-surface-saturate, var(--glass-saturate)))
+            brightness(var(--glass-surface-brightness, var(--glass-brightness)))
+            contrast(var(--glass-surface-contrast, var(--glass-contrast)));
+
+        :where([data-glass]:not([data-glass="off"])) & {
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+            background-color: var(--glass-nested-control-fill);
+        }
+    }
+
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+        background-color: var(--popover);
+        background-image: none;
+        --tw-inset-shadow: 0 0 #0000;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    @media (prefers-contrast: more) {
+        --tw-ring-shadow: 0 0 0 1.5px var(--border);
+    }
+}
+
+@utility glass-regular {
+    --glass-surface-fill: initial;
+    --glass-surface-blur: initial;
+    --glass-surface-saturate: var(--glass-saturate);
+}
+
+@utility glass-clear {
+    --glass-surface-fill: var(--glass-fill-clear);
+    --glass-surface-blur: var(--glass-blur-clear);
+    --glass-surface-saturate: var(--glass-saturate-clear);
+    --glass-surface-brightness: calc(var(--glass-brightness) + 0.03);
+}
+
+@utility glass-thick {
+    --glass-surface-fill: var(--glass-fill-strong);
+    --glass-surface-blur: var(--glass-blur-thick);
+    --glass-surface-brightness: 1.02;
+}
+
+@utility glass-ghost {
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background-color: var(--glass-control-hover-fill);
+            }
+        }
+        &[aria-expanded="true"],
+        &[data-popup-open] {
+            background-color: var(--glass-control-hover-fill);
+        }
+    }
+
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+        &:hover,
+        &[aria-expanded="true"],
+        &[data-popup-open] {
+            background-color: var(--muted);
+        }
+    }
+}
+
+@utility glass-control {
+    background-color: var(--background);
+    border-color: var(--glass-edge);
+    --tw-inset-shadow:
+        inset 0 1px 0 0 var(--glass-highlight),
+        inset 1px 0 0 0 var(--glass-rim-side),
+        inset -1px 0 0 0 var(--glass-rim-side),
+        inset 0 -1px 0 0 var(--glass-rim-bottom);
+    --glass-control-shadow-current: var(--glass-control-shadow);
+    box-shadow:
+        var(--tw-inset-shadow),
+        var(--tw-inset-ring-shadow, 0 0 #0000),
+        var(--tw-ring-offset-shadow, 0 0 #0000),
+        var(--tw-ring-shadow, 0 0 #0000),
+        var(--glass-control-shadow-current),
+        var(--tw-shadow, 0 0 #0000);
+    transition-property:
+        color, background-color, border-color, box-shadow, translate, transform,
+        scale, opacity, filter;
+    transition-duration: 200ms;
+    transition-timing-function: var(--ease-liquid, cubic-bezier(0.22, 1, 0.36, 1));
+
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        background-color: var(--glass-surface-fill, var(--glass-control-fill));
+        background-image: linear-gradient(
+            165deg in oklch,
+            var(--glass-specular-top) 0%,
+            transparent 55%,
+            var(--glass-specular-bottom) 100%
+        );
+        -webkit-backdrop-filter:
+            blur(var(--glass-surface-blur, 16px))
+            saturate(var(--glass-surface-saturate, var(--glass-saturate)))
+            brightness(var(--glass-surface-brightness, var(--glass-brightness)));
+        backdrop-filter:
+            blur(var(--glass-surface-blur, 16px))
+            saturate(var(--glass-surface-saturate, var(--glass-saturate)))
+            brightness(var(--glass-surface-brightness, var(--glass-brightness)));
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:where(
+                button,
+                a,
+                [role="button"],
+                [role="tab"],
+                [role="switch"],
+                [role="checkbox"],
+                [role="radio"],
+                [role="slider"],
+                [data-interactive]
+            ):where(:hover:not(:disabled, [data-disabled], [aria-disabled="true"])) {
+            @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+                background-color: var(--glass-control-hover-fill);
+            }
+            &.glass-thick {
+                @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+                    background-color: color-mix(
+                        in oklch,
+                        var(--glass-fill-strong),
+                        var(--foreground) 6%
+                    );
+                }
+            }
+            --glass-control-shadow-current: var(--glass-control-hover-shadow);
+        }
+    }
+
+    /* Avoid stacking blur inside another glass surface. Keep state colors
+       (checked, selected, invalid) more specific than the material. */
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        :where([data-glass]:not([data-glass="off"])) & {
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+            background-color: var(--glass-nested-control-fill);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            :where([data-glass]:not([data-glass="off"]))
+                &:where(
+                    button,
+                    a,
+                    [role="button"],
+                    [role="tab"],
+                    [role="switch"],
+                    [role="checkbox"],
+                    [role="radio"],
+                    [role="slider"],
+                    [data-interactive]
+                ):where(:hover:not(:disabled, [data-disabled], [aria-disabled="true"])) {
+                background-color: var(--glass-nested-control-hover-fill);
+            }
+        }
+    }
+
+    &:is(button, [role="button"])[aria-expanded="true"],
+    &:is(button, [role="button"])[data-popup-open] {
+        filter: brightness(1.04);
+        border-color: color-mix(in oklch, var(--glass-edge), var(--foreground) 12%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        &:not(.liquid-btn):is(button, a, [role="button"], [role="tab"]):active:not(:disabled):not([aria-disabled="true"]):not([aria-haspopup]) {
+            scale: 0.965;
+        }
+        :is([data-slot="button-group"], [data-slot="toggle-group"][data-spacing="0"])
+            &:not(.liquid-btn):active {
+            scale: 1;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition-duration: 0ms;
+    }
+
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+        background-color: var(--background);
+        background-image: none;
+        --tw-inset-shadow: 0 0 #0000;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+
+        @media (hover: hover) and (pointer: fine) {
+            &:where(
+                    button,
+                    a,
+                    [role="button"],
+                    [role="tab"],
+                    [role="switch"],
+                    [role="checkbox"],
+                    [role="radio"],
+                    [role="slider"],
+                    [data-interactive]
+                ):where(:hover:not(:disabled, [data-disabled], [aria-disabled="true"])) {
+                background-color: var(--muted);
+            }
+        }
+    }
+
+    @media (prefers-contrast: more) {
+        border-color: var(--border);
+    }
+}
+
+@utility glass-sheen {
+    /* Optical density changes the highlight, keeping the label on a solid tint. */
+    &.glass-clear {
+        --glass-sheen-stop: 46%;
+    }
+    &.glass-thick {
+        --glass-sheen-stop: 22%;
+    }
+
+    --tw-inset-shadow:
+        inset 0 1px 0 0 var(--glass-sheen),
+        inset 0 -1px 0 0 var(--glass-sheen-edge);
+    box-shadow:
+        var(--tw-inset-shadow),
+        var(--tw-inset-ring-shadow, 0 0 #0000),
+        var(--tw-ring-offset-shadow, 0 0 #0000),
+        var(--tw-ring-shadow, 0 0 #0000),
+        var(--tw-shadow, 0 0 #0000);
+    background-image: linear-gradient(
+        180deg,
+        var(--glass-sheen) 0%,
+        transparent var(--glass-sheen-stop, 34%)
+    );
+
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+        background-image: none;
+        --tw-inset-shadow: 0 0 #0000;
+    }
+}
+
+@utility glass-input {
+    background-color: var(--background);
+    border-color: var(--glass-edge);
+    --tw-inset-shadow:
+        inset 0 1px 1px 0 var(--glass-input-inset),
+        inset 0 -1px 0 0 var(--glass-highlight);
+    box-shadow:
+        var(--tw-inset-shadow),
+        var(--tw-inset-ring-shadow, 0 0 #0000),
+        var(--tw-ring-offset-shadow, 0 0 #0000),
+        var(--tw-ring-shadow, 0 0 #0000),
+        var(--tw-shadow, 0 0 #0000);
+    transition-property:
+        color, background-color, border-color, box-shadow, backdrop-filter,
+        -webkit-backdrop-filter;
+    transition-duration: var(--duration-normal, 240ms);
+    transition-timing-function: var(--ease-liquid, cubic-bezier(0.22, 1, 0.36, 1));
+
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        background-color: var(--glass-surface-fill, var(--glass-input-fill));
+        background-image: linear-gradient(
+            180deg,
+            var(--glass-specular-mid) 0%,
+            transparent 65%
+        );
+        -webkit-backdrop-filter:
+            blur(var(--glass-surface-blur, 16px))
+            saturate(var(--glass-surface-saturate, var(--glass-saturate)));
+        backdrop-filter:
+            blur(var(--glass-surface-blur, 16px))
+            saturate(var(--glass-surface-saturate, var(--glass-saturate)));
+
+        :where([data-glass]:not([data-glass="off"])) & {
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+            background-color: var(--glass-nested-input-fill);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition-duration: 0ms;
+    }
+
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+        background-color: var(--background);
+        background-image: none;
+        --tw-inset-shadow: 0 0 #0000;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    @media (prefers-contrast: more) {
+        border-color: var(--input);
+    }
+}
+
+@utility glass-bar {
+    background-color: var(--background);
+    --tw-inset-shadow:
+        inset 0 1px 0 0 var(--glass-highlight),
+        inset 0 -1px 0 0 var(--glass-rim-bottom);
+    --tw-ring-shadow: 0 0 0 1px var(--glass-edge);
+    box-shadow:
+        var(--tw-inset-shadow),
+        var(--tw-inset-ring-shadow, 0 0 #0000),
+        var(--tw-ring-offset-shadow, 0 0 #0000),
+        var(--tw-ring-shadow),
+        var(--tw-shadow, 0 0 #0000);
+
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        background-color: var(
+            --glass-surface-fill,
+            color-mix(in oklch, var(--background) 70%, transparent)
+        );
+        background-image: linear-gradient(
+            180deg,
+            var(--glass-specular-mid) 0%,
+            transparent 100%
+        );
+        -webkit-backdrop-filter:
+            blur(var(--glass-surface-blur, 22px))
+            saturate(var(--glass-surface-saturate, var(--glass-saturate)))
+            brightness(var(--glass-surface-brightness, var(--glass-brightness)));
+        backdrop-filter:
+            blur(var(--glass-surface-blur, 22px))
+            saturate(var(--glass-surface-saturate, var(--glass-saturate)))
+            brightness(var(--glass-surface-brightness, var(--glass-brightness)));
+
+        :where([data-glass]:not([data-glass="off"])) & {
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+            background-color: color-mix(in oklch, var(--popover) 88%, transparent);
+        }
+    }
+
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+        background-color: var(--background);
+        background-image: none;
+        --tw-inset-shadow: 0 0 #0000;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    @media (prefers-contrast: more) {
+        --tw-ring-shadow: 0 0 0 1px var(--border);
+    }
+
+    &[data-scrolled] {
+        transition:
+            background-color var(--duration-normal, 240ms) var(--ease-liquid),
+            border-color var(--duration-normal, 240ms) var(--ease-liquid),
+            box-shadow var(--duration-normal, 240ms) var(--ease-liquid),
+            backdrop-filter var(--duration-normal, 240ms) var(--ease-liquid);
+    }
+
+    &[data-scrolled="false"] {
+        background-color: transparent;
+        background-image: none;
+        border-color: transparent;
+        --tw-inset-shadow: 0 0 #0000;
+        --tw-ring-shadow: 0 0 #0000;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+/*
+ * Apple HIG Scroll Edge Effect for sticky navigation bars.
+ * Softly feathers scrolling content beneath the bar so controls stay legible
+ * without a harsh visual seam. Disabled in Reduced Transparency & High Contrast.
+ */
+@utility glass-bar-edge {
+    position: relative;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        top: 100%;
+        height: 18px;
+        pointer-events: none;
+        transition: opacity var(--duration-normal, 240ms) var(--ease-liquid);
+        background: linear-gradient(
+            180deg in oklch,
+            color-mix(in oklch, var(--background) 34%, transparent) 0%,
+            color-mix(in oklch, var(--background) 18%, transparent) 38%,
+            color-mix(in oklch, var(--background) 6%, transparent) 72%,
+            transparent 100%
+        );
+    }
+
+    &[data-scrolled="false"]::after {
+        opacity: 0;
+    }
+
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+        &::after {
+            display: none;
+        }
+    }
+}
+
+/*
+ * Apple iOS 26 transient Liquid Glass lens for Slider & Switch thumbs.
+ * Per Apple HIG (materials.md > Liquid Glass), transient thumbs briefly take on
+ * a clear refractive glass lens appearance while being actively manipulated.
+ */
+@utility liquid-thumb-glass {
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        @media (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) {
+            background-color: oklch(1 0 0 / 52%);
+            border-color: oklch(1 0 0 / 72%);
+            -webkit-backdrop-filter: blur(6px) saturate(180%) brightness(1.06);
+            backdrop-filter: blur(6px) saturate(180%) brightness(1.06);
+            box-shadow:
+                inset 0 1px 0 0 oklch(1 0 0 / 85%),
+                inset 0 -1px 0 0 oklch(1 0 0 / 40%),
+                0 4px 12px -2px oklch(0.2 0.02 260 / 22%),
+                0 1px 3px oklch(0.2 0.02 260 / 12%);
+        }
+    }
+}

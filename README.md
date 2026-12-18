@@ -21,13 +21,27 @@ pnpm add @asukacc/liquid-sc
 @import "@asukacc/liquid-sc/styles.css";
 ```
 
-`styles.css` 包含主题变量、玻璃工具类、shadcn 的自定义变体和动画，并通过 `@source` 让 Tailwind 扫描组件里的类名，不需要另外配置 `content`。
+`styles.css` 包含主题变量、玻璃工具类、shadcn 的自定义变体和动画，并通过 `@source` 让 Tailwind 扫描组件里的类名，不需要另外配置 `content`。如果只需要颜色与主题变量，也可以单独引入 `@asukacc/liquid-sc/tokens.css`。
+
+### 可选对等依赖（按需安装）
+
+为避免安装体积膨胀，仅由单个重型组件使用的第三方库声明为可选 `peerDependencies`。仅在使用对应组件时按需安装即可：
+
+| 组件 | 需安装的可选依赖 |
+| --- | --- |
+| `Calendar` / `DatePicker` / `DateRangePicker` | `react-day-picker` |
+| `Chart` | `recharts` |
+| `CodeBlock` | `shiki` |
+| `Carousel` | `embla-carousel-react` |
+| `Command` | `cmdk` |
+| `InputOTP` | `input-otp` |
+| `Resizable` | `react-resizable-panels` |
 
 深色模式：给 `<html>` 加上 `dark` 类名。
 
 ## 使用
 
-每个组件都有单独的入口，也可以从包根导入：
+每个组件都有单独的入口，可以按需安装对应的可选依赖。包根入口会加载所有组件，使用该入口时需要安装上表的全部可选依赖。
 
 ```tsx
 import { Button } from "@asukacc/liquid-sc/button"
@@ -63,6 +77,12 @@ export function App({ children }: { children: React.ReactNode }) {
 
 0.2.0 通过各组件的 `glass` 属性控制材质。如果项目曾使用开发版的 `LiquidGlassProvider` 或 `useLiquidGlass`，升级时请移除这些引用。自定义控件可以从 `@asukacc/liquid-sc/utils` 导入 `createLiquidPointerHandlers` 来组合指针事件，或使用 `recordLiquidOrigin` 和 `consumeLiquidDialogOffset` 获取相对于视口中心的弹窗动效偏移量。
 
+### 交互反馈
+
+主按钮用实色承托文字。`--primary-hover` 和 `--primary-pressed` 分别控制悬停与按压颜色。对带有 `glass-sheen` 的强调色控件，`clear`、`regular` 和 `thick` 通过 `--glass-sheen-stop` 调整顶部渐变的覆盖范围。`--liquid-lens` 和 `--liquid-ripple-core` 控制指针高光与按压波纹。
+
+按钮松开时从当前尺寸回弹。开关和标签指示器跟随选中状态滑动，键盘操作和指针操作共用过渡。开启“减少动态效果”后，控件即时切换，指针高光和波纹关闭，对话框和弹出菜单仅保留短暂淡入淡出。
+
 ### 组件级 `glass` 属性
 
 所有悬浮层、表单与表面组件均支持统一的 `glass` 属性：
@@ -96,11 +116,13 @@ import { Input } from "@asukacc/liquid-sc/input"
   - `Button`：支持 `loading`、`loadingText`、`spinnerPlacement`。
   - `Checkbox` / `CheckboxGroup`：支持 `indeterminate` 半选态（减号图标）及分组容器；`RadioGroup` 支持 `orientation="horizontal" | "vertical"`；`Switch` 支持 `loading`；`Slider` 支持单值/区间、`showTooltip`、`tooltipFormatter`、`marks`。
   - `InputOTP`：支持 `size`、`mask` 密码掩码、占位符与正则常量导出；`SelectTrigger` / `ComboboxInput` / `CommandInput` 支持 `loading`（`CommandInput` 另支持 `clearable`、`CommandLoading`）；`ComboboxClear` 独立导出；`Label` 支持 `required` 标记。
+  - **复合表单组件**：内置 `DatePicker` / `DateRangePicker`（基于 `Calendar` + `Popover`，支持 `Intl.DateTimeFormat` 国际化与 `clearable`）、`NumberInput`（基于 Base UI `NumberField`，支持步进按钮、键盘微调与范围约束）、`FileUpload`（拖拽上传区、文件类型/体积/数量校验与列表管理）。
 - **反馈、悬浮层与展示**：
   - `Alert` / `Badge` / `Progress` / `AvatarBadge` / `AlertDialogMedia`：新增 `--success`、`--warning`、`--info` 语义色支持；`Alert` 支持 `closable`；`Badge` 支持 `size`、`dot`、`closable`；`Progress` 支持 `value={null}` 不确定态动画、`size` 与 `variant`。
-  - `Dialog` / `Sheet` / `Drawer` / `Popover`：支持 `size` 预设、`DialogBody` / `SheetBody` / `DrawerBody` 滚动区、`PopoverClose` / `showCloseButton` 与 `AlertDialogClose`。
-  - `Toast`：新增 `position` 位置配置、语义图标着色与 `toast.success` / `info` / `warning` / `error` / `loading` 快捷方法。
-  - `Table`（`striped`、`stickyHeader`、`density`、`containerClassName`）、`Pagination`（`disabled`）、`Carousel`（`CarouselDots`）、`ScrollArea`（`orientation="vertical" | "horizontal" | "both"`）、`Skeleton`（`variant`、`animation="shimmer"`）、`Spinner`（`size`、`variant`）、`Separator`（`variant`、`label`）、`Card`（`interactive`）。
+  - `Dialog` / `Sheet` / `Drawer` / `Popover` / `HoverCard`：支持 `size` 预设、`DialogBody` / `SheetBody` / `DrawerBody` 滚动区、多层级嵌套弹窗深度缩暗、`PopoverClose` / `showCloseButton`、`AlertDialogClose` 与 `HoverCardContent` 可选箭头 `showArrow`。
+  - `AlertDialogAction` 默认在确认后关闭弹窗。传入 `onClick` 或使用 `type="submit"`、`type="reset"` 时，由调用方控制关闭时机，便于等待校验或异步操作完成。
+  - `Toast`：新增 `position` 位置配置（支持全部顶/底部定位）、语义图标着色与 `toast.success` / `info` / `warning` / `error` / `loading` 快捷方法。
+  - `Tabs`（窄屏溢出边缘渐隐遮罩与自动滚入视野）、`Table`（`striped`、`stickyHeader`、`density`、`containerClassName`）、`Pagination`（`disabled`）、`Carousel`（`CarouselDots`）、`ScrollArea`（`orientation="vertical" | "horizontal" | "both"`）、`Skeleton`（`variant`、`animation="shimmer"`）、`Spinner`（`size`、`variant`）、`Separator`（`variant`、`label`）、`Card`（`interactive`）；配套导出 `useScrolled` Hook，配合 `glass-bar` 的 `data-scrolled` 实现滚动感知玻璃导航栏。
 - **AI 与对话组件**：`BubbleTyping`（流式打字指示器）、`MessageActions` / `MessageCopyButton`、`Attachment` 进度条与 `AttachmentRemove`、`MessageScrollerButton`（`glass`、`unreadCount`）、`QuestionnaireReset`、`TraceLine` `status="success"`。
 - **轻量化聚焦虚化光晕**：输入框、选择器、文本域、组合框等表单控件统一使用 `--focus-ring-glow` / `shadow-focus`（柔和扩散虚化光晕，并适配 `prefers-contrast: more`）。
 
@@ -113,6 +135,8 @@ import { Input } from "@asukacc/liquid-sc/input"
 | `glass glass-thick` | 对话框、警告对话框、Sheet、Drawer 等厚重层级 |
 | `glass-control` | 按钮、切换控件、标签栏、徽章等交互控件 |
 | `glass-sheen` | `default`、`secondary` 按钮及强调色控件的顶部镜面高光 |
+| `glass-ghost` | 幽灵按钮在悬停和展开时的填充 |
+| `glass-scrim` | 对话框、Sheet 和 Drawer 遮罩的背景模糊 |
 | `glass-input` | 输入框、文本域、选择器等表单输入控件 |
 | `glass-bar` | 吸顶导航栏、菜单栏、侧边栏、分页条 |
 | `glass-bar-edge` | 吸顶导航栏底部的柔和滚动边缘过渡（Scroll Edge Effect） |
@@ -126,7 +150,12 @@ import { Input } from "@asukacc/liquid-sc/input"
 }
 ```
 
-浏览器不支持 `backdrop-filter`，或系统开启“减少透明度”（`prefers-reduced-transparency: reduce`）或“增强对比度”（`prefers-contrast: more`）时，所有玻璃层会自动退回为高对比度不透明实底；同时在玻璃容器内部嵌套控件时会自动抑制重复的 `backdrop-filter` 叠层。
+浏览器不支持 `backdrop-filter`，或系统开启“减少透明度”（`prefers-reduced-transparency: reduce`，或子树设置 `data-reduced-transparency="true"`）、“增强对比度”（`prefers-contrast: more`）或 Windows 强制配色（`forced-colors: active`）时，所有玻璃层、焦点轮廓与交互轨道会自动退回为高对比度不透明样式；同时在玻璃容器内部嵌套控件时会自动抑制重复的 `backdrop-filter` 叠层。
+
+### 浏览器支持基线
+
+- **推荐现代基线**：Chrome / Edge 111+、Safari 16.4+、Firefox 113+（原生支持 `oklch`、`color-mix()` 与 `backdrop-filter`）。
+- **渐进降级特性**：`Textarea` 的 `field-sizing: content` 与 `Drawer` 的 `interpolate-size: allow-keywords` 均已内置非 Chromium 浏览器的 JS 尺寸回退。
 
 `--link` 提供适配亮色与暗色模式的高对比度链接与强调文字颜色；`--success`、`--warning`、`--info` 提供与 `--destructive` 一致的语义状态色；`--focus-ring-glow` / `--focus-ring-glow-destructive`（Tailwind 令牌 `shadow-focus` / `shadow-focus-destructive`）控制表单输入控件的柔和聚焦虚化光晕；`--overlay-scrim` 控制 Dialog、AlertDialog、Sheet 和 Drawer 的遮罩颜色。`--glass-tab-pill-fill`、`--glass-tab-pill-ring` 和 `--glass-tab-pill-shadow` 控制玻璃标签指示器的填充、描边和阴影。`--scrollbar-track`、`--scrollbar-thumb`、`--scrollbar-thumb-hover` 和 `--scrollbar-thumb-active` 控制滚动条颜色。`--glass-control-hover-shadow`、`--glass-nested-control-fill`、`--glass-nested-input-fill` 和 `--glass-input-inset` 分别控制玻璃控件的悬停阴影、嵌套玻璃内部填充与输入框内阴影。
 
@@ -140,10 +169,11 @@ import { Input } from "@asukacc/liquid-sc/input"
 
 ## 开发
 
-组件源码在 `src/components/ui`，主题与玻璃材质在 `src/styles/liquid-glass.css`。
+组件源码在 `src/components/ui`，主题与玻璃材质按模块组织在 `src/styles/`（`tokens.css`、`glass.css`、`motion.css`、`base.css`，由 `liquid-glass.css` 统一聚合）。
 
 ```bash
 npm run dev          # 文档站，组件预览与 9 语言文档（默认自动跟随浏览器语言）
+npm run test         # 运行 Vitest 组件行为、axe-core 无障碍与 CSS 级联守卫测试
 npm run i18n:check   # 检查文档翻译是否齐全
 npm run build        # 构建 npm 包到 dist/
 npm run build:docs   # 构建文档站到 dist-docs/

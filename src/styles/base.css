@@ -1,0 +1,231 @@
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+  *::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+    }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner {
+    background: var(--scrollbar-track);
+    }
+  *::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background-color: var(--scrollbar-thumb);
+    background-clip: padding-box;
+    }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+    }
+  *::-webkit-scrollbar-thumb:active {
+    background-color: var(--scrollbar-thumb-active);
+    }
+  html {
+    @apply font-sans;
+    overflow-x: clip;
+    font-optical-sizing: auto;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+    }
+  button,
+  a,
+  label,
+  select,
+  summary,
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"],
+  [role="button"],
+  [role="tab"],
+  [role="switch"],
+  [role="checkbox"],
+  [role="radio"] {
+    touch-action: manipulation;
+    }
+}
+
+/*
+ * Opt-in preview/runtime hook to force Apple HIG Reduced Transparency fallback
+ * on a subtree (e.g. docs preview or user-level app preference).
+ */
+[data-reduced-transparency="true"] {
+    --glass-tab-pill-fill: var(--card);
+    --glass-tab-pill-ring: var(--border);
+
+    & .glass,
+    & .glass-control,
+    & .glass-input,
+    & .glass-bar,
+    & .liquid-thumb-glass {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        background-image: none !important;
+        --tw-inset-shadow: 0 0 #0000 !important;
+    }
+
+    & .glass {
+        background-color: var(--popover) !important;
+    }
+
+    & .glass-control {
+        background-color: var(--card) !important;
+        border-color: var(--border) !important;
+    }
+
+    & .glass-input {
+        background-color: var(--background) !important;
+        border-color: var(--input) !important;
+    }
+
+    & .glass-bar {
+        background-color: var(--background) !important;
+    }
+
+    & .glass-bar-edge::after {
+        display: none;
+    }
+}
+
+/*
+ * Windows Forced Colors / High Contrast mode adaptation.
+ * Forced Colors strips box-shadow, backdrop-filter, and translucent fills, so
+ * focus indicators, glass containers, and interactive tracks fall back to
+ * system color keywords (Canvas, CanvasText, Highlight, HighlightText, GrayText).
+ */
+@media (forced-colors: active) {
+    :where(
+        button,
+        a,
+        input,
+        textarea,
+        select,
+        summary,
+        [tabindex]:not([tabindex="-1"]),
+        [role="button"],
+        [role="tab"],
+        [role="switch"],
+        [role="checkbox"],
+        [role="radio"],
+        [role="slider"],
+        [role="combobox"],
+        [role="menuitem"],
+        [role="menuitemcheckbox"],
+        [role="menuitemradio"],
+        [role="option"]
+    ):focus-visible {
+        outline: 2px solid Highlight !important;
+        outline-offset: 2px;
+    }
+
+    :where(
+        [data-slot="input-group"],
+        [data-slot="combobox-chips"]
+    ):focus-within {
+        outline: 2px solid Highlight !important;
+        outline-offset: 1px;
+    }
+
+    .glass,
+    .glass-control,
+    .glass-input,
+    .glass-bar,
+    .liquid-thumb-glass {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        background-color: Canvas;
+        border: 1px solid CanvasText;
+    }
+
+    .glass-bar-edge::after {
+        display: none;
+    }
+
+    [data-slot="tabs-list"][data-variant="default"] [data-slot="tabs-indicator"] {
+        background-color: Canvas;
+        border: 2px solid Highlight;
+    }
+
+    [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-indicator"] {
+        background-color: Highlight;
+        forced-color-adjust: none;
+    }
+
+    [data-slot="slider-track"],
+    [data-slot="progress-track"] {
+        border: 1px solid CanvasText;
+        background-color: Canvas;
+    }
+
+    [data-slot="slider-range"],
+    [data-slot="progress-indicator"] {
+        background-color: Highlight;
+        forced-color-adjust: none;
+    }
+
+    [data-slot="slider-thumb"] {
+        background-color: ButtonFace;
+        border: 2px solid Highlight;
+        forced-color-adjust: none;
+    }
+
+    [data-slot="switch"] {
+        border: 1px solid CanvasText;
+        background-color: Canvas;
+    }
+
+    [data-slot="switch"][data-checked] {
+        border-color: Highlight;
+        background-color: Highlight;
+        forced-color-adjust: none;
+    }
+
+    [data-slot="switch-thumb"] {
+        background-color: CanvasText;
+        forced-color-adjust: none;
+    }
+
+    [data-slot="switch"][data-checked] [data-slot="switch-thumb"] {
+        background-color: HighlightText;
+    }
+
+    :where(
+        [role="menuitem"],
+        [role="menuitemcheckbox"],
+        [role="menuitemradio"],
+        [role="option"]
+    )[data-highlighted] {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
+
+    :where(
+        button,
+        input,
+        textarea,
+        select,
+        [role="button"],
+        [role="tab"],
+        [role="switch"],
+        [role="checkbox"],
+        [role="radio"]
+    ):where(:disabled, [aria-disabled="true"], [data-disabled]) {
+        border-color: GrayText;
+        color: GrayText;
+    }
+}

@@ -10,26 +10,26 @@ import { useLiquidLocale } from "@/components/ui/locale"
 import { resolveLiquidGlass, type LiquidGlassProps } from "@/lib/liquid-glass"
 
 const badgeVariants = cva(
-  "group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent font-medium whitespace-nowrap transition-all focus-visible:border-ring/65 focus-visible:shadow-focus aria-invalid:border-destructive/70 aria-invalid:shadow-focus-destructive [&>svg]:pointer-events-none [&>svg]:size-3!",
+  "group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-4xl border font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow,scale] duration-150 ease-[var(--ease-liquid)] focus-visible:border-ring/65 focus-visible:shadow-focus aria-invalid:border-destructive/70 aria-invalid:shadow-focus-destructive motion-reduce:transition-none motion-safe:[&:is(a,button)]:active:scale-95 [&>svg]:pointer-events-none [&>svg]:size-3!",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground [a,button]:hover:bg-primary/85",
+          "border-transparent bg-primary text-primary-foreground [&:is(a,button)]:hover:bg-(--primary-hover) [&:is(a,button)]:active:bg-(--primary-pressed)",
         secondary:
-          "bg-secondary text-secondary-foreground [a,button]:hover:bg-secondary/80",
+          "border-transparent bg-secondary text-secondary-foreground [&:is(a,button)]:hover:bg-muted",
         destructive:
-          "bg-destructive/10 text-destructive dark:bg-destructive/20 [a,button]:hover:bg-destructive/20",
+          "border-transparent bg-[color-mix(in_oklch,var(--destructive)_10%,var(--background))] text-destructive [&:is(a,button)]:hover:bg-[color-mix(in_oklch,var(--destructive)_16%,var(--background))]",
         success:
-          "bg-success/12 text-success dark:bg-success/20 [a,button]:hover:bg-success/20",
+          "border-transparent bg-[color-mix(in_oklch,var(--success)_10%,var(--background))] text-success [&:is(a,button)]:hover:bg-[color-mix(in_oklch,var(--success)_16%,var(--background))]",
         warning:
-          "bg-warning/15 text-warning dark:bg-warning/20 [a,button]:hover:bg-warning/25",
-        info: "bg-info/12 text-info dark:bg-info/20 [a,button]:hover:bg-info/20",
+          "border-transparent bg-[color-mix(in_oklch,var(--warning)_10%,var(--background))] text-warning [&:is(a,button)]:hover:bg-[color-mix(in_oklch,var(--warning)_16%,var(--background))]",
+        info: "border-transparent bg-[color-mix(in_oklch,var(--info)_10%,var(--background))] text-info [&:is(a,button)]:hover:bg-[color-mix(in_oklch,var(--info)_16%,var(--background))]",
         outline:
-          "border-border text-foreground [a,button]:hover:bg-muted [a,button]:hover:text-muted-foreground",
+          "border-border text-foreground [&:is(a,button)]:hover:bg-muted [&:is(a,button)]:hover:text-muted-foreground",
         ghost:
-          "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
-        link: "text-link underline-offset-4 hover:underline",
+          "border-transparent hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
+        link: "border-transparent text-link underline-offset-4 hover:underline",
       },
       size: {
         sm: "h-4.5 px-1.5 py-0 text-[11px] has-data-[icon=inline-end]:pe-1 has-data-[icon=inline-start]:ps-1",
@@ -75,19 +75,16 @@ function Badge({
     variant === "info"
   const resolvedGlass = resolveLiquidGlass(glass, {
     surface: isTinted ? "sheen" : "control",
-    glassClassName: isTinted
-      ? variant === "default"
-        ? "supports-backdrop-filter:bg-primary/85 supports-backdrop-filter:backdrop-blur-md supports-backdrop-filter:backdrop-saturate-180"
-        : "supports-backdrop-filter:backdrop-blur-md supports-backdrop-filter:backdrop-saturate-180"
-      : "border text-foreground",
+    glassClassName: isTinted ? undefined : "text-foreground",
   })
+  const isGlassControl = resolvedGlass.enabled && !isTinted
 
   return useRender({
     defaultTagName: "span",
     props: mergeProps<"span">(
       {
         className: cn(
-          badgeVariants({ variant, size }),
+          badgeVariants({ variant: isGlassControl ? null : variant, size }),
           closable && "pe-1",
           resolvedGlass.className,
           className
@@ -111,7 +108,7 @@ function Badge({
                   event.stopPropagation()
                   onClose?.()
                 }}
-                className="inline-flex size-3.5 shrink-0 items-center justify-center rounded-full opacity-70 transition-opacity outline-none hover:bg-current/15 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-ring"
+                className="relative inline-flex size-3.5 shrink-0 liquid-press items-center justify-center rounded-full opacity-75 outline-none after:absolute after:-inset-2.5 hover:bg-current/15 hover:opacity-100 focus-visible:opacity-100 focus-visible:shadow-focus"
               >
                 <XIcon aria-hidden="true" className="size-2.5" />
               </button>

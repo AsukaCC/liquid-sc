@@ -55,13 +55,14 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/accordion-trigger relative flex flex-1 items-start justify-between rounded-lg border border-transparent py-2.5 text-start text-sm font-medium transition-all outline-none hover:underline focus-visible:border-ring/65 focus-visible:shadow-focus aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ms-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground",
+          "group/accordion-trigger relative flex flex-1 items-start justify-between rounded-lg border border-transparent py-2.5 text-start text-sm font-medium transition-[color,background-color,border-color,box-shadow] duration-150 ease-[var(--ease-liquid)] outline-none hover:underline focus-visible:border-ring/65 focus-visible:shadow-focus aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ms-auto **:data-[slot=accordion-trigger-icon]:mt-0.5 **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground motion-reduce:transition-none pointer-coarse:py-3",
           className
         )}
         {...props}
       >
         {children}
         <ChevronDownIcon
+          aria-hidden="true"
           data-slot="accordion-trigger-icon"
           className="pointer-events-none shrink-0 transition-transform duration-250 ease-[var(--ease-liquid)] group-aria-expanded/accordion-trigger:rotate-180 motion-reduce:transition-none"
         />

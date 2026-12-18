@@ -52,17 +52,20 @@ function Slider({
       ? [value]
       : internalValues
 
-  const resolvedGlass = resolveLiquidGlass(glass, {
+  const resolvedTrackGlass = resolveLiquidGlass(glass, {
+    surface: "input",
+  })
+  const resolvedThumbGlass = resolveLiquidGlass(glass, {
     surface: "control",
   })
 
   const rangeSpan = max - min || 1
+  const isVertical = props.orientation === "vertical"
 
   return (
     <SliderPrimitive.Root
       className={cn("data-horizontal:w-full data-vertical:h-full", className)}
       data-slot="slider"
-      data-glass={resolvedGlass.dataGlass}
       defaultValue={defaultValue}
       value={value}
       min={min}
@@ -79,13 +82,11 @@ function Slider({
       <SliderPrimitive.Control className="relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:flex-col">
         <SliderPrimitive.Track
           data-slot="slider-track"
+          data-glass={resolvedTrackGlass.dataGlass}
           className={cn(
-            "relative grow overflow-hidden rounded-full select-none data-horizontal:h-1 data-horizontal:w-full data-vertical:h-full data-vertical:w-1",
-            resolvedGlass.enabled
-              ? cn(
-                  "data-horizontal:h-1.5 data-vertical:w-1.5",
-                  resolvedGlass.className
-                )
+            "relative grow overflow-hidden rounded-full select-none data-horizontal:h-1.5 data-horizontal:w-full data-vertical:h-full data-vertical:w-1.5",
+            resolvedTrackGlass.enabled
+              ? cn("border", resolvedTrackGlass.className)
               : "bg-muted"
           )}
         >
@@ -93,7 +94,7 @@ function Slider({
             data-slot="slider-range"
             className={cn(
               "bg-primary select-none data-horizontal:h-full data-vertical:w-full",
-              resolvedGlass.enabled && "glass-sheen"
+              resolvedTrackGlass.enabled && "glass-sheen"
             )}
           />
         </SliderPrimitive.Track>
@@ -102,22 +103,26 @@ function Slider({
           return (
             <SliderPrimitive.Thumb
               data-slot="slider-thumb"
+              data-glass={resolvedThumbGlass.dataGlass}
               key={index}
               className={cn(
-                "group/thumb relative block size-4 shrink-0 rounded-full ring-ring/35 transition-[color,background-color,box-shadow,transform] duration-200 ease-[var(--ease-spring)] select-none after:absolute after:-inset-3.5 hover:ring-3 focus-visible:shadow-focus focus-visible:outline-hidden active:bg-white/85 active:ring-3 supports-backdrop-filter:active:backdrop-blur-xs motion-safe:hover:scale-110 motion-safe:active:scale-120 motion-reduce:transition-none data-disabled:pointer-events-none data-disabled:opacity-50",
-                resolvedGlass.enabled
-                  ? cn("size-4.5 border", resolvedGlass.className)
-                  : "border border-black/5 bg-white shadow-[0_1px_2px_oklch(0_0_0/0.12),0_2px_6px_oklch(0_0_0/0.16)]"
+                "group/thumb relative block size-4 shrink-0 rounded-full border transition-[color,background-color,border-color,box-shadow,scale,backdrop-filter] duration-200 ease-[var(--ease-liquid-spring)] select-none after:absolute after:-inset-3.5 focus-visible:border-ring/65 focus-visible:shadow-focus focus-visible:outline-hidden has-[:focus-visible]:border-ring/65 has-[:focus-visible]:shadow-focus motion-safe:hover:scale-110 motion-safe:data-dragging:liquid-thumb-glass motion-reduce:transition-none data-disabled:pointer-events-none data-disabled:opacity-50 motion-safe:data-horizontal:data-dragging:scale-x-125 motion-safe:data-horizontal:data-dragging:scale-y-105 motion-safe:data-vertical:data-dragging:scale-x-105 motion-safe:data-vertical:data-dragging:scale-y-125",
+                resolvedThumbGlass.enabled
+                  ? cn("size-4.5", resolvedThumbGlass.className)
+                  : "border-border/80 bg-card shadow-sm dark:bg-foreground"
               )}
             >
               {showTooltip ? (
                 <span
                   data-slot="slider-tooltip"
                   className={cn(
-                    "pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 rounded-md bg-foreground px-1.5 py-0.5 text-[11px] leading-none font-medium text-background tabular-nums shadow-xs transition-opacity duration-150 motion-reduce:transition-none",
+                    "pointer-events-none absolute rounded-md bg-foreground px-1.5 py-0.5 text-[11px] leading-none font-medium text-background tabular-nums shadow-xs transition-[opacity,transform] duration-150 ease-[var(--ease-liquid)] motion-reduce:transition-none",
+                    isVertical
+                      ? "start-full top-1/2 ms-2 -translate-y-1/2"
+                      : "-top-7 left-1/2 -translate-x-1/2",
                     showTooltip === "always"
                       ? "opacity-100"
-                      : "opacity-0 group-hover/thumb:opacity-100 group-focus-visible/thumb:opacity-100 group-active/thumb:opacity-100"
+                      : "scale-95 opacity-0 group-hover/thumb:scale-100 group-hover/thumb:opacity-100 group-focus-visible/thumb:scale-100 group-focus-visible/thumb:opacity-100 group-active/thumb:scale-100 group-active/thumb:opacity-100 group-has-[:focus-visible]/thumb:scale-100 group-has-[:focus-visible]/thumb:opacity-100 group-data-dragging/thumb:scale-100 group-data-dragging/thumb:opacity-100"
                   )}
                 >
                   {tooltipFormatter ? tooltipFormatter(thumbValue) : thumbValue}
@@ -128,7 +133,7 @@ function Slider({
         })}
       </SliderPrimitive.Control>
 
-      {marks && marks.length > 0 ? (
+      {!isVertical && marks && marks.length > 0 ? (
         <div
           data-slot="slider-marks"
           className="relative mt-2 h-4 w-full select-none"

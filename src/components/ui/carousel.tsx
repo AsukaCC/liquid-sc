@@ -8,6 +8,7 @@ import useEmblaCarousel, {
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { useDirection } from "@/components/ui/direction"
 import { useLiquidLocale } from "@/components/ui/locale"
 
 type CarouselApi = UseEmblaCarouselType[1]
@@ -55,7 +56,9 @@ function Carousel({
   children,
   ...props
 }: React.ComponentProps<"div"> & CarouselProps) {
-  const { dir } = useLiquidLocale()
+  const { dir: localeDir } = useLiquidLocale()
+  const contextDir = useDirection()
+  const dir = contextDir ?? localeDir
   const resolvedOrientation =
     orientation || (opts?.axis === "y" ? "vertical" : "horizontal")
   const [carouselRef, api] = useEmblaCarousel(
@@ -227,7 +230,7 @@ function CarouselPrevious({
         "absolute touch-manipulation rounded-full",
         orientation === "horizontal"
           ? "inset-y-0 -start-12 my-auto"
-          : "inset-x-0 -top-12 mx-auto rotate-90",
+          : "inset-x-0 -top-12 mx-auto",
         className
       )}
       disabled={disabled ?? !canScrollPrev}
@@ -239,7 +242,9 @@ function CarouselPrevious({
     >
       <ChevronLeftIcon
         aria-hidden="true"
-        className={orientation === "horizontal" ? "rtl:rotate-180" : undefined}
+        className={
+          orientation === "horizontal" ? "rtl:rotate-180" : "rotate-90"
+        }
       />
       <span className="sr-only">{messages.previousSlide}</span>
     </Button>
@@ -266,7 +271,7 @@ function CarouselNext({
         "absolute touch-manipulation rounded-full",
         orientation === "horizontal"
           ? "inset-y-0 -end-12 my-auto"
-          : "inset-x-0 -bottom-12 mx-auto rotate-90",
+          : "inset-x-0 -bottom-12 mx-auto",
         className
       )}
       disabled={disabled ?? !canScrollNext}
@@ -278,7 +283,9 @@ function CarouselNext({
     >
       <ChevronRightIcon
         aria-hidden="true"
-        className={orientation === "horizontal" ? "rtl:rotate-180" : undefined}
+        className={
+          orientation === "horizontal" ? "rtl:rotate-180" : "rotate-90"
+        }
       />
       <span className="sr-only">{messages.nextSlide}</span>
     </Button>
@@ -293,7 +300,7 @@ function CarouselDots({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="carousel-dots"
-      role="tablist"
+      role="group"
       className={cn("mt-3 flex items-center justify-center gap-1.5", className)}
       {...props}
     >
@@ -303,16 +310,15 @@ function CarouselDots({ className, ...props }: React.ComponentProps<"div">) {
           <button
             key={index}
             type="button"
-            role="tab"
-            aria-selected={isActive}
+            aria-current={isActive ? "true" : undefined}
             aria-label={`${index + 1} / ${scrollSnaps.length}`}
             data-active={isActive ? "" : undefined}
             onClick={() => scrollTo(index)}
             className={cn(
-              "h-1.5 rounded-full transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring/40 motion-reduce:transition-none",
+              "relative h-1.5 rounded-full transition-[width,background-color,box-shadow] duration-240 ease-[var(--ease-liquid-spring)] outline-none after:absolute after:-inset-x-1.5 after:-inset-y-3 focus-visible:shadow-focus motion-reduce:transition-none",
               isActive
                 ? "w-5 bg-primary"
-                : "w-1.5 bg-foreground/20 hover:bg-foreground/35"
+                : "w-1.5 bg-foreground/30 hover:bg-foreground/50"
             )}
           />
         )

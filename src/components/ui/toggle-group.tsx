@@ -85,6 +85,7 @@ function ToggleGroupItem({
   variant = "default",
   size = "default",
   glass,
+  onPointerEnter,
   onPointerMove,
   onPointerDown,
   onPointerUp,
@@ -96,13 +97,14 @@ function ToggleGroupItem({
   VariantProps<typeof toggleVariants> &
   LiquidGlassProps) {
   const context = React.useContext(ToggleGroupContext)
+  const effectiveVariant = context.variant || variant
+  const effectiveSize = context.size || size
   const resolvedGlass = resolveLiquidGlass(glass, {
     surface: "control",
-    glassClassName: "border",
   })
-  const liquidEnabled =
-    glass !== false && context.glass !== false && !props.disabled
+  const liquidEnabled = (glass ?? context.glass) !== false && !props.disabled
   const liquidHandlers = createLiquidPointerHandlers(liquidEnabled, {
+    onPointerEnter,
     onPointerMove,
     onPointerDown,
     onPointerUp,
@@ -114,17 +116,17 @@ function ToggleGroupItem({
   return (
     <TogglePrimitive
       data-slot="toggle-group-item"
-      data-variant={context.variant || variant}
-      data-size={context.size || size}
+      data-variant={effectiveVariant}
+      data-size={effectiveSize}
       data-spacing={context.spacing}
       data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "shrink-0 group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pe-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:ps-1.5 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-s-lg group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-lg group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-e-lg group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-lg group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-s-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-s group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t",
+        "relative shrink-0 group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pe-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:ps-1.5 aria-pressed:z-10 data-pressed:z-10 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-s-lg group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-lg group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-e-lg group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-lg group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:-ms-px group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:-mt-px group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:ms-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:mt-0",
         toggleVariants({
-          variant: context.variant || variant,
-          size: context.size || size,
+          variant: resolvedGlass.enabled ? null : effectiveVariant,
+          size: effectiveSize,
         }),
-        liquidEnabled && "liquid-btn",
+        liquidEnabled ? "liquid-btn" : "motion-safe:active:scale-[0.98]",
         resolvedGlass.className,
         className
       )}

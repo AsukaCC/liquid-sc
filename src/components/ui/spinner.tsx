@@ -6,29 +6,26 @@ import { Loader2Icon } from "lucide-react"
 
 import { useLiquidLocale } from "@/components/ui/locale"
 
-const spinnerVariants = cva(
-  "animate-spin motion-reduce:animate-[spin_1.8s_linear_infinite]",
-  {
-    variants: {
-      size: {
-        xs: "size-3",
-        sm: "size-3.5",
-        default: "size-4",
-        lg: "size-5",
-        xl: "size-6",
-      },
-      variant: {
-        default: "text-current",
-        primary: "text-primary",
-        muted: "text-muted-foreground",
-      },
+const spinnerVariants = cva("animate-spin motion-reduce:animate-none", {
+  variants: {
+    size: {
+      xs: "size-3",
+      sm: "size-3.5",
+      default: "size-4",
+      lg: "size-5",
+      xl: "size-6",
     },
-    defaultVariants: {
-      size: "default",
-      variant: "default",
+    variant: {
+      default: "text-current",
+      primary: "text-primary",
+      muted: "text-muted-foreground",
     },
-  }
-)
+  },
+  defaultVariants: {
+    size: "default",
+    variant: "default",
+  },
+})
 
 function Spinner({
   className,

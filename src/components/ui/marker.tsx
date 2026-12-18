@@ -7,7 +7,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const markerVariants = cva(
-  "group/marker relative flex min-h-4 w-full items-center gap-2 text-start text-sm text-muted-foreground [&_svg:not([class*='size-'])]:size-4 [a]:underline [a]:underline-offset-3 [a]:hover:text-foreground",
+  "group/marker relative flex min-h-4 w-full items-center gap-2 text-start text-sm text-muted-foreground [&_svg:not([class*='size-'])]:size-4 [a]:rounded-xs [a]:underline [a]:underline-offset-3 [a]:transition-colors [a]:duration-150 [a]:outline-none [a]:hover:text-foreground [a]:focus-visible:shadow-focus motion-reduce:[a]:transition-none",
   {
     variants: {
       variant: {
@@ -26,6 +26,7 @@ function Marker({
   shimmer = false,
   role,
   render,
+  children,
   ...props
 }: useRender.ComponentProps<"div"> &
   VariantProps<typeof markerVariants> & {
@@ -36,10 +37,15 @@ function Marker({
     defaultTagName: "div",
     props: mergeProps<"div">(
       {
-        role: role ?? (variant === "separator" ? "separator" : undefined),
+        role:
+          role ??
+          (variant === "separator" && !children ? "separator" : undefined),
+        "aria-busy": shimmer || undefined,
+        children,
         className: cn(
           markerVariants({ variant }),
-          shimmer && "*:data-[slot=marker-content]:shimmer",
+          shimmer &&
+            "not-has-data-[slot=marker-content]:shimmer has-data-[slot=marker-content]:*:data-[slot=marker-content]:shimmer",
           className
         ),
       },
@@ -72,7 +78,7 @@ function MarkerContent({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="marker-content"
       className={cn(
-        "min-w-0 wrap-break-word group-data-[variant=separator]/marker:flex-none group-data-[variant=separator]/marker:text-center *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+        "min-w-0 wrap-break-word group-data-[variant=separator]/marker:flex-none group-data-[variant=separator]/marker:text-center *:[a]:rounded-xs *:[a]:underline *:[a]:underline-offset-3 *:[a]:transition-colors *:[a]:duration-150 *:[a]:outline-none *:[a]:hover:text-foreground *:[a]:focus-visible:shadow-focus motion-reduce:*:[a]:transition-none",
         className
       )}
       {...props}

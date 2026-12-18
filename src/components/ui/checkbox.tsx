@@ -37,7 +37,8 @@ function Checkbox({
 }: CheckboxPrimitive.Root.Props & LiquidGlassProps) {
   const resolvedGlass = resolveLiquidGlass(glass, {
     surface: "control",
-    solidClassName: "border-input dark:bg-input/30",
+    solidClassName:
+      "border-input hover:border-foreground/30 group-has-[:focus-visible]/field-label:not-data-checked:not-data-indeterminate:border-input dark:bg-input/30",
     glassClassName: "data-checked:glass-sheen data-indeterminate:glass-sheen",
   })
 
@@ -47,7 +48,7 @@ function Checkbox({
       data-glass={resolvedGlass.dataGlass}
       indeterminate={indeterminate}
       className={cn(
-        "peer relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border transition-all duration-150 ease-[var(--ease-liquid)] outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:not-data-indeterminate:border-input after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring/65 focus-visible:shadow-focus aria-invalid:border-destructive/70 aria-invalid:shadow-focus-destructive aria-invalid:aria-checked:border-primary data-indeterminate:border-primary data-indeterminate:bg-primary data-indeterminate:text-primary-foreground motion-safe:active:scale-90 motion-reduce:transition-none dark:aria-invalid:border-destructive/60 dark:data-indeterminate:bg-primary pointer-coarse:after:-inset-3.5 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "group/checkbox peer relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border transition-[color,background-color,border-color,box-shadow,scale] duration-150 ease-[var(--ease-liquid)] outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:shadow-none group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring/65 focus-visible:shadow-focus aria-invalid:border-destructive/70 aria-invalid:shadow-focus-destructive aria-invalid:aria-checked:border-primary data-indeterminate:border-primary data-indeterminate:bg-primary data-indeterminate:text-primary-foreground motion-safe:active:scale-90 motion-reduce:transition-none dark:aria-invalid:border-destructive/60 dark:data-indeterminate:bg-primary pointer-coarse:after:-inset-3.5 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary data-disabled:cursor-not-allowed data-disabled:opacity-50",
         resolvedGlass.className,
         className
       )}
@@ -57,7 +58,14 @@ function Checkbox({
         data-slot="checkbox-indicator"
         className="grid liquid-pop place-content-center text-current [&>svg]:size-3.5"
       >
-        {indeterminate ? <MinusIcon /> : <CheckIcon />}
+        <MinusIcon
+          aria-hidden="true"
+          className="hidden group-data-indeterminate/checkbox:block"
+        />
+        <CheckIcon
+          aria-hidden="true"
+          className="group-data-indeterminate/checkbox:hidden"
+        />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )

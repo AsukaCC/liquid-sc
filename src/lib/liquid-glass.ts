@@ -5,11 +5,7 @@ export type LiquidGlassVariant = "regular" | "clear" | "thick"
 export type LiquidGlassProp = boolean | LiquidGlassVariant
 
 export type LiquidGlassSurface =
-  | "surface"
-  | "control"
-  | "sheen"
-  | "input"
-  | "bar"
+  "surface" | "control" | "sheen" | "input" | "bar"
 
 export interface LiquidGlassProps {
   /**

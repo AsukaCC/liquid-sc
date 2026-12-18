@@ -35,6 +35,7 @@ function Separator({
           "flex w-full items-center gap-3 text-xs text-muted-foreground select-none",
           className
         )}
+        {...(props as React.ComponentProps<"div">)}
       >
         {labelPosition !== "start" ? (
           <span

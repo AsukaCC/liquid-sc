@@ -57,9 +57,10 @@ function PopoverContent({
       >
         <PopoverPrimitive.Popup
           data-slot="popover-content"
+          data-has-close={showCloseButton ? "" : undefined}
           data-glass={resolvedGlass.dataGlass}
           className={cn(
-            "relative z-50 flex max-h-(--available-height) w-72 max-w-[calc(100vw-2rem)] origin-(--transform-origin) liquid-popup flex-col gap-2.5 overflow-y-auto overscroll-contain rounded-xl p-2.5 text-sm text-popover-foreground outline-hidden",
+            "group/popover-content relative z-50 flex max-h-(--available-height) w-72 max-w-[calc(100vw-2rem)] origin-(--transform-origin) liquid-popup flex-col gap-2.5 overflow-y-auto overscroll-contain rounded-xl p-2.5 text-sm text-popover-foreground outline-hidden",
             resolvedGlass.className,
             className
           )}
@@ -72,8 +73,9 @@ function PopoverContent({
               render={
                 <Button
                   variant="ghost"
+                  glass={resolvedGlass.enabled ? "regular" : false}
                   size="icon-xs"
-                  className="absolute end-1.5 top-1.5"
+                  className="absolute end-1.5 top-1.5 after:absolute after:-inset-2"
                 />
               }
             >
@@ -91,7 +93,10 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="popover-header"
-      className={cn("flex flex-col gap-0.5 text-sm", className)}
+      className={cn(
+        "flex flex-col gap-0.5 text-sm group-data-[has-close]/popover-content:pe-7",
+        className
+      )}
       {...props}
     />
   )

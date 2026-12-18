@@ -47,6 +47,7 @@ function AvatarFallback({
   const resolvedGlass = resolveLiquidGlass(glass, {
     surface: "control",
     solidClassName: "bg-muted",
+    glassClassName: "border",
   })
 
   return (
@@ -54,7 +55,7 @@ function AvatarFallback({
       data-slot="avatar-fallback"
       data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "flex size-full items-center justify-center rounded-full text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs",
+        "flex size-full items-center justify-center rounded-full text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs group-data-[size=xs]/avatar:text-[10px]",
         resolvedGlass.className,
         className
       )}
@@ -65,9 +66,9 @@ function AvatarFallback({
 
 const AVATAR_BADGE_VARIANT = {
   default: "bg-primary text-primary-foreground",
-  success: "bg-success text-primary-foreground",
-  warning: "bg-warning text-primary-foreground",
-  destructive: "bg-destructive text-primary-foreground",
+  success: "bg-success text-primary-foreground dark:text-background",
+  warning: "bg-warning text-primary-foreground dark:text-background",
+  destructive: "bg-destructive text-primary-foreground dark:text-background",
   muted: "bg-muted-foreground text-background",
 } as const
 
@@ -118,6 +119,7 @@ function AvatarGroupCount({
   const resolvedGlass = resolveLiquidGlass(glass, {
     surface: "control",
     solidClassName: "bg-muted",
+    glassClassName: "border",
   })
 
   return (
@@ -125,7 +127,7 @@ function AvatarGroupCount({
       data-slot="avatar-group-count"
       data-glass={resolvedGlass.dataGlass}
       className={cn(
-        "relative flex size-8 shrink-0 items-center justify-center rounded-full text-sm text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3",
+        "relative flex size-8 shrink-0 items-center justify-center rounded-full text-sm text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 group-has-data-[size=sm]/avatar-group:text-xs group-has-data-[size=xl]/avatar-group:size-12 group-has-data-[size=xs]/avatar-group:size-5 group-has-data-[size=xs]/avatar-group:text-[10px] [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3 group-has-data-[size=xl]/avatar-group:[&>svg]:size-5 group-has-data-[size=xs]/avatar-group:[&>svg]:size-2.5",
         resolvedGlass.className,
         className
       )}

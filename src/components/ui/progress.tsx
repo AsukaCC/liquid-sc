@@ -36,6 +36,10 @@ function Progress({
     trackClassName?: string
     indicatorClassName?: string
   }) {
+  const resolvedSheen = resolveLiquidGlass(glass, {
+    surface: "sheen",
+  })
+
   return (
     <ProgressPrimitive.Root
       value={value}
@@ -53,7 +57,7 @@ function Progress({
         <ProgressIndicator
           className={cn(
             PROGRESS_VARIANT_CLASS[variant],
-            glass && "glass-sheen",
+            resolvedSheen.className,
             indicatorClassName
           )}
         />
@@ -95,7 +99,7 @@ function ProgressIndicator({
     <ProgressPrimitive.Indicator
       data-slot="progress-indicator"
       className={cn(
-        "h-full rounded-full bg-primary transition-all data-indeterminate:liquid-progress-indeterminate motion-reduce:transition-none",
+        "h-full rounded-full bg-primary transition-[width,transform] duration-300 ease-[var(--ease-liquid)] data-indeterminate:liquid-progress-indeterminate motion-reduce:transition-none",
         className
       )}
       {...props}
